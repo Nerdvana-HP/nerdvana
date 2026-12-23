@@ -1,9 +1,8 @@
 ---
 /**
- * Site header: logo tab + primary navigation.
- * Wide screens show the nav inline. Narrow screens get a native
- * <details> disclosure menu — keyboard-operable, works without JavaScript.
- * Only one of the two navs is ever displayed (the other is display:none).
+ * One shared primary-navigation list for desktop and mobile.
+ * On narrow screens the button toggles the list; without JavaScript the
+ * complete navigation remains available as a visible list.
  */
 import type { SiteSettings } from '../lib/types';
 
@@ -26,28 +25,13 @@ const showAction = Boolean(headerAction.label && headerAction.href);
     </a>
 
     <nav aria-label={labels.primaryNavLabel} class="site-header__nav">
-      <ul role="list">
-        {settings.primaryNav.map((item) => (
-          <li>
-            <a
-              href={item.href}
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class:list={[(isCurrent(item.href) || inSection(item.href)) && 'is-current']}
-            >
-              {item.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-      {showAction && (
-        <a class="btn btn-primary" href={headerAction.href}>
-          {headerAction.label}
-        </a>
-      )}
-    </nav>
-
-    <details class="site-header__menu">
-      <summary class="btn btn-secondary">
+      <button
+        id="site-menu-toggle"
+        class="site-header__toggle btn btn-secondary"
+        type="button"
+        aria-controls="site-primary-links"
+        aria-expanded="false"
+      >
         <svg
           aria-hidden="true"
           viewBox="0 0 24 24"
@@ -61,30 +45,63 @@ const showAction = Boolean(headerAction.label && headerAction.href);
           <path d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
         {labels.menuButton}
-      </summary>
-      <nav aria-label={labels.primaryNavLabel}>
-        <ul role="list">
-          {settings.primaryNav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isCurrent(item.href) ? 'page' : undefined}
-                class:list={[(isCurrent(item.href) || inSection(item.href)) && 'is-current']}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+      </button>
+
+      <ul id="site-primary-links" class="site-header__links" role="list">
+        {settings.primaryNav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+              class:list={[(isCurrent(item.href) || inSection(item.href)) && 'is-current']}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
         {showAction && (
-          <a class="btn btn-primary mt-md" href={headerAction.href}>
-            {headerAction.label}
-          </a>
+          <li>
+            <a class="btn btn-primary" href={headerAction.href}>
+              {headerAction.label}
+            </a>
+          </li>
         )}
-      </nav>
-    </details>
+      </ul>
+    </nav>
   </div>
 </header>
+
+<script is:inline>
+  (function () {
+    var button = document.getElementById('site-menu-toggle');
+    var links = document.getElementById('site-primary-links');
+    if (!button || !links) return;
+    var mobile = window.matchMedia('(max-width: 63.999rem)');
+
+    var sync = function () {
+      button.hidden = !mobile.matches;
+      links.hidden = mobile.matches;
+      button.setAttribute('aria-expanded', 'false');
+    };
+
+    button.addEventListener('click', function () {
+      var expanded = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!expanded));
+      links.hidden = expanded;
+    });
+
+    links.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && mobile.matches && !links.hidden) {
+        links.hidden = true;
+        button.setAttribute('aria-expanded', 'false');
+        button.focus();
+      }
+    });
+
+    sync();
+    mobile.addEventListener('change', sync);
+  })();
+</script>
 
 <style>
   .site-header {
@@ -105,7 +122,6 @@ const showAction = Boolean(headerAction.label && headerAction.href);
     }
   }
 
-  /* White logo tab with a sweeping, shadowed right edge. */
   .site-header__brand {
     position: relative;
     display: flex;
@@ -122,28 +138,39 @@ const showAction = Boolean(headerAction.label && headerAction.href);
   }
 
   .site-header__nav {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: flex-end;
+    padding-left: var(--nv-space-md);
+  }
+  .site-header__toggle {
+    gap: var(--nv-space-xs);
+    white-space: nowrap;
+  }
+  .site-header__links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    display: grid;
+    gap: var(--nv-space-xs);
+    padding: var(--nv-space-md) clamp(var(--nv-space-md), 5vw, var(--nv-space-2xl))
+      var(--nv-space-lg);
+    background: var(--nv-color-surface);
+    box-shadow: var(--nv-shadow-header);
+  }
+  .site-header__links[hidden] {
     display: none;
   }
-  @media (min-width: 64rem) {
-    .site-header__nav {
-      display: flex;
-      flex: 1;
-      align-items: center;
-      gap: var(--nv-space-lg);
-      padding-left: var(--nv-space-xl);
-    }
-    .site-header__nav ul {
-      display: flex;
-      flex: 1;
-      justify-content: space-between;
-      gap: var(--nv-space-md);
-    }
-  }
-  .site-header__nav a:not(.btn),
-  .site-header__menu nav a:not(.btn) {
-    display: inline-block;
+  .site-header__links a:not(.btn) {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
     padding-block: var(--nv-space-xs);
-    font-size: var(--nv-font-size-sm);
+    font-size: var(--nv-font-size-base);
     font-weight: 500;
     color: var(--nv-color-ink-muted);
     text-decoration: none;
@@ -156,37 +183,25 @@ const showAction = Boolean(headerAction.label && headerAction.href);
     text-underline-offset: 0.4em;
   }
 
-  .site-header__menu {
-    margin-left: auto;
-    align-self: center;
-  }
-  .site-header__menu summary {
-    gap: var(--nv-space-xs);
-    list-style: none;
-  }
-  .site-header__menu summary::-webkit-details-marker {
-    display: none;
-  }
-  .site-header__menu nav {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    padding: var(--nv-space-md) clamp(var(--nv-space-md), 5vw, var(--nv-space-2xl))
-      var(--nv-space-lg);
-    background: var(--nv-color-surface);
-    box-shadow: var(--nv-shadow-header);
-  }
-  .site-header__menu nav ul {
-    display: grid;
-    gap: var(--nv-space-2xs);
-  }
-  .site-header__menu nav a:not(.btn) {
-    font-size: var(--nv-font-size-base);
-  }
   @media (min-width: 64rem) {
-    .site-header__menu {
+    .site-header__toggle {
       display: none;
+    }
+    .site-header__links,
+    .site-header__links[hidden] {
+      position: static;
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--nv-space-md);
+      padding: 0 0 0 var(--nv-space-xl);
+      background: transparent;
+      box-shadow: none;
+    }
+    .site-header__links a:not(.btn) {
+      min-height: 0;
+      font-size: var(--nv-font-size-sm);
     }
   }
 </style>

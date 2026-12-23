@@ -104,9 +104,9 @@ const partnerships = [
     <textarea id="f-goals" name="goals" rows="5" class="field"></textarea>
   </div>
 
-  <div class="grid grid-cols-[auto_1fr] items-start gap-sm">
+  <div class="consent-option grid grid-cols-[auto_1fr] items-start gap-sm">
     <input id="f-consent" name="consent" type="checkbox" value="yes" required class="mt-1 size-5" />
-    <label for="f-consent">
+    <label for="f-consent" class="consent-option__label">
       {labels.consentLabel} <span>{req}</span>
     </label>
   </div>
@@ -154,8 +154,21 @@ const partnerships = [
 
   .check-option {
     display: flex;
-    align-items: flex-start;
+    min-height: 2.75rem;
+    align-items: center;
     gap: var(--nv-space-sm);
+    padding-block: var(--nv-space-2xs);
+    cursor: pointer;
+  }
+
+  .consent-option {
+    min-height: 2.75rem;
+  }
+
+  .consent-option__label {
+    display: flex;
+    min-height: 2.75rem;
+    align-items: center;
     cursor: pointer;
   }
 </style>
