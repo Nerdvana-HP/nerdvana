@@ -273,6 +273,27 @@ const partnerLogoBarSection = () =>
     { label: 'Partner logo bar' },
   );
 
+const homepageTestimonialsSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      testimonials: fields.array(
+        fields.object({
+          quote: text('Quote', { multiline: true }),
+          name: text('Full name'),
+          title: text('Title'),
+          organization: text('Organization'),
+        }),
+        {
+          label: 'Testimonial placeholders (exactly 2)',
+          itemLabel: (p) => p.fields.name.value || 'Testimonial placeholder',
+          validation: { length: { min: 2, max: 2 } },
+        },
+      ),
+    },
+    { label: 'Homepage testimonials' },
+  );
+
 const testimonialSection = () =>
   fields.object(
     {
@@ -811,6 +832,7 @@ export default config({
         partners: partnerLogoBarSection(),
         implementation: implementationStepsSection(),
         audienceRouter: audienceRouterSection(),
+        testimonials: homepageTestimonialsSection(),
         cta: ctaSection('Call to action', { secondary: true }),
       },
     }),

@@ -118,6 +118,17 @@ audienceRouter:
         Talk with Nerdvana about bringing hands-on STEM and engineering
         experiences into your learning setting.
       href: /contact/
+testimonials:
+  heading: What Partners Say
+  testimonials:
+    - quote: ''
+      name: ''
+      title: ''
+      organization: ''
+    - quote: ''
+      name: ''
+      title: ''
+      organization: ''
 cta:
   heading: Let’s plan a STEM partnership for your students.
   expectation: Start a conversation about your goals, students, and setting.

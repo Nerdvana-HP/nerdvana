@@ -7,6 +7,7 @@ import Carousel from '../components/Carousel.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import PartnerLogoBar from '../components/PartnerLogoBar.astro';
 import ImplementationSteps from '../components/ImplementationSteps.astro';
+import HomepageTestimonials from '../components/HomepageTestimonials.astro';
 import AudienceRouter from '../components/AudienceRouter.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import { getSingleton } from '../lib/content';
@@ -31,5 +32,6 @@ const { labels } = await getSingleton('siteSettings');
   <ProofStrip {...data.proof} />
   <PartnerLogoBar {...data.partners} />
   <AudienceRouter {...data.audienceRouter} />
+  <HomepageTestimonials {...data.testimonials} />
   <ContextualCta {...data.cta} />
 </BaseLayout>

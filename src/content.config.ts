@@ -131,6 +131,17 @@ const caseStudiesSection = () =>
 
 const testimonialSection = () => obj({ testimonial: reference('testimonials').optional() });
 
+const homepageTestimonialsSection = () =>
+  obj({
+    heading: reqText(),
+    testimonials: z.array(obj({
+      quote: optText(),
+      name: optText(),
+      title: optText(),
+      organization: optText(),
+    })).length(2),
+  });
+
 const partnerLogoBarSection = () =>
   obj({
     label: reqText(),
@@ -430,6 +441,7 @@ const home = singleton(
     partners: partnerLogoBarSection(),
     implementation: implementationStepsSection(),
     audienceRouter: audienceRouterSection(),
+    testimonials: homepageTestimonialsSection(),
     cta: ctaSection({ secondary: true }),
   }),
 );
