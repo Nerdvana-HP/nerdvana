@@ -273,6 +273,24 @@ const partnerLogoBarSection = () =>
     { label: 'Partner logo bar' },
   );
 
+const programsInActionSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      images: fields.array(
+        fields.object({
+          image: imageWithAlt('Workshop photo', 'singletons/home/programs-in-action'),
+        }),
+        {
+          label: 'Workshop photos (3 to 6)',
+          itemLabel: (p) => p.fields.image.fields.alt.value || 'Workshop photo placeholder',
+          validation: { length: { min: 3, max: 6 } },
+        },
+      ),
+    },
+    { label: 'Programs in action photo strip' },
+  );
+
 const fundingAlignmentSection = () =>
   fields.object(
     {
@@ -852,6 +870,7 @@ export default config({
         proof: proofStripSection(),
         partners: partnerLogoBarSection(),
         funding: fundingAlignmentSection(),
+        programsInAction: programsInActionSection(),
         implementation: implementationStepsSection(),
         audienceRouter: audienceRouterSection(),
         featuredPartnership: featuredPartnershipSection(),

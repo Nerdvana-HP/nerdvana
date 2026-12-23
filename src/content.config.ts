@@ -131,6 +131,12 @@ const caseStudiesSection = () =>
 
 const testimonialSection = () => obj({ testimonial: reference('testimonials').optional() });
 
+const programsInActionSection = () =>
+  obj({
+    heading: reqText(),
+    images: z.array(obj({ image: imageWithAlt() })).min(3).max(6),
+  });
+
 const fundingAlignmentSection = () =>
   obj({
     heading: reqText(),
@@ -455,6 +461,7 @@ const home = singleton(
     proof: proofStripSection(),
     partners: partnerLogoBarSection(),
     funding: fundingAlignmentSection(),
+    programsInAction: programsInActionSection(),
     implementation: implementationStepsSection(),
     audienceRouter: audienceRouterSection(),
     featuredPartnership: featuredPartnershipSection(),

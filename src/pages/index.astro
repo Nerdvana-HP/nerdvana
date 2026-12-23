@@ -7,6 +7,7 @@ import Carousel from '../components/Carousel.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import PartnerLogoBar from '../components/PartnerLogoBar.astro';
 import FundingAlignment from '../components/FundingAlignment.astro';
+import ProgramsInAction from '../components/ProgramsInAction.astro';
 import ImplementationSteps from '../components/ImplementationSteps.astro';
 import HomepageTestimonials from '../components/HomepageTestimonials.astro';
 import FeaturedPartnership from '../components/FeaturedPartnership.astro';
@@ -34,6 +35,7 @@ const { labels } = await getSingleton('siteSettings');
   <ProofStrip {...data.proof} />
   <PartnerLogoBar {...data.partners} />
   <FundingAlignment {...data.funding} />
+  <ProgramsInAction {...data.programsInAction} />
   <AudienceRouter {...data.audienceRouter} />
   <FeaturedPartnership {...data.featuredPartnership} />
   <HomepageTestimonials {...data.testimonials} />

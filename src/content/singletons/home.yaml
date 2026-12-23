@@ -94,6 +94,12 @@ funding:
     - Pre-ETS and workforce funding
     - After-school funds
     - Flexible district invoicing
+programsInAction:
+  heading: Programs in Action
+  images:
+    - image: {}
+    - image: {}
+    - image: {}
 implementation:
   heading: How It Works
   intro: A straightforward path from the first conversation to measurable student outcomes.

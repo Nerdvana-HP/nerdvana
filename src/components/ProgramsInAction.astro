@@ -1,0 +1,73 @@
+---
+interface Props {
+  heading: string;
+  images: { image: { src?: string; alt: string } }[];
+}
+const { heading, images } = Astro.props;
+---
+
+<section class="container-page py-xl" aria-labelledby="programs-in-action-heading">
+  <h2 id="programs-in-action-heading" class="mb-lg">{heading}</h2>
+  <div class="programs-in-action__grid">
+    {images.map(({ image }, index) => (
+      <figure class="programs-in-action__item">
+        {image.src ? (
+          <img
+            src={image.src}
+            alt={image.alt}
+            width="960"
+            height="720"
+            loading="lazy"
+            decoding="async"
+            sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+          />
+        ) : (
+          <div class="programs-in-action__placeholder" role="img" aria-label={image.alt || `Workshop photo placeholder ${index + 1}`}>
+            <span>{image.alt || `Add real STEM workshop photo ${index + 1}`}</span>
+          </div>
+        )}
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .programs-in-action__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--nv-space-md);
+  }
+  .programs-in-action__item {
+    overflow: hidden;
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface-muted);
+  }
+  .programs-in-action__item img,
+  .programs-in-action__placeholder {
+    display: grid;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    place-items: center;
+    object-fit: cover;
+  }
+  .programs-in-action__placeholder {
+    border: 1px dashed var(--nv-color-border);
+    padding: var(--nv-space-lg);
+    color: var(--nv-color-ink-muted);
+    text-align: center;
+    font-size: var(--nv-font-size-sm);
+  }
+  @media (min-width: 40rem) {
+    .programs-in-action__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 64rem) {
+    .programs-in-action__grid:has(> :nth-child(3):last-child),
+    .programs-in-action__grid:has(> :nth-child(4):last-child),
+    .programs-in-action__grid:has(> :nth-child(5):last-child),
+    .programs-in-action__grid:has(> :nth-child(6):last-child) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
