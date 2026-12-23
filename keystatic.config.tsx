@@ -1031,6 +1031,7 @@ export default config({
             consentLabel: text('Consent checkbox label', { required: true, multiline: true }),
             selectPrompt: text('Empty dropdown prompt', { required: true }),
             submitLabel: text('Submit button', { required: true }),
+            responseExpectation: text('Response expectation', { required: true }),
           },
           { label: 'Planning form' },
         ),

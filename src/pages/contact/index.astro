@@ -14,14 +14,76 @@ const phone = contact.phone.trim();
 <BaseLayout title={data.seo.title} description={data.seo.description}>
   <Hero {...data.hero} />
   <Section heading={data.form.heading} intro={data.form.intro}>
-    <Form labels={data.form} />
+    <div class="contact-layout">
+      <div class="contact-layout__form">
+        <Form labels={data.form} />
+      </div>
+      <aside class="card contact-layout__direct" aria-labelledby="direct-contact-heading">
+        <h2 id="direct-contact-heading">{data.direct.heading}</h2>
+        {data.direct.intro && <p class="text-ink-muted">{data.direct.intro}</p>}
+        <dl class="contact-layout__details">
+          <div>
+            <dt>Email</dt>
+            <dd>
+              {email ? (
+                <a href={`mailto:${email}`}>{email}</a>
+              ) : (
+                <span class="text-ink-muted">Placeholder — add direct email address</span>
+              )}
+            </dd>
+          </div>
+          <div>
+            <dt>Phone</dt>
+            <dd>
+              {phone ? (
+                <a href={`tel:${phone.replace(/[^\\d+]/g, '')}`}>{phone}</a>
+              ) : (
+                <span class="text-ink-muted">Placeholder — add direct phone number</span>
+              )}
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
   </Section>
-  {(email || phone) && (
-    <Section heading={data.direct.heading} intro={data.direct.intro} muted>
-      <address class="grid gap-2xs not-italic">
-        {email && <a href={`mailto:${email}`}>{email}</a>}
-        {phone && <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a>}
-      </address>
-    </Section>
-  )}
 </BaseLayout>
+
+<style>
+  .contact-layout {
+    display: grid;
+    align-items: start;
+    gap: var(--nv-space-xl);
+  }
+  .contact-layout__form {
+    min-width: 0;
+  }
+  .contact-layout__direct {
+    display: grid;
+    align-content: start;
+    gap: var(--nv-space-md);
+    background: var(--nv-color-surface-muted);
+  }
+  .contact-layout__direct h2 {
+    font-size: var(--nv-font-size-xl);
+  }
+  .contact-layout__details {
+    display: grid;
+    gap: var(--nv-space-md);
+  }
+  .contact-layout__details div {
+    display: grid;
+    gap: var(--nv-space-2xs);
+  }
+  .contact-layout__details dt {
+    font-size: var(--nv-font-size-sm);
+    font-weight: 700;
+  }
+  .contact-layout__details dd {
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 64rem) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1.6fr) minmax(15rem, 0.8fr);
+    }
+  }
+</style>

@@ -582,6 +582,7 @@ const contact = singleton(
       consentLabel: reqText(),
       selectPrompt: reqText(),
       submitLabel: reqText(),
+      responseExpectation: reqText(),
     }),
     direct: obj({ heading: reqText(), intro: optText() }),
     thanks: obj({

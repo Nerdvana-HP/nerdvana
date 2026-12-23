@@ -33,8 +33,10 @@ form:
   consentLabel: I agree to be contacted about my request.
   selectPrompt: '[PLACEHOLDER] Choose one'
   submitLabel: Send inquiry
+  responseExpectation: We typically reply within 1 business day.
 direct:
-  heading: ' '
+  heading: Direct contact
+  intro: Contact Nerdvana directly or send a planning inquiry using the form.
 thanks:
   seo:
     title: Inquiry Received | Nerdvana
