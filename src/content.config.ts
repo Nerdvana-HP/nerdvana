@@ -368,6 +368,15 @@ const offerings = defineCollection({
 const block = <D extends string, S extends z.ZodType>(discriminant: D, value: S) =>
   obj({ discriminant: z.literal(discriminant), value });
 
+const programQuickSpecsSection = () =>
+  obj({
+    heading: reqText(),
+    gradeLevels: reqText(),
+    formatSchedule: reqText(),
+    staffingMaterials: reqText(),
+    location: reqText(),
+  });
+
 const pages = defineCollection({
   loader: yamlDir('pages'),
   schema: obj({
@@ -381,6 +390,7 @@ const pages = defineCollection({
           block('proofStrip', proofStripSection()),
           block('audienceRouter', audienceRouterSection()),
           block('implementationSteps', implementationStepsSection()),
+          block('programQuickSpecs', programQuickSpecsSection()),
           block('programGrid', programsSection()),
           block('caseStudyGrid', caseStudiesSection()),
           block('testimonial', testimonialSection()),

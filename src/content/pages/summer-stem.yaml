@@ -15,6 +15,13 @@ blocks:
       image:
         src: /images/singletons/home/spotlight/cards/1/image/src.jpg
         alt: Students collaborating on a hands-on summer STEM project
+  - discriminant: programQuickSpecs
+    value:
+      heading: Program Quick Specs
+      gradeLevels: Confirm grade levels with your team.
+      formatSchedule: One-week camp or custom summer schedule
+      staffingMaterials: Instructors, curriculum, and equipment provided by Nerdvana
+      location: On-site in the RGV, across Texas, or custom
   - discriminant: richText
     value:
       heading: More than a one-day activity

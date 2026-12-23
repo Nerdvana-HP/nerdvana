@@ -214,6 +214,18 @@ const audienceRouterSection = () =>
     { label: 'Audience router' },
   );
 
+const programQuickSpecsSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      gradeLevels: text('Grade levels', { required: true }),
+      formatSchedule: text('Format / schedule', { required: true }),
+      staffingMaterials: text('Staffing & materials', { required: true, multiline: true }),
+      location: text('Location', { required: true }),
+    },
+    { label: 'Program quick specs' },
+  );
+
 const implementationStepsSection = () =>
   fields.object(
     {
@@ -739,6 +751,10 @@ export default config({
             implementationSteps: {
               label: 'Implementation steps',
               schema: implementationStepsSection(),
+            },
+            programQuickSpecs: {
+              label: 'Program quick specs',
+              schema: programQuickSpecsSection(),
             },
             programGrid: {
               label: 'Program grid (empty selection shows all)',

@@ -15,6 +15,13 @@ blocks:
       image:
         src: /images/singletons/home/spotlight/cards/0/image/src.jpg
         alt: Students building and exploring hands-on STEM projects after school
+  - discriminant: programQuickSpecs
+    value:
+      heading: Program Quick Specs
+      gradeLevels: Confirm grade levels with your team.
+      formatSchedule: School-year schedule; recurring sessions or custom format
+      staffingMaterials: Instructors, curriculum, and equipment provided by Nerdvana
+      location: On-site in the RGV, across Texas, or custom
   - discriminant: richText
     value:
       heading: Make the time after school count

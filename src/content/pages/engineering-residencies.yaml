@@ -16,6 +16,13 @@ blocks:
       image:
         src: /images/singletons/home/spotlight/cards/2/image/src.jpg
         alt: Students working together on an engineering and aviation experience
+  - discriminant: programQuickSpecs
+    value:
+      heading: Program Quick Specs
+      gradeLevels: Confirm grade levels with your team.
+      formatSchedule: Custom engineering residency schedule
+      staffingMaterials: Instructors, curriculum, and equipment provided by Nerdvana
+      location: On-site in the RGV, across Texas, or custom
   - discriminant: richText
     value:
       heading: From concept to prototype
