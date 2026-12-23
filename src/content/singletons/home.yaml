@@ -86,6 +86,14 @@ proof:
       label: K–12 students reached across Texas and India
     - value: 25+
       label: Districts, Universities, and Governmental partners
+funding:
+  heading: Funding pathways to explore
+  intro: Program scope and invoicing can be aligned with the funding available to your school or organization.
+  options:
+    - Grant alignment
+    - Pre-ETS and workforce funding
+    - After-school funds
+    - Flexible district invoicing
 implementation:
   heading: How It Works
   intro: A straightforward path from the first conversation to measurable student outcomes.

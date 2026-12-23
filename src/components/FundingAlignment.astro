@@ -1,0 +1,61 @@
+---
+interface Props {
+  heading: string;
+  intro: string;
+  options: string[];
+}
+const { heading, intro, options } = Astro.props;
+---
+
+<aside class="funding-alignment container-page" aria-labelledby="funding-alignment-heading">
+  <div class="funding-alignment__copy">
+    <h2 id="funding-alignment-heading">{heading}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+  <ul class="funding-alignment__list" role="list">
+    {options.map((option) => <li>{option}</li>)}
+  </ul>
+</aside>
+
+<style>
+  .funding-alignment {
+    display: grid;
+    gap: var(--nv-space-lg);
+    align-items: center;
+    margin-block: var(--nv-space-xl);
+    border: 1px solid var(--nv-color-border-subtle);
+    border-left: 4px solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-md);
+    padding: var(--nv-space-lg);
+    background: var(--nv-color-surface-muted);
+  }
+  .funding-alignment__copy {
+    display: grid;
+    gap: var(--nv-space-xs);
+  }
+  .funding-alignment__copy h2 {
+    font-size: var(--nv-font-size-xl);
+  }
+  .funding-alignment__copy p {
+    color: var(--nv-color-ink-muted);
+  }
+  .funding-alignment__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-xs);
+  }
+  .funding-alignment__list li {
+    border: 1px solid var(--nv-color-border-subtle);
+    border-radius: 999px;
+    padding: var(--nv-space-xs) var(--nv-space-sm);
+    background: var(--nv-color-surface);
+    font-size: var(--nv-font-size-sm);
+    font-weight: 600;
+  }
+  @media (min-width: 48rem) {
+    .funding-alignment {
+      grid-template-columns: 1fr 1.4fr;
+      padding: var(--nv-space-xl);
+    }
+  }
+</style>

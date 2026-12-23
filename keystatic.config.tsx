@@ -273,6 +273,16 @@ const partnerLogoBarSection = () =>
     { label: 'Partner logo bar' },
   );
 
+const fundingAlignmentSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      intro: text('Intro', { multiline: true }),
+      options: stringList('Funding pathways', 'Pathway', 2),
+    },
+    { label: 'Funding alignment callout' },
+  );
+
 const featuredPartnershipSection = () =>
   fields.object(
     {
@@ -841,6 +851,7 @@ export default config({
         story: textSection('Text section'),
         proof: proofStripSection(),
         partners: partnerLogoBarSection(),
+        funding: fundingAlignmentSection(),
         implementation: implementationStepsSection(),
         audienceRouter: audienceRouterSection(),
         featuredPartnership: featuredPartnershipSection(),
