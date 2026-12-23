@@ -254,6 +254,25 @@ const caseStudiesSection = (label = 'Featured case studies') =>
     { label },
   );
 
+const partnerLogoBarSection = () =>
+  fields.object(
+    {
+      label: text('Label above logos', { required: true }),
+      logos: fields.array(
+        fields.object({
+          label: text('Placeholder label', { required: true }),
+          image: imageWithAlt('Partner logo', 'singletons/home/partners'),
+        }),
+        {
+          label: 'Logo slots (exactly 6)',
+          itemLabel: (p) => p.fields.label.value || 'Partner logo slot',
+          validation: { length: { min: 6, max: 6 } },
+        },
+      ),
+    },
+    { label: 'Partner logo bar' },
+  );
+
 const testimonialSection = () =>
   fields.object(
     {
@@ -789,6 +808,7 @@ export default config({
         spotlight: carouselSection('singletons/home'),
         story: textSection('Text section'),
         proof: proofStripSection(),
+        partners: partnerLogoBarSection(),
         audienceRouter: audienceRouterSection(),
         cta: ctaSection('Call to action', { secondary: true }),
       },

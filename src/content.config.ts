@@ -131,6 +131,12 @@ const caseStudiesSection = () =>
 
 const testimonialSection = () => obj({ testimonial: reference('testimonials').optional() });
 
+const partnerLogoBarSection = () =>
+  obj({
+    label: reqText(),
+    logos: z.array(obj({ label: reqText(), image: imageWithAlt() })).length(6),
+  });
+
 const faqSection = () => obj({ heading: reqText(), faqs: z.array(reference('faqs')).default([]) });
 
 /** `secondary: true` allows an optional second (outline) button — homepage only. */
@@ -421,6 +427,7 @@ const home = singleton(
     spotlight: carouselSection(),
     story: textSection(),
     proof: proofStripSection(),
+    partners: partnerLogoBarSection(),
     audienceRouter: audienceRouterSection(),
     cta: ctaSection({ secondary: true }),
   }),

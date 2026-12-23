@@ -1,0 +1,75 @@
+---
+interface Props {
+  label: string;
+  logos: { label: string; image: { src?: string; alt: string } }[];
+}
+
+const { label, logos } = Astro.props;
+---
+
+<section class="partner-logos" aria-label={label}>
+  <div class="container-page">
+    <h2 class="partner-logos__label">{label}</h2>
+    <ul class="partner-logos__list" role="list">
+      {logos.map((logo) => (
+        <li class="partner-logos__item">
+          {logo.image.src ? (
+            <img src={logo.image.src} alt={logo.image.alt || logo.label} loading="lazy" decoding="async" />
+          ) : (
+            <span class="partner-logos__placeholder">{logo.label}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .partner-logos {
+    padding-block: var(--nv-space-xl);
+    background: var(--nv-color-surface-muted);
+  }
+  .partner-logos__label {
+    margin: 0 auto var(--nv-space-lg);
+    max-width: 60ch;
+    text-align: center;
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-sm);
+    font-weight: 600;
+  }
+  .partner-logos__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: var(--nv-space-md);
+  }
+  .partner-logos__item {
+    display: grid;
+    min-height: 4.5rem;
+    place-items: center;
+    padding: var(--nv-space-sm);
+    filter: grayscale(1);
+  }
+  .partner-logos__item img {
+    max-width: min(100%, 10rem);
+    max-height: 3rem;
+    object-fit: contain;
+  }
+  .partner-logos__placeholder {
+    display: grid;
+    width: 100%;
+    min-height: 3.5rem;
+    place-items: center;
+    border: 1px dashed var(--nv-color-border);
+    border-radius: var(--nv-radius-sm);
+    padding: var(--nv-space-xs);
+    color: var(--nv-color-ink-muted);
+    text-align: center;
+    font-size: var(--nv-font-size-xs);
+  }
+  @media (min-width: 48rem) {
+    .partner-logos__list {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+</style>

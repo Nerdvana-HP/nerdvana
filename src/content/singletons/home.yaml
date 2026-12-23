@@ -63,6 +63,21 @@ story:
     challenges by **designing, building, testing, and improving solutions**.
     Technology isn’t the goal; it’s a tool for solving real engineering
     problems.
+partners:
+  label: Trusted by districts, universities, and workforce partners across Texas.
+  logos:
+    - label: Partner logo slot 1 — replace with approved asset
+      image: {}
+    - label: Partner logo slot 2 — replace with approved asset
+      image: {}
+    - label: Partner logo slot 3 — replace with approved asset
+      image: {}
+    - label: Partner logo slot 4 — replace with approved asset
+      image: {}
+    - label: Partner logo slot 5 — replace with approved asset
+      image: {}
+    - label: Partner logo slot 6 — replace with approved asset
+      image: {}
 proof:
   items:
     - value: 10 years
