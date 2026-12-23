@@ -97,9 +97,18 @@ funding:
 programsInAction:
   heading: Programs in Action
   images:
-    - image: {}
-    - image: {}
-    - image: {}
+    - image:
+        src: /images/singletons/about/gallery/images/0/image.jpg
+        alt: Students building a Space Rover
+    - image:
+        src: /images/singletons/about/gallery/images/1/image.jpg
+        alt: Pre-ETS students exploring 3D pen printing
+    - image:
+        src: /images/singletons/about/gallery/images/2/image.jpg
+        alt: Students exploring hands-on 3D printing tools
+    - image:
+        src: /images/singletons/about/gallery/images/3/image.jpg
+        alt: Students analyzing a forensic blood-spatter activity
 implementation:
   heading: How It Works
   intro: A straightforward path from the first conversation to measurable student outcomes.
