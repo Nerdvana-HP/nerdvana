@@ -809,6 +809,7 @@ export default config({
         story: textSection('Text section'),
         proof: proofStripSection(),
         partners: partnerLogoBarSection(),
+        implementation: implementationStepsSection(),
         audienceRouter: audienceRouterSection(),
         cta: ctaSection('Call to action', { secondary: true }),
       },

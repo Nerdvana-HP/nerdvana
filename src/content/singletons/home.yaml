@@ -86,6 +86,16 @@ proof:
       label: K–12 students reached across Texas and India
     - value: 25+
       label: Districts, Universities, and Governmental partners
+implementation:
+  heading: How It Works
+  intro: A straightforward path from the first conversation to measurable student outcomes.
+  steps:
+    - title: Discovery Call
+      description: Align on grade levels, goals, timeline, and funding.
+    - title: Custom Program Plan
+      description: We match instructors, curriculum, and equipment to your campus.
+    - title: Launch & Impact Reporting
+      description: We run the sessions and deliver outcome data for leadership.
 audienceRouter:
   eyebrow: Partnerships for institutional needs
   heading: Built to work with your students and setting

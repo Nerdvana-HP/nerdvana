@@ -428,6 +428,7 @@ const home = singleton(
     story: textSection(),
     proof: proofStripSection(),
     partners: partnerLogoBarSection(),
+    implementation: implementationStepsSection(),
     audienceRouter: audienceRouterSection(),
     cta: ctaSection({ secondary: true }),
   }),
