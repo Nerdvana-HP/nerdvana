@@ -5,7 +5,7 @@ interface Props {
 }
 const { heading, images } = Astro.props;
 const optimizedImage = (src: string) =>
-  `/.netlify/images?url=${encodeURIComponent(src)}&w=960&h=720&fit=cover&fm=webp&q=80`;
+  `/.netlify/images?url=${encodeURIComponent(src)}&w=960&fm=webp&q=80`;
 ---
 
 <section class="container-page py-xl" aria-labelledby="programs-in-action-heading">
@@ -18,7 +18,6 @@ const optimizedImage = (src: string) =>
             src={image.src ? optimizedImage(image.src) : undefined}
             alt={image.alt}
             width="960"
-            height="720"
             loading="lazy"
             decoding="async"
             sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
@@ -44,15 +43,18 @@ const optimizedImage = (src: string) =>
     border-radius: var(--nv-radius-md);
     background: var(--nv-color-surface-muted);
   }
-  .programs-in-action__item img,
+  .programs-in-action__item img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
   .programs-in-action__placeholder {
     display: grid;
     width: 100%;
+    min-height: 18rem;
     aspect-ratio: 4 / 3;
     place-items: center;
-    object-fit: cover;
-  }
-  .programs-in-action__placeholder {
     border: 1px dashed var(--nv-color-border);
     padding: var(--nv-space-lg);
     color: var(--nv-color-ink-muted);
