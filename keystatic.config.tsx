@@ -273,6 +273,17 @@ const partnerLogoBarSection = () =>
     { label: 'Partner logo bar' },
   );
 
+const featuredPartnershipSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      challenge: text('Challenge', { multiline: true }),
+      delivered: text('What we delivered', { multiline: true }),
+      result: text('Measurable result', { multiline: true }),
+    },
+    { label: 'Featured partnership case study' },
+  );
+
 const homepageTestimonialsSection = () =>
   fields.object(
     {
@@ -832,6 +843,7 @@ export default config({
         partners: partnerLogoBarSection(),
         implementation: implementationStepsSection(),
         audienceRouter: audienceRouterSection(),
+        featuredPartnership: featuredPartnershipSection(),
         testimonials: homepageTestimonialsSection(),
         cta: ctaSection('Call to action', { secondary: true }),
       },

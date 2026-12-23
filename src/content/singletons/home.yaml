@@ -118,6 +118,11 @@ audienceRouter:
         Talk with Nerdvana about bringing hands-on STEM and engineering
         experiences into your learning setting.
       href: /contact/
+featuredPartnership:
+  heading: Featured Partnership
+  challenge: Add a concise, approved summary of the partner challenge.
+  delivered: Add a concise summary of the program, instruction, and equipment delivered.
+  result: Add a verified measurable result when approved for publication.
 testimonials:
   heading: What Partners Say
   testimonials:
