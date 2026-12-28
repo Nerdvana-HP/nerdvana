@@ -8,6 +8,8 @@ import ProofStrip from '../../components/ProofStrip.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import PartnershipLogos from '../../components/PartnershipLogos.astro';
 import MediaGallery from '../../components/MediaGallery.astro';
+import CaseStudyCallouts from '../../components/CaseStudyCallouts.astro';
+import CaseStudyFigure from '../../components/CaseStudyFigure.astro';
 import ContextualCta from '../../components/ContextualCta.astro';
 import { getSingleton } from '../../lib/content';
 
@@ -90,10 +92,51 @@ const closing = [
 
   {reach.length > 0 && <ProofStrip heading={l.reach} items={reach} />}
 
-  {narrative.map((s) => (
-    <Section heading={s.heading}>
-      <Paragraphs text={s.text} />
-    </Section>
+  {isDonna && (
+    <CaseStudyCallouts
+      heading="Program at a glance"
+      items={[
+        { value: '100+', label: 'Students participated' },
+        { value: '96', label: 'Instructional hours' },
+        { value: '5', label: 'Weeks of programming' },
+        { value: '8', label: 'Engineering challenges' },
+      ]}
+    />
+  )}
+
+  {narrative.map((s, index) => (
+    <>
+      <Section heading={s.heading}>
+        <Paragraphs text={s.text} />
+      </Section>
+      {isDonna && index === 0 && (
+        <CaseStudyFigure
+          src="/images/case-studies/donna-summer/navigation-activity.webp"
+          alt="Students collaborating on a hands-on classroom activity"
+          caption="Students work through a hands-on mission activity."
+          width={675}
+          height={900}
+        />
+      )}
+      {isDonna && index === 2 && (
+        <CaseStudyFigure
+          src="/images/case-studies/donna-summer/student-design.webp"
+          alt="Students using computers and materials during a design activity"
+          caption="Students use technical tools as part of their engineering work."
+          width={768}
+          height={432}
+        />
+      )}
+      {isDonna && index === 3 && (
+        <CaseStudyFigure
+          src="/images/case-studies/donna-summer/engineering-showcase.webp"
+          alt="Student engineering models and materials arranged for a showcase"
+          caption="Engineering projects on display during the summer showcase."
+          width={1200}
+          height={900}
+        />
+      )}
+    </>
   ))}
 
   {isDonna && (
@@ -102,6 +145,18 @@ const closing = [
       { src: '/images/case-studies/donna-summer/team-challenge.webp', alt: 'Students collaborating around a hands-on engineering activity', caption: 'Collaborative engineering challenge' },
       { src: '/images/case-studies/donna-summer/design-workshop.webp', alt: 'Students and an instructor working on a design activity', caption: 'Design workshop' },
     ]} />
+  )}
+
+  {isDonna && (
+    <CaseStudyCallouts
+      heading="Student survey highlights"
+      items={[
+        { value: '61', label: 'Survey responses across the program' },
+        { value: '98%', label: 'Elementary respondents reported increased confidence' },
+        { value: '100%', label: 'Secondary respondents reported increased confidence' },
+      ]}
+      note="Results are self-reported. The impact report lists 61 responses overall and does not specify the number of respondents in each grade group."
+    />
   )}
 
   {data.outcomes.length > 0 && (

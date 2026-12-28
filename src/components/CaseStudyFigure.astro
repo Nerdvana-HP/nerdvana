@@ -1,0 +1,37 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+const { src, alt, caption, width, height } = Astro.props;
+---
+
+<figure class="case-figure">
+  <img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .case-figure {
+    width: min(calc(100% - 2rem), 52rem);
+    margin: 0 auto var(--nv-space-xl);
+  }
+  .case-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 34rem;
+    object-fit: contain;
+    background: var(--nv-color-surface-muted);
+    border-radius: var(--nv-radius-md);
+  }
+  .case-figure figcaption {
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-sm);
+    margin-top: var(--nv-space-xs);
+  }
+</style>

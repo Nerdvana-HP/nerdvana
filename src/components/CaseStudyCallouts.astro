@@ -1,0 +1,59 @@
+---
+interface Props {
+  heading: string;
+  items: { value: string; label: string }[];
+  note?: string;
+}
+
+const { heading, items, note } = Astro.props;
+---
+
+<section class="case-callouts">
+  <div class="container-page">
+    <h2>{heading}</h2>
+    <ul role="list">
+      {items.map((item) => (
+        <li>
+          <span class="case-callouts__value">{item.value}</span>
+          <span>{item.label}</span>
+        </li>
+      ))}
+    </ul>
+    {note && <p>{note}</p>}
+  </div>
+</section>
+
+<style>
+  .case-callouts {
+    background: var(--nv-color-surface-muted);
+    padding-block: var(--nv-space-xl);
+  }
+  .case-callouts h2 {
+    margin-bottom: var(--nv-space-md);
+  }
+  .case-callouts ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--nv-space-md);
+  }
+  .case-callouts li {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nv-space-2xs);
+    background: white;
+    border-left: 0.25rem solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-sm);
+    padding: var(--nv-space-md);
+  }
+  .case-callouts__value {
+    font-size: var(--nv-font-size-2xl);
+    color: var(--nv-color-primary);
+    font-weight: 700;
+    line-height: var(--nv-line-height-tight);
+  }
+  .case-callouts p {
+    margin-top: var(--nv-space-md);
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-sm);
+  }
+</style>
