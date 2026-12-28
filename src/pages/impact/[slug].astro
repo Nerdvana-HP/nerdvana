@@ -4,6 +4,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Section from '../../components/Section.astro';
 import Paragraphs from '../../components/Paragraphs.astro';
+import RichText from '../../components/RichText.astro';
 import ProofStrip from '../../components/ProofStrip.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import PartnershipLogos from '../../components/PartnershipLogos.astro';
@@ -67,7 +68,7 @@ const closing = [
           {data.title}
         </h1>
         {data.partnerContext && (
-          <div class="mt-md">
+          <div class:list={['mt-md', isDonna && 'case-study-body']}>
             <Paragraphs text={data.partnerContext} />
           </div>
         )}
@@ -107,7 +108,19 @@ const closing = [
   {narrative.map((s, index) => (
     <>
       <Section heading={s.heading}>
-        <Paragraphs text={s.text} />
+        <div class:list={[isDonna && 'case-study-body']}>
+          {isDonna ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
+        </div>
+        {isDonna && index === 0 && (
+          <div class="case-study-downloads">
+            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/space-mission-engineering-outline.pdf" download>
+              Download the summer STEM outline (PDF)
+            </a>
+            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/summer-program-impact-report.pdf" download>
+              Download the impact report (PDF)
+            </a>
+          </div>
+        )}
       </Section>
       {isDonna && index === 0 && (
         <CaseStudyFigure
@@ -161,7 +174,7 @@ const closing = [
 
   {data.outcomes.length > 0 && (
     <Section heading={l.outcomes}>
-      <ul class="grid max-w-measure list-disc gap-2xs pl-lg">
+      <ul class:list={['grid max-w-measure list-disc gap-2xs pl-lg', isDonna && 'case-study-outcomes']}>
         {data.outcomes.map((o) => (
           <li>{o}</li>
         ))}
@@ -193,7 +206,9 @@ const closing = [
 
   {closing.map((s) => (
     <Section heading={s.heading}>
-      <Paragraphs text={s.text} />
+      <div class:list={[isDonna && 'case-study-body']}>
+        {isDonna ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
+      </div>
     </Section>
   ))}
 
@@ -207,17 +222,6 @@ const closing = [
     </div>
   )}
   {isDonna && (
-    <Section heading="Program materials">
-      <p class="max-w-measure">Explore the original Space Mission Engineering outline used to plan the summer sequence.</p>
-      <p class="mt-md">
-        <a class="btn btn-secondary" href="/files/case-studies/donna-summer/space-mission-engineering-outline.pdf" download>
-          Download the summer STEM outline (PDF)
-        </a>
-      </p>
-    </Section>
-  )}
-
-  {isDonna && (
     <ContextualCta
       heading="Plan a summer STEM partnership"
       expectation="Discuss a coordinated, hands-on STEM program for your students and summer calendar."
@@ -227,3 +231,28 @@ const closing = [
     />
   )}
 </BaseLayout>
+
+<style>
+  :global(.case-study-body .prose-basic) {
+    font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
+    line-height: 1.75;
+  }
+  :global(.case-study-body strong) {
+    color: #662370;
+    background: #f5e6f7;
+    padding-inline: 0.15em;
+    border-radius: 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .case-study-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-sm);
+    margin-top: var(--nv-space-lg);
+  }
+  .case-study-outcomes {
+    font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
+    line-height: 1.75;
+  }
+</style>
