@@ -1,71 +1,68 @@
 seo:
-  title: '[PLACEHOLDER] District partnerships'
-  description: '[PLACEHOLDER] Search result description for the district partnerships page.'
+  title: District Partnerships | Nerdvana
+  description: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies,
+    and workforce-readiness experiences for students.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] District partnerships heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: District Partnerships
+  heading: Build a district STEM partnership around your priorities.
+  lede: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies,
+    and workforce-readiness experiences for students.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Explore a District Partnership
     href: /contact/
   secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
-  image:
-    src: /images/singletons/district-partnerships/hero.svg
-    alt: '[PLACEHOLDER] Description of the district partnerships hero image'
+    label: Explore STEM Offerings
+    href: /#carousel-106
+  image: {}
 challenge:
-  heading: '[PLACEHOLDER] Challenge heading'
-  body: |
-    [PLACEHOLDER] Challenge paragraph with **bold text** and a [placeholder link](/about/).
+  heading: Coordinate across campuses
+  body: 'District teams often need a consistent program approach that still fits each campus schedule.
+    We can help plan grade levels, student groups, staffing, and equipment around your district priorities.
+    Start with the campuses and funding timelines involved.
 
-    ### [PLACEHOLDER] Subheading
 
-    - [PLACEHOLDER] List item one
-    - [PLACEHOLDER] List item two
-    - [PLACEHOLDER] List item three
+    Explore [After-School STEM](/after-school-stem/), [Summer STEM](/summer-stem/), and [Engineering Residencies](/engineering-residencies/)
+    for more information.'
 proof:
-  heading: '[PLACEHOLDER] By the numbers'
+  heading: Nerdvana at a glance
   items:
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] First metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Second metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Third metric'
+  - value: 10 years
+    label: Delivering STEM programming
+  - value: 50,000+
+    label: K–12 students reached across Texas and India
+  - value: 25+
+    label: Districts, universities, and governmental partners
 approach:
-  heading: '[PLACEHOLDER] How implementation works'
-  intro: '[PLACEHOLDER] Short intro to the implementation steps.'
+  heading: How we plan and deliver
+  intro: We shape the scope with your team before sessions begin.
   steps:
-    - title: '[PLACEHOLDER] Step 1 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 1.'
-    - title: '[PLACEHOLDER] Step 2 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 2.'
-    - title: '[PLACEHOLDER] Step 3 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 3.'
-    - title: '[PLACEHOLDER] Step 4 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 4.'
+  - title: Discuss your goals
+    description: Identify learners, priority skills, timing, and any funding or site requirements.
+  - title: Shape the program
+    description: Select a hands-on format and align activities, materials, and staffing with the setting.
+  - title: Coordinate delivery
+    description: Confirm the schedule, site logistics, and responsibilities with your team.
+  - title: Deliver and review
+    description: Run the agreed sessions and discuss available outcomes and feedback with your team.
 programs:
-  heading: '[PLACEHOLDER] Programs'
-  intro: '[PLACEHOLDER] Intro to the featured programs.'
-  programs:
-    - drone-flight-autonomy
+  heading: Explore partnership options
+  intro: Discuss the right format for your learners.
+  programs: []
 caseStudies:
-  heading: '[PLACEHOLDER] Case studies'
-  intro: '[PLACEHOLDER] Intro to the case studies.'
-  caseStudies:
-    - example-isd-summer-program
-testimonial:
-  testimonial: jordan-example
+  heading: Partnership case studies
+  intro: ''
+  caseStudies: []
+testimonial: {}
 faq:
-  heading: '[PLACEHOLDER] Frequently asked questions'
+  heading: Planning questions
   faqs:
-    - example-question-one
-    - example-question-two
+  - program-format
+  - equipment-and-staffing
+  - planning-a-partnership
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Explore a District Partnership
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: district-partnerships-cta

@@ -1,61 +1,61 @@
 seo:
-  title: '[PLACEHOLDER] Solutions'
-  description: '[PLACEHOLDER] Search result description for the solutions page.'
+  title: STEM Partnerships | Nerdvana
+  description: Explore hands-on STEM partnerships for districts, charter networks, independent schools,
+    and families.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Solutions overview heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: Nerdvana partnerships
+  heading: Find a STEM partnership for your setting.
+  lede: Explore options for schools, districts, and families, from recurring enrichment to focused engineering
+    experiences.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Plan a Partnership
     href: /contact/
   secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
-  image:
-    src: /images/singletons/solutions-overview/hero.svg
-    alt: '[PLACEHOLDER] Description of the solutions overview hero image'
+    label: Explore Our Offerings
+    href: /#carousel-106
+  image: {}
 audienceRouter:
-  heading: '[PLACEHOLDER] Who we work with'
-  intro: '[PLACEHOLDER] Short intro routing each audience to its page.'
+  heading: Who we work with
+  intro: Choose the setting closest to yours to explore planning options.
   cards:
-    - label: '[PLACEHOLDER] Districts'
-      description: '[PLACEHOLDER] One line for districts.'
-      href: /solutions/district-partnerships/
-    - label: '[PLACEHOLDER] Charter networks'
-      description: '[PLACEHOLDER] One line for charter networks.'
-      href: /solutions/charter-networks/
-    - label: '[PLACEHOLDER] Independent schools'
-      description: '[PLACEHOLDER] One line for independent schools.'
-      href: /solutions/independent-schools/
-    - label: '[PLACEHOLDER] Families'
-      description: '[PLACEHOLDER] One line for families.'
-      href: /families/parents/
+  - label: Districts
+    description: Coordinate STEM programs across campuses and grade levels.
+    href: /solutions/district-partnerships/
+  - label: Charter networks
+    description: Plan shared programming with campus-level scheduling in mind.
+    href: /solutions/charter-networks/
+  - label: Independent schools
+    description: Shape enrichment and residencies around your school calendar.
+    href: /solutions/independent-schools/
+  - label: Families
+    description: Explore hands-on learning options for families and homeschool groups.
+    href: /families/parents/
 steps:
-  heading: '[PLACEHOLDER] How implementation works'
-  intro: '[PLACEHOLDER] Short intro to the implementation steps.'
+  heading: How we plan and deliver
+  intro: We shape the scope with your team before sessions begin.
   steps:
-    - title: '[PLACEHOLDER] Step 1 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 1.'
-    - title: '[PLACEHOLDER] Step 2 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 2.'
-    - title: '[PLACEHOLDER] Step 3 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 3.'
-    - title: '[PLACEHOLDER] Step 4 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 4.'
+  - title: Discuss your goals
+    description: Identify learners, priority skills, timing, and any funding or site requirements.
+  - title: Shape the program
+    description: Select a hands-on format and align activities, materials, and staffing with the setting.
+  - title: Coordinate delivery
+    description: Confirm the schedule, site logistics, and responsibilities with your team.
+  - title: Deliver and review
+    description: Run the agreed sessions and discuss available outcomes and feedback with your team.
 caseStudies:
-  heading: '[PLACEHOLDER] Featured case studies'
-  intro: '[PLACEHOLDER] Intro to the case studies.'
-  caseStudies:
-    - example-isd-summer-program
+  heading: Partnership case studies
+  intro: ''
+  caseStudies: []
 faq:
-  heading: '[PLACEHOLDER] Frequently asked questions'
+  heading: Planning questions
   faqs:
-    - example-question-one
-    - example-question-two
+  - planning-a-partnership
+  - program-format
+  - funding-conversation
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Plan a partnership with Nerdvana
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: solutions-cta
