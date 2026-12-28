@@ -1,4 +1,6 @@
 ---
+import { isIndexablePath } from '../lib/seo-policy.mjs';
+
 interface Props {
   title: string;
   description: string;
@@ -8,12 +10,13 @@ interface Props {
 
 const { title, description, siteName, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const excludeFromSearch = noindex || !isIndexablePath(Astro.url.pathname);
 ---
 
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex" />}
+{excludeFromSearch && <meta name="robots" content="noindex" />}
 
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content={siteName} />

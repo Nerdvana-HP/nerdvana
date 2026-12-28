@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import netlify from '@astrojs/netlify';
 import keystatic from '@keystatic/astro';
+import { isIndexablePath } from './src/lib/seo-policy.mjs';
 
 /**
  * Keystatic GitHub mode: browser editor uses GitHub authentication.
@@ -28,7 +29,7 @@ export default defineConfig({
     // Never add a `client:*` directive to a public page or component.
     react(),
     keystatic(),
-    sitemap({ filter: (page) => !page.includes('/contact/thanks/') }),
+    sitemap({ filter: (page) => isIndexablePath(new URL(page).pathname) }),
   ],
   vite: {
     plugins: [tailwindcss()],
