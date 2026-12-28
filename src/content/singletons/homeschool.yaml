@@ -12,12 +12,11 @@ hero:
   image: {}
 intro:
   heading: Start with your learners
-  body: Groups can plan around student ages, available time, and interests. Activities may include coding,
-    design, robotics, and other hands-on challenges. Share your group size and location to explore options.
+  body: Homeschool co-ops and learning groups can share student ages, group size, location, and available time. Activities may include robotics, coding, and design challenges. We can discuss how to group learners and select materials for the proposed session.
 offerings:
   heading: Explore group options
   intro: Availability depends on the schedule and group needs.
-  emptyMessage: Contact Nerdvana to discuss a potential session for your group.
+  emptyMessage: Contact Nerdvana with your group size, age range, preferred dates, and location to discuss a tailored session.
 faq:
   heading: Planning questions
   faqs:

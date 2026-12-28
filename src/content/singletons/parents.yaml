@@ -12,13 +12,11 @@ hero:
   image: {}
 intro:
   heading: Start with your learners
-  body: If you are looking for an experience for your child, share their age, interests, and the type
-    of activity you have in mind. We can discuss whether a group session or school partnership is a suitable
-    fit.
+  body: If you are looking for a STEM experience for your child, share their age, interests, and the type of activity you have in mind. We can discuss whether a school or group session may be a suitable fit. For co-op planning, visit [Homeschool STEM](/families/homeschool/).
 offerings:
   heading: Explore group options
   intro: Availability depends on the schedule and group needs.
-  emptyMessage: Contact Nerdvana to discuss a potential session for your group.
+  emptyMessage: Contact Nerdvana to discuss possible group sessions. Availability and format depend on the learners, location, and schedule.
 faq:
   heading: Planning questions
   faqs:

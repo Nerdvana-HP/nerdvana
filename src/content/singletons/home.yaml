@@ -139,25 +139,17 @@ implementation:
 audienceRouter:
   eyebrow: Partnerships for institutional needs
   heading: Built to work with your students and setting
-  intro: >-
-    Nerdvana works with schools, districts, and workforce organizations to bring
-    structured STEM and workforce-readiness programming into practice.
+  intro: Nerdvana works with schools, districts, and workforce organizations to bring structured STEM and workforce-readiness programming into practice.
   cards:
-    - label: Schools & Districts
-      description: >-
-        Build recurring or seasonal STEM programming around your students and
-        school priorities.
-      href: /contact/
-    - label: Workforce & Pre-ETS Partners
-      description: >-
-        Explore workforce-readiness programming for eligible students with
-        disabilities.
-      href: /contact/
-    - label: Education Partners
-      description: >-
-        Talk with Nerdvana about bringing hands-on STEM and engineering
-        experiences into your learning setting.
-      href: /contact/
+  - label: Schools & Districts
+    description: Explore recurring, seasonal, and career-connected STEM partnerships for your institution.
+    href: /solutions/
+  - label: Workforce & Pre-ETS Partners
+    description: Explore workforce-readiness programming for eligible students with disabilities.
+    href: /workforce/pre-ets/
+  - label: Families & Homeschool Groups
+    description: Discuss hands-on STEM experiences for students and learning groups.
+    href: /families/parents/
 featuredPartnership:
   heading: Featured Partnership
   challenge: Add a concise, approved summary of the partner challenge.

@@ -1,12 +1,10 @@
 seo:
   title: STEM Partnerships | Nerdvana
-  description: Explore hands-on STEM partnerships for districts, charter networks, independent schools,
-    and families.
+  description: Explore hands-on STEM partnerships for districts, charter networks, independent schools, and families.
 hero:
   eyebrow: Nerdvana partnerships
   heading: Find a STEM partnership for your setting.
-  lede: Explore options for schools, districts, and families, from recurring enrichment to focused engineering
-    experiences.
+  lede: Explore options for schools, districts, and families, from recurring enrichment to focused engineering experiences.
   primaryAction:
     label: Plan a Partnership
     href: /contact/
@@ -30,9 +28,15 @@ audienceRouter:
   - label: Families
     description: Explore hands-on learning options for families and homeschool groups.
     href: /families/parents/
+  - label: ACE & Expanded Learning
+    description: Plan recurring after-school STEM sessions around campus schedules.
+    href: /solutions/ace-expanded-learning/
+  - label: CTE & STEM Innovation
+    description: Explore career-connected engineering challenges and residencies.
+    href: /solutions/cte-stem-innovation/
 steps:
   heading: How we plan and deliver
-  intro: We shape the scope with your team before sessions begin.
+  intro: We plan the scope with your team before sessions begin.
   steps:
   - title: Discuss your goals
     description: Identify learners, priority skills, timing, and any funding or site requirements.
