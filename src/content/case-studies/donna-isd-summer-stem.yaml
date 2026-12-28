@@ -41,4 +41,6 @@ nextPhase: >-
   The report recommends continuing mission-based engineering experiences,
   expanding opportunities in programming and autonomous systems, and giving
   students more time to present their work.
-heroImage: {}
+heroImage:
+  src: /images/case-studies/donna-summer/mission-coding.webp
+  alt: Students working together at a computer and engineering project station

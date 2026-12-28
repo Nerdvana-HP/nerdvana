@@ -6,6 +6,9 @@ import Section from '../../components/Section.astro';
 import Paragraphs from '../../components/Paragraphs.astro';
 import ProofStrip from '../../components/ProofStrip.astro';
 import Testimonial from '../../components/Testimonial.astro';
+import PartnershipLogos from '../../components/PartnershipLogos.astro';
+import MediaGallery from '../../components/MediaGallery.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
 import { getSingleton } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -17,7 +20,8 @@ interface Props {
   caseStudy: CollectionEntry<'caseStudies'>;
 }
 
-const { data } = Astro.props.caseStudy;
+const { id, data } = Astro.props.caseStudy;
+const isDonna = id === 'donna-isd-summer-stem';
 const { detailLabels: l } = await getSingleton('impactHub');
 const number = new Intl.NumberFormat('en-US');
 
@@ -80,6 +84,10 @@ const closing = [
     </div>
   </section>
 
+  {isDonna && (
+    <PartnershipLogos partnerName="Donna ISD" partnerLogo="/images/partners/donna-isd.webp" />
+  )}
+
   {reach.length > 0 && <ProofStrip heading={l.reach} items={reach} />}
 
   {narrative.map((s) => (
@@ -87,6 +95,14 @@ const closing = [
       <Paragraphs text={s.text} />
     </Section>
   ))}
+
+  {isDonna && (
+    <MediaGallery heading="Summer STEM in action" images={[
+      { src: '/images/case-studies/donna-summer/showcase-group.webp', alt: 'Students posing together at the summer program showcase', caption: 'Summer program showcase' },
+      { src: '/images/case-studies/donna-summer/team-challenge.webp', alt: 'Students collaborating around a hands-on engineering activity', caption: 'Collaborative engineering challenge' },
+      { src: '/images/case-studies/donna-summer/design-workshop.webp', alt: 'Students and an instructor working on a design activity', caption: 'Design workshop' },
+    ]} />
+  )}
 
   {data.outcomes.length > 0 && (
     <Section heading={l.outcomes}>
@@ -134,5 +150,14 @@ const closing = [
         {data.reportFile.split('.').pop()?.toUpperCase()})
       </a>
     </div>
+  )}
+  {isDonna && (
+    <ContextualCta
+      heading="Plan a summer STEM partnership"
+      expectation="Discuss a coordinated, hands-on STEM program for your students and summer calendar."
+      action={{ label: 'Plan a Summer STEM Partnership', href: '/contact/' }}
+      sourceTag="donna-summer-case-study"
+      secondaryAction={{ label: 'Explore Summer STEM', href: '/summer-stem/' }}
+    />
   )}
 </BaseLayout>
