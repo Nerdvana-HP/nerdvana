@@ -1,12 +1,10 @@
 seo:
   title: Charter Networks | Nerdvana
-  description: Work with Nerdvana to shape recurring or seasonal hands-on STEM programming around the
-    needs of your campuses.
+  description: Work with Nerdvana to shape recurring or seasonal hands-on STEM programming around the needs of your campuses.
 hero:
   eyebrow: Charter Networks
   heading: Plan STEM experiences across your charter network.
-  lede: Work with Nerdvana to shape recurring or seasonal hands-on STEM programming around the needs of
-    your campuses.
+  lede: Work with Nerdvana to shape recurring or seasonal hands-on STEM programming around the needs of your campuses.
   primaryAction:
     label: Discuss a Network Partnership
     href: /contact/
@@ -16,11 +14,13 @@ hero:
   image: {}
 challenge:
   heading: Balance consistency and campus needs
-  body: 'Network teams may need a shared experience with different schedules or grade bands at each campus.
-    We can discuss a common scope and identify the local adjustments needed for staffing, space, and materials.
+  body: 'Charter network teams can plan a shared STEM experience across campuses while adapting delivery to local calendars and grade bands. A common project scope can help network leaders coordinate materials and expectations across sites.
 
 
-    Explore [After-School STEM](/after-school-stem/) and [Summer STEM](/summer-stem/) for more information.'
+    Share the campuses, student groups, and available teaching windows. We can discuss recurring after-school sessions or a summer program, along with space, equipment, and campus responsibilities.
+
+
+    Explore [After-School STEM](/after-school-stem/) and [Summer STEM](/summer-stem/) to compare formats.'
 proof:
   heading: Nerdvana at a glance
   items:
@@ -34,14 +34,14 @@ approach:
   heading: How we plan and deliver
   intro: We shape the scope with your team before sessions begin.
   steps:
-  - title: Discuss your goals
-    description: Identify learners, priority skills, timing, and any funding or site requirements.
-  - title: Shape the program
-    description: Select a hands-on format and align activities, materials, and staffing with the setting.
+  - title: Define the network scope
+    description: Identify participating campuses and shared learning priorities.
+  - title: Adapt by campus
+    description: Discuss grade bands, project themes, and local scheduling needs.
   - title: Coordinate delivery
-    description: Confirm the schedule, site logistics, and responsibilities with your team.
-  - title: Deliver and review
-    description: Run the agreed sessions and discuss available outcomes and feedback with your team.
+    description: Confirm site contacts, equipment logistics, and session calendars.
+  - title: Compare feedback
+    description: Review participation and campus feedback with the network team.
 programs:
   heading: Explore partnership options
   intro: Discuss the right format for your learners.
@@ -54,9 +54,9 @@ testimonial: {}
 faq:
   heading: Planning questions
   faqs:
+  - charter-networks-planning
   - program-format
   - equipment-and-staffing
-  - planning-a-partnership
 cta:
   heading: Discuss a Network Partnership
   expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.

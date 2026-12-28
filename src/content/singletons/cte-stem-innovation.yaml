@@ -1,12 +1,10 @@
 seo:
   title: CTE & STEM Innovation | Nerdvana
-  description: Explore engineering residencies and STEM experiences that give students time to investigate
-    a problem, build a prototype, and explain their decisions.
+  description: Explore engineering residencies and STEM experiences that give students time to investigate a problem, build a prototype, and explain their decisions.
 hero:
   eyebrow: CTE & STEM Innovation
   heading: Connect technical learning with hands-on design.
-  lede: Explore engineering residencies and STEM experiences that give students time to investigate a
-    problem, build a prototype, and explain their decisions.
+  lede: Explore engineering residencies and STEM experiences that give students time to investigate a problem, build a prototype, and explain their decisions.
   primaryAction:
     label: Plan a CTE or STEM Residency
     href: /contact/
@@ -16,12 +14,13 @@ hero:
   image: {}
 challenge:
   heading: Bring career-connected projects into focus
-  body: 'CTE and P-TECH teams can use a residency to explore a focused engineering challenge. Potential
-    themes include aviation, robotics, product design, and space engineering. We can discuss how the project
-    fits your course goals, equipment access, and schedule.
+  body: 'CTE, P-TECH, and career-connected learning teams can plan a focused residency around an engineering challenge. Students can investigate a problem, build a prototype, test it, and explain their design decisions using tools selected for the project.
 
 
-    Explore [Engineering Residencies](/engineering-residencies/) for more information.'
+    Start with the course objectives, student experience, available lab space, and time on campus. Potential themes include robotics, aviation, product design, and space engineering. Equipment and activity selection depend on the agreed scope.
+
+
+    Explore [Engineering Residencies](/engineering-residencies/) or discuss [Pre-ETS Workforce Programs](/pre-ets-workforce-programs/) with your special education or workforce team.'
 proof:
   heading: Nerdvana at a glance
   items:
@@ -35,14 +34,14 @@ approach:
   heading: How we plan and deliver
   intro: We shape the scope with your team before sessions begin.
   steps:
-  - title: Discuss your goals
-    description: Identify learners, priority skills, timing, and any funding or site requirements.
-  - title: Shape the program
-    description: Select a hands-on format and align activities, materials, and staffing with the setting.
-  - title: Coordinate delivery
-    description: Confirm the schedule, site logistics, and responsibilities with your team.
-  - title: Deliver and review
-    description: Run the agreed sessions and discuss available outcomes and feedback with your team.
+  - title: Identify course goals
+    description: Share the pathway, grade level, and technical skills students are developing.
+  - title: Choose a challenge
+    description: Discuss a project theme, tools, and the evidence students could produce.
+  - title: Prepare the site
+    description: Confirm lab space, safety procedures, instructor roles, and the calendar.
+  - title: Review student work
+    description: Discuss prototypes, design explanations, and feedback with your teaching team.
 programs:
   heading: Explore partnership options
   intro: Discuss the right format for your learners.
@@ -55,9 +54,9 @@ testimonial: {}
 faq:
   heading: Planning questions
   faqs:
+  - cte-stem-innovation-planning
   - program-format
   - equipment-and-staffing
-  - planning-a-partnership
 cta:
   heading: Plan a CTE or STEM Residency
   expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.

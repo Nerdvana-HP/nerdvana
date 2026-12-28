@@ -1,12 +1,10 @@
 seo:
   title: District Partnerships | Nerdvana
-  description: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies,
-    and workforce-readiness experiences for students.
+  description: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies, and workforce-readiness experiences for students.
 hero:
   eyebrow: District Partnerships
   heading: Build a district STEM partnership around your priorities.
-  lede: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies,
-    and workforce-readiness experiences for students.
+  lede: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies, and workforce-readiness experiences for students.
   primaryAction:
     label: Explore a District Partnership
     href: /contact/
@@ -16,13 +14,13 @@ hero:
   image: {}
 challenge:
   heading: Coordinate across campuses
-  body: 'District teams often need a consistent program approach that still fits each campus schedule.
-    We can help plan grade levels, student groups, staffing, and equipment around your district priorities.
-    Start with the campuses and funding timelines involved.
+  body: 'District teams can plan a common STEM experience across campuses while allowing for different bell schedules, grade bands, and site needs. Start by identifying participating campuses, student counts, and the goals each site wants to address.
 
 
-    Explore [After-School STEM](/after-school-stem/), [Summer STEM](/summer-stem/), and [Engineering Residencies](/engineering-residencies/)
-    for more information.'
+    Possible formats include recurring after-school sessions, a summer program, or a focused engineering residency. We can discuss instructor coverage, equipment movement, and a delivery calendar with your district team.
+
+
+    Explore [After-School STEM](/after-school-stem/), [Summer STEM](/summer-stem/), or [Engineering Residencies](/engineering-residencies/). For specialized planning, see [ACE & Expanded Learning](/solutions/ace-expanded-learning/), [CTE & STEM Innovation](/solutions/cte-stem-innovation/), and [Pre-ETS Workforce Programs](/pre-ets-workforce-programs/).'
 proof:
   heading: Nerdvana at a glance
   items:
@@ -36,14 +34,14 @@ approach:
   heading: How we plan and deliver
   intro: We shape the scope with your team before sessions begin.
   steps:
-  - title: Discuss your goals
-    description: Identify learners, priority skills, timing, and any funding or site requirements.
-  - title: Shape the program
-    description: Select a hands-on format and align activities, materials, and staffing with the setting.
-  - title: Coordinate delivery
-    description: Confirm the schedule, site logistics, and responsibilities with your team.
-  - title: Deliver and review
-    description: Run the agreed sessions and discuss available outcomes and feedback with your team.
+  - title: Map campus needs
+    description: Identify campuses, grade bands, student counts, and district priorities.
+  - title: Select the format
+    description: Discuss recurring sessions, summer delivery, or a residency for each site.
+  - title: Confirm logistics
+    description: Coordinate calendars, space, staffing, equipment, and purchasing requirements.
+  - title: Review delivery
+    description: Discuss attendance, project work, and partner feedback as agreed in the scope.
 programs:
   heading: Explore partnership options
   intro: Discuss the right format for your learners.
@@ -56,9 +54,9 @@ testimonial: {}
 faq:
   heading: Planning questions
   faqs:
+  - district-partnerships-planning
   - program-format
   - equipment-and-staffing
-  - planning-a-partnership
 cta:
   heading: Explore a District Partnership
   expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.

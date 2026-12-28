@@ -1,12 +1,10 @@
 seo:
   title: ACE & Expanded Learning | Nerdvana
-  description: Plan recurring hands-on STEM experiences for after-school and expanded learning settings,
-    with activities shaped around your students and schedule.
+  description: Plan recurring hands-on STEM experiences for after-school and expanded learning settings, with activities shaped around your students and schedule.
 hero:
   eyebrow: ACE & Expanded Learning
   heading: Make after-school time a place to build and explore.
-  lede: Plan recurring hands-on STEM experiences for after-school and expanded learning settings, with
-    activities shaped around your students and schedule.
+  lede: Plan recurring hands-on STEM experiences for after-school and expanded learning settings, with activities shaped around your students and schedule.
   primaryAction:
     label: Discuss an After-School Partnership
     href: /contact/
@@ -16,12 +14,13 @@ hero:
   image: {}
 challenge:
   heading: Fit STEM into the after-school day
-  body: 'A strong after-school experience gives students a structured opportunity to build, test, and
-    improve ideas. We can discuss recurring sessions, campus rotations, and projects that fit your expanded
-    learning goals. Your team can identify the grades and times that need coverage.
+  body: 'ACE and expanded learning teams can use recurring STEM sessions to give students time to build, test, and improve ideas after the school day. Planning can account for attendance patterns, transportation windows, campus rotations, and the time available between dismissal and pickup.
 
 
-    Explore [After-School STEM Partnerships](/after-school-stem/) for more information.'
+    Bring your proposed campuses, grade levels, session length, and priority skills. We can discuss how projects and materials could fit your schedule and what site support would be needed.
+
+
+    Explore [After-School STEM Partnerships](/after-school-stem/) and [Summer STEM Partnerships](/summer-stem/) for seasonal options.'
 proof:
   heading: Nerdvana at a glance
   items:
@@ -35,14 +34,14 @@ approach:
   heading: How we plan and deliver
   intro: We shape the scope with your team before sessions begin.
   steps:
-  - title: Discuss your goals
-    description: Identify learners, priority skills, timing, and any funding or site requirements.
-  - title: Shape the program
-    description: Select a hands-on format and align activities, materials, and staffing with the setting.
-  - title: Coordinate delivery
-    description: Confirm the schedule, site logistics, and responsibilities with your team.
-  - title: Deliver and review
-    description: Run the agreed sessions and discuss available outcomes and feedback with your team.
+  - title: Identify the students
+    description: Share grade bands, expected attendance, and expanded learning goals.
+  - title: Plan the sessions
+    description: Choose recurring projects and a session length that fits the after-school window.
+  - title: Coordinate sites
+    description: Confirm calendars, pickup procedures, space, and staff responsibilities.
+  - title: Review the experience
+    description: Discuss participation, student work, and site feedback with the ACE team.
 programs:
   heading: Explore partnership options
   intro: Discuss the right format for your learners.
@@ -55,9 +54,9 @@ testimonial: {}
 faq:
   heading: Planning questions
   faqs:
+  - ace-expanded-learning-planning
   - program-format
   - equipment-and-staffing
-  - planning-a-partnership
 cta:
   heading: Discuss an After-School Partnership
   expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.

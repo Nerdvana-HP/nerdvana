@@ -1,12 +1,10 @@
 seo:
   title: Pre-ETS Workforce Programs | Nerdvana
-  description: Nerdvana works with special education and workforce teams to plan hands-on career-readiness
-    activities for eligible students.
+  description: Nerdvana works with special education and workforce teams to plan hands-on career-readiness activities for eligible students.
 hero:
   eyebrow: Pre-ETS Workforce Programs
   heading: Explore technical skills through Pre-ETS experiences.
-  lede: Nerdvana works with special education and workforce teams to plan hands-on career-readiness activities
-    for eligible students.
+  lede: Nerdvana works with special education and workforce teams to plan hands-on career-readiness activities for eligible students.
   primaryAction:
     label: Plan a Pre-ETS Partnership
     href: /contact/
@@ -16,13 +14,13 @@ hero:
   image: {}
 challenge:
   heading: Plan with student needs in mind
-  body: 'A planning conversation can cover career-readiness goals, student groups, accommodations, site
-    logistics, and scheduling. Activities can introduce technical tools and encourage students to practice
-    problem-solving and communication. Your team should confirm eligibility and program requirements with
-    the appropriate agency.
+  body: 'Special education and workforce teams can plan hands-on technical activities that give students opportunities to practice problem-solving, communication, and career exploration. Planning should include the appropriate agency contacts and the needs of the participating students.
 
 
-    Explore [Pre-ETS Workforce Programs](/pre-ets-workforce-programs/) for more information.'
+    Share the proposed group size, dates, location, accessibility needs, and career-readiness goals. Your team and the relevant agency should confirm eligibility, documentation, and authorization requirements before delivery is scheduled.
+
+
+    Explore [Pre-ETS Workforce Programs](/pre-ets-workforce-programs/) for the program overview.'
 proof:
   heading: Nerdvana at a glance
   items:
@@ -36,14 +34,14 @@ approach:
   heading: How we plan and deliver
   intro: We shape the scope with your team before sessions begin.
   steps:
-  - title: Discuss your goals
-    description: Identify learners, priority skills, timing, and any funding or site requirements.
-  - title: Shape the program
-    description: Select a hands-on format and align activities, materials, and staffing with the setting.
-  - title: Coordinate delivery
-    description: Confirm the schedule, site logistics, and responsibilities with your team.
-  - title: Deliver and review
-    description: Run the agreed sessions and discuss available outcomes and feedback with your team.
+  - title: Identify the group
+    description: Discuss career-readiness goals, student needs, and agency contacts.
+  - title: Select activities
+    description: Explore technical tasks and supports suited to the proposed group.
+  - title: Confirm requirements
+    description: Coordinate accommodations, site logistics, authorization, and documentation with the responsible team.
+  - title: Review delivery
+    description: Discuss participation and available activity records with the partner team.
 programs:
   heading: Explore partnership options
   intro: Discuss the right format for your learners.
@@ -56,9 +54,9 @@ testimonial: {}
 faq:
   heading: Planning questions
   faqs:
-  - pre-ets-planning
+  - pre-ets-audience-planning
+  - funding-conversation
   - equipment-and-staffing
-  - planning-a-partnership
 cta:
   heading: Plan a Pre-ETS Partnership
   expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
