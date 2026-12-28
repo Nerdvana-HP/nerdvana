@@ -1,0 +1,66 @@
+---
+import Section from './Section.astro';
+
+const experiences = [
+  {
+    title: 'Investigate planetary surfaces',
+    image: '/images/case-studies/donna-summer/navigation-activity.webp',
+    alt: 'Students measuring a classroom surface experiment',
+    description: 'Explore how impacts shape a surface, measure observations, and compare results.',
+  },
+  {
+    title: 'Build a mission prototype',
+    image: '/images/case-studies/donna-summer/student-design.webp',
+    alt: 'A student assembling a model beside a computer',
+    description: 'Turn an engineering idea into a physical model, test its design, and improve it.',
+  },
+  {
+    title: 'Share the final mission',
+    image: '/images/case-studies/donna-summer/engineering-showcase.webp',
+    alt: 'Student space mission models displayed at the engineering showcase',
+    description: 'Combine individual projects into a mission display and explain the team’s design decisions.',
+  },
+];
+---
+
+<Section heading="What learning can look like" intro="These moments come from Donna ISD’s summer Space Mission Engineering program.">
+  <div class="experience-grid">
+    {experiences.map((experience) => (
+      <article class="experience-card">
+        <img src={experience.image} alt={experience.alt} loading="lazy" decoding="async" />
+        <div>
+          <h3>{experience.title}</h3>
+          <p>{experience.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+</Section>
+
+<style>
+  .experience-grid {
+    display: grid;
+    gap: var(--nv-space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .experience-card {
+    overflow: hidden;
+    border: 1px solid var(--nv-color-border-subtle);
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface);
+  }
+  .experience-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center;
+  }
+  .experience-card div {
+    padding: var(--nv-space-lg);
+  }
+  .experience-card p {
+    margin-top: var(--nv-space-sm);
+    line-height: 1.6;
+  }
+</style>

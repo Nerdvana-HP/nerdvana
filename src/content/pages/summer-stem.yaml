@@ -11,44 +11,54 @@ blocks:
         experiences that fit the students, schedule, and goals of summer learning.
       primaryAction:
         label: Plan a Summer STEM Partnership
-        href: /contact/
+        href: /contact/?program=summer-stem-partnerships
       image:
         src: /images/singletons/home/spotlight/cards/1/image/src.jpg
         alt: Students collaborating on a hands-on summer STEM project
   - discriminant: programQuickSpecs
     value:
       heading: Program Quick Specs
-      gradeLevels: Confirm grade levels with your team.
+      gradeLevels: Donna ISD example served grades 3–12. Discuss your grade bands with our team.
       formatSchedule: One-week camp or custom summer schedule
       staffingMaterials: Instructors, curriculum, and equipment provided by Nerdvana
       location: On-site in the RGV, across Texas, or custom
   - discriminant: richText
     value:
-      heading: More than a one-day activity
+      heading: What Nerdvana brings to your district
       body: >-
-        Students get to explore a challenge, build and test ideas, and share what
-        they’ve learned. A summer partnership can connect hands-on activities into
-        a more complete experience, with the scope planned around your program’s
-        time and setting.
-  - discriminant: richText
+        - **Custom program design** tailored to your students, learning goals, and summer calendar.
+
+        - **Hands-on engineering challenges** that connect science, technology, and problem-solving through building and testing.
+
+        - **Instructors, curriculum, and equipment** to support delivery within the agreed program scope.
+
+        - **Coordinated scheduling** for participating sites, with space and staffing needs discussed in advance.
+
+        - **Student presentations** where the program includes a showcase and learners can explain their work.
+  - discriminant: implementationSteps
     value:
-      heading: Built around your summer program
-      body: >-
-        We’ll work with your team to understand the students you want to serve, your
-        calendar, and what you want them to take away. Then we’ll shape a STEM
-        experience that fits the way your summer program operates.
-  - discriminant: richText
+      heading: How we plan your summer program
+      intro: Start with your district’s priorities and shape the details together.
+      steps:
+        - title: Tell us about your students
+          description: Share your grade bands, approximate student counts, locations, goals, and preferred dates.
+        - title: Shape the experience
+          description: Discuss activities, staffing, equipment, space, and a schedule that fits your sites.
+        - title: Deliver and review
+          description: Run the agreed program and review student work and feedback with your team.
+  - discriminant: faqAccordion
     value:
-      heading: What students might explore
-      body: >-
-        Depending on your goals, experiences could include rockets, robotics,
-        coding, rover design, drone automation, space engineering, or other
-        hands-on challenges.
+      heading: Summer STEM planning questions
+      faqs:
+        - summer-stem-staffing
+        - summer-stem-space-equipment
+        - summer-stem-scheduling
+        - summer-stem-purchasing
   - discriminant: ctaBand
     value:
       heading: Let’s plan your summer
       expectation: Share your summer program goals with us. We’ll help you think through a STEM partnership that works for your students and schedule.
       action:
         label: Plan a Summer STEM Partnership
-        href: /contact/
+        href: /contact/?program=summer-stem-partnerships
       sourceTag: summer-stem-cta
