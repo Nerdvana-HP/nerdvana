@@ -44,6 +44,13 @@ blocks:
         Depending on your goals, experiences could include rockets, robotics,
         coding, rover design, drone automation, space engineering, or other
         hands-on challenges.
+  - discriminant: richText
+    value:
+      heading: See a summer partnership in action
+      body: >-
+        Explore how Nerdvana coordinated five weeks of Space Mission Engineering
+        for Donna ISD's 21st Century Program. [Read the Donna ISD summer STEM
+        case study](/impact/donna-isd-summer-stem/).
   - discriminant: ctaBand
     value:
       heading: Let’s plan your summer
