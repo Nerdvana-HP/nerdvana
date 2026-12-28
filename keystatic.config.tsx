@@ -276,9 +276,9 @@ const partnerLogoBarSection = () =>
           image: imageWithAlt('Partner logo', 'singletons/home/partners'),
         }),
         {
-          label: 'Logo slots (exactly 6)',
+          label: 'Partner logos',
           itemLabel: (p) => p.fields.label.value || 'Partner logo slot',
-          validation: { length: { min: 6, max: 6 } },
+          validation: { length: { min: 1 } },
         },
       ),
     },

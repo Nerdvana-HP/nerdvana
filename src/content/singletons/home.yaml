@@ -64,20 +64,37 @@ story:
     Technology isn’t the goal; it’s a tool for solving real engineering
     problems.
 partners:
-  label: Trusted by districts, universities, and workforce partners across Texas.
+  label: Education and workforce partners
   logos:
-    - label: Partner logo slot 1 — replace with approved asset
-      image: {}
-    - label: Partner logo slot 2 — replace with approved asset
-      image: {}
-    - label: Partner logo slot 3 — replace with approved asset
-      image: {}
-    - label: Partner logo slot 4 — replace with approved asset
-      image: {}
-    - label: Partner logo slot 5 — replace with approved asset
-      image: {}
-    - label: Partner logo slot 6 — replace with approved asset
-      image: {}
+  - label: Texas Workforce Solutions Vocational Rehabilitation Services
+    image:
+      src: /images/partners/twc-vr.webp
+      alt: Texas Workforce Solutions Vocational Rehabilitation Services
+  - label: IDEA Public Schools
+    image:
+      src: /images/partners/idea-public-schools.webp
+      alt: IDEA Public Schools
+  - label: Monte Alto ISD
+    image:
+      src: /images/partners/monte-alto-isd.webp
+      alt: Monte Alto ISD
+  - label: Donna ISD
+    image:
+      src: /images/partners/donna-isd.webp
+      alt: Donna ISD
+  - label: South Texas ISD
+    image:
+      src: /images/partners/south-texas-isd.webp
+      alt: South Texas ISD
+  - label: Edcouch-Elsa ISD
+    image:
+      src: /images/partners/edcouch-elsa-isd.webp
+      alt: Edcouch-Elsa ISD
+  - label: Harlingen CISD
+    image:
+      src: /images/partners/harlingen-cisd.webp
+      alt: Harlingen CISD
+
 proof:
   items:
     - value: 10 years

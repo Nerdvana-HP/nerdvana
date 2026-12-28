@@ -166,7 +166,7 @@ const homepageTestimonialsSection = () =>
 const partnerLogoBarSection = () =>
   obj({
     label: reqText(),
-    logos: z.array(obj({ label: reqText(), image: imageWithAlt() })).length(6),
+    logos: z.array(obj({ label: reqText(), image: imageWithAlt() })).min(1),
   });
 
 const faqSection = () => obj({ heading: reqText(), faqs: z.array(reference('faqs')).default([]) });
