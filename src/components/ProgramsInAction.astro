@@ -20,7 +20,9 @@ const optimizedImage = (src: string) =>
             width="960"
             loading="lazy"
             decoding="async"
-            sizes="(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"
+            sizes={images.length === 4
+              ? "(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, 100vw"
+              : "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, 100vw"}
           />
         ) : (
           <div class="programs-in-action__placeholder" role="img" aria-label={image.alt || `Workshop photo placeholder ${index + 1}`}>
@@ -39,21 +41,25 @@ const optimizedImage = (src: string) =>
     gap: var(--nv-space-md);
   }
   .programs-in-action__item {
+    position: relative;
+    aspect-ratio: 4 / 5;
     overflow: hidden;
     border-radius: var(--nv-radius-md);
     background: var(--nv-color-surface-muted);
   }
   .programs-in-action__item img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
   }
   .programs-in-action__placeholder {
     display: grid;
     width: 100%;
-    min-height: 18rem;
-    aspect-ratio: 4 / 3;
+    height: 100%;
     place-items: center;
     border: 1px dashed var(--nv-color-border);
     padding: var(--nv-space-lg);
@@ -67,8 +73,10 @@ const optimizedImage = (src: string) =>
     }
   }
   @media (min-width: 64rem) {
+    .programs-in-action__grid:has(> :nth-child(4):last-child) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
     .programs-in-action__grid:has(> :nth-child(3):last-child),
-    .programs-in-action__grid:has(> :nth-child(4):last-child),
     .programs-in-action__grid:has(> :nth-child(5):last-child),
     .programs-in-action__grid:has(> :nth-child(6):last-child) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
