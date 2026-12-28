@@ -97,6 +97,22 @@ const partnerships = [
     </div>
   </fieldset>
 
+  <fieldset id="summer-planning" class="grid gap-sm" hidden>
+    <legend class="font-semibold">Summer STEM planning details (optional)</legend>
+    <div class="grid gap-2xs">
+      <label for="f-grades">Grade bands</label>
+      <input id="f-grades" name="summer_grades" class="field" type="text" placeholder="e.g. grades 3–5 and 6–8" disabled />
+    </div>
+    <div class="grid gap-2xs">
+      <label for="f-students">Approximate student count</label>
+      <input id="f-students" name="summer_students" class="field" type="number" min="1" step="1" disabled />
+    </div>
+    <div class="grid gap-2xs">
+      <label for="f-dates">Preferred dates or summer window</label>
+      <input id="f-dates" name="summer_dates" class="field" type="text" placeholder="e.g. June or July" disabled />
+    </div>
+  </fieldset>
+
   <div class="grid gap-2xs">
     <label for="f-goals" class="font-semibold">
       {labels.goalsLabel}
@@ -131,6 +147,22 @@ const partnerships = [
       stored = JSON.parse(sessionStorage.getItem('nv-attribution') || '{}');
     } catch (e) {}
     var params = new URLSearchParams(location.search);
+    var choices = form.querySelectorAll('input[name="partnerships"]');
+    var summer = form.querySelector('#summer-planning');
+    var requestedProgram = params.get('program');
+    choices.forEach(function (choice) {
+      if (requestedProgram && choice.value === requestedProgram) choice.checked = true;
+    });
+    var updateSummer = function () {
+      var selected = Array.from(choices).some(function (choice) {
+        return choice.value === 'summer-stem-partnerships' && choice.checked;
+      });
+      if (!summer) return;
+      summer.hidden = !selected;
+      summer.querySelectorAll('input').forEach(function (input) { input.disabled = !selected; });
+    };
+    choices.forEach(function (choice) { choice.addEventListener('change', updateSummer); });
+    updateSummer();
     var set = function (name, value) {
       var field = form.elements.namedItem(name);
       if (field && value) field.value = String(value).slice(0, 500);
@@ -144,6 +176,10 @@ const partnerships = [
 </script>
 
 <style>
+  fieldset[hidden] {
+    display: none;
+  }
+
   .field {
     width: 100%;
     min-height: 2.75rem;

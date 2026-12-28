@@ -18,31 +18,20 @@ const phone = contact.phone.trim();
       <div class="contact-layout__form">
         <Form labels={data.form} />
       </div>
-      <aside class="card contact-layout__direct" aria-labelledby="direct-contact-heading">
-        <h2 id="direct-contact-heading">{data.direct.heading}</h2>
-        {data.direct.intro && <p class="text-ink-muted">{data.direct.intro}</p>}
-        <dl class="contact-layout__details">
-          <div>
-            <dt>Email</dt>
-            <dd>
-              {email ? (
-                <a href={`mailto:${email}`}>{email}</a>
-              ) : (
-                <span class="text-ink-muted">Placeholder — add direct email address</span>
-              )}
-            </dd>
-          </div>
-          <div>
-            <dt>Phone</dt>
-            <dd>
-              {phone ? (
-                <a href={`tel:${phone.replace(/[^\\d+]/g, '')}`}>{phone}</a>
-              ) : (
-                <span class="text-ink-muted">Placeholder — add direct phone number</span>
-              )}
-            </dd>
-          </div>
-        </dl>
+      <aside class="card contact-layout__direct" aria-labelledby="planning-help-heading">
+        <h2 id="planning-help-heading">{email || phone ? data.direct.heading : 'What to share'}</h2>
+        {email || phone ? (
+          <dl class="contact-layout__details">
+            {email && <div><dt>Email</dt><dd><a href={`mailto:${email}`}>{email}</a></dd></div>}
+            {phone && <div><dt>Phone</dt><dd><a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a></dd></div>}
+          </dl>
+        ) : (
+          <ul class="grid list-disc gap-xs pl-lg">
+            <li>Student grades and approximate counts</li>
+            <li>Program goals and preferred dates</li>
+            <li>Participating campuses and any planning deadlines</li>
+          </ul>
+        )}
       </aside>
     </div>
   </Section>
