@@ -9,7 +9,7 @@ import OfferingCard from '../components/OfferingCard.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import Testimonial from '../components/Testimonial.astro';
 import ContextualCta from '../components/ContextualCta.astro';
-import { byTitle, getPublishableTestimonial, getSingleton, resolve } from '../lib/content';
+import { byTitle, getPublishableTestimonial, getSingleton, resolve, isTemplateEntry } from '../lib/content';
 import type { FamilyPageData } from '../lib/types';
 
 interface Props {
@@ -18,7 +18,7 @@ interface Props {
 
 const { data } = Astro.props;
 const { labels } = await getSingleton('siteSettings');
-const offerings = (await getCollection('offerings')).sort(byTitle);
+const offerings = (await getCollection('offerings')).filter((entry) => !isTemplateEntry(entry)).sort(byTitle);
 const testimonial = await getPublishableTestimonial(data.testimonial.testimonial);
 const faqs = (await resolve(data.faq.faqs)).map((f) => ({
   question: f.data.question,

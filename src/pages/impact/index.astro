@@ -6,10 +6,10 @@ import ProofStrip from '../../components/ProofStrip.astro';
 import CaseStudyGrid from '../../components/CaseStudyGrid.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import ContextualCta from '../../components/ContextualCta.astro';
-import { byTitle, getPublishableTestimonial, getSingleton } from '../../lib/content';
+import { byTitle, getPublishableTestimonial, getSingleton, isTemplateEntry } from '../../lib/content';
 
 const data = await getSingleton('impactHub');
-const caseStudies = (await getCollection('caseStudies')).sort(byTitle);
+const caseStudies = (await getCollection('caseStudies')).filter((entry) => !isTemplateEntry(entry)).sort(byTitle);
 const testimonial = await getPublishableTestimonial(data.testimonial.testimonial);
 ---
 

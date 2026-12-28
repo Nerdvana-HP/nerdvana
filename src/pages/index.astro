@@ -33,11 +33,15 @@ const { labels } = await getSingleton('siteSettings');
   <TextSection {...data.story} />
   <ImplementationSteps {...data.implementation} />
   <ProofStrip {...data.proof} />
-  <PartnerLogoBar {...data.partners} />
+  {data.partners.logos.some((logo) => logo.image.src) && (
+    <PartnerLogoBar {...data.partners} logos={data.partners.logos.filter((logo) => logo.image.src)} />
+  )}
   <FundingAlignment {...data.funding} />
   <ProgramsInAction {...data.programsInAction} />
   <AudienceRouter {...data.audienceRouter} />
-  <FeaturedPartnership {...data.featuredPartnership} />
-  <HomepageTestimonials {...data.testimonials} />
+  {[data.featuredPartnership.challenge, data.featuredPartnership.delivered, data.featuredPartnership.result].every((text) => text && !text.startsWith('Add ')) && <FeaturedPartnership {...data.featuredPartnership} />}
+  {data.testimonials.testimonials.some((item) => item.quote && item.name && item.title && item.organization) && (
+    <HomepageTestimonials heading={data.testimonials.heading} testimonials={data.testimonials.testimonials.filter((item) => item.quote && item.name && item.title && item.organization)} />
+  )}
   <ContextualCta {...data.cta} />
 </BaseLayout>
