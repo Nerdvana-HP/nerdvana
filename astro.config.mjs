@@ -12,9 +12,8 @@ import keystatic from '@keystatic/astro';
  * Do not expose a local-mode editor publicly.
  */
 export default defineConfig({
-  // TODO: replace with the real production origin before launch.
   // Required by @astrojs/sitemap and for absolute canonical URLs.
-  site: 'https://example.com',
+  site: 'https://nerdvana.io',
   output: 'static',
   // URLs are trailing-slash (build.format 'directory'; Netlify redirects /x to /x/).
   // Not 'always': Keystatic's admin calls its API without trailing slashes.
