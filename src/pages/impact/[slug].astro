@@ -94,6 +94,25 @@ const closing = [
   {reach.length > 0 && <ProofStrip heading={l.reach} items={reach} />}
 
   {isDonna && (
+    <Section heading="The partnership in brief">
+      <dl class="partnership-brief">
+        <div>
+          <dt>Donna’s need</dt>
+          <dd>A coordinated summer experience for elementary and secondary students.</dd>
+        </div>
+        <div>
+          <dt>Nerdvana’s delivery</dt>
+          <dd>A five-week Space Mission Engineering sequence with eight hands-on challenges.</dd>
+        </div>
+        <div>
+          <dt>Student experience</dt>
+          <dd>Students tested ideas, built prototypes, and presented their work in a final showcase.</dd>
+        </div>
+      </dl>
+    </Section>
+  )}
+
+  {isDonna && (
     <CaseStudyCallouts
       heading="Program at a glance"
       items={[
@@ -225,7 +244,7 @@ const closing = [
     <ContextualCta
       heading="Plan a summer STEM partnership"
       expectation="Discuss a coordinated, hands-on STEM program for your students and summer calendar."
-      action={{ label: 'Plan a Summer STEM Partnership', href: '/contact/' }}
+      action={{ label: 'Plan a Summer STEM Partnership', href: '/contact/?program=summer-stem-partnerships' }}
       sourceTag="donna-summer-case-study"
       secondaryAction={{ label: 'Explore Summer STEM', href: '/summer-stem/' }}
     />
@@ -244,6 +263,19 @@ const closing = [
     border-radius: 0.15em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+  }
+  .partnership-brief {
+    display: grid;
+    gap: var(--nv-space-md);
+    max-width: var(--nv-measure);
+  }
+  .partnership-brief dt {
+    font-weight: 700;
+    color: var(--nv-color-primary);
+  }
+  .partnership-brief dd {
+    font-size: var(--nv-font-size-lg);
+    line-height: 1.6;
   }
   .case-study-downloads {
     display: flex;
