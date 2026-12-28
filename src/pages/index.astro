@@ -22,6 +22,9 @@ const { labels } = await getSingleton('siteSettings');
 <BaseLayout title={data.seo.title} description={data.seo.description}>
   <BrandHero {...data.hero} />
   <TextSection {...data.intro} />
+  {data.partners.logos.some((logo) => logo.image.src) && (
+    <PartnerLogoBar {...data.partners} logos={data.partners.logos.filter((logo) => logo.image.src)} />
+  )}
   <Carousel
     {...data.spotlight}
     labels={{
@@ -33,9 +36,6 @@ const { labels } = await getSingleton('siteSettings');
   <TextSection {...data.story} />
   <ImplementationSteps {...data.implementation} />
   <ProofStrip {...data.proof} />
-  {data.partners.logos.some((logo) => logo.image.src) && (
-    <PartnerLogoBar {...data.partners} logos={data.partners.logos.filter((logo) => logo.image.src)} />
-  )}
   <FundingAlignment {...data.funding} />
   <ProgramsInAction {...data.programsInAction} />
   <AudienceRouter {...data.audienceRouter} />
