@@ -1,27 +1,38 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
-import RichText from '../../components/RichText.astro';
-import ProgramGrid from '../../components/ProgramGrid.astro';
 import ContextualCta from '../../components/ContextualCta.astro';
-import { byTitle, getSingleton, isTemplateEntry } from '../../lib/content';
+import { getSingleton } from '../../lib/content';
+import { programs } from '../../lib/partnership-navigation';
 
 const data = await getSingleton('programsOverview');
-const programs = (await getCollection('programs')).filter((entry) => !isTemplateEntry(entry)).sort(byTitle);
+const descriptions = [
+  'Recurring, hands-on STEM sessions planned around the school calendar.',
+  'Coordinated summer learning experiences built around your students and goals.',
+  'Collaborative engineering challenges that take students from design through testing.',
+  'Career-connected learning experiences supporting workforce preparation.',
+];
 ---
-
 <BaseLayout title={data.seo.title} description={data.seo.description}>
   <Hero {...data.hero} />
-  <Section heading={data.intro.heading}>
-    <RichText content={data.intro.body} />
+  <Section heading="Four ways to partner" intro="Choose a delivery model to explore how Nerdvana can support your learners.">
+    <ul class="program-options" role="list">
+      {programs.map((program, index) => (
+        <li>
+          <a href={program.href}>
+            <strong>{program.label} <span aria-hidden="true">→</span></strong>
+            <span>{descriptions[index]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </Section>
-  <ProgramGrid
-    heading={data.list.heading}
-    intro={data.list.intro}
-    programs={programs}
-    emptyMessage={data.list.emptyMessage}
-  />
   <ContextualCta {...data.cta} />
 </BaseLayout>
+<style>
+  .program-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--nv-space-md); padding: 0; }
+  .program-options a { display: grid; align-content: start; gap: .5rem; height: 100%; padding: var(--nv-space-lg); border: 1px solid var(--nv-color-border-subtle); border-top: 4px solid var(--nv-color-primary); border-radius: var(--nv-radius-md); color: var(--nv-color-ink); text-decoration: none; background: var(--nv-color-surface-muted); }
+  .program-options strong { color: var(--nv-color-primary); font-size: var(--nv-font-size-lg); }
+  a:hover strong, a:focus-visible strong { text-decoration: underline; }
+</style>

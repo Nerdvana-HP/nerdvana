@@ -1,5 +1,7 @@
 ---
 /** Shared template for the five /solutions/* pages and /workforce/pre-ets/. Section order is fixed. */
+import RelatedPartnerships from '../components/RelatedPartnerships.astro';
+import { audiencePathways } from '../lib/partnership-navigation';
 import BaseLayout from './BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
@@ -19,6 +21,8 @@ interface Props {
 }
 
 const { data } = Astro.props;
+const audienceKey = Astro.url.pathname.split('/')[2];
+const related = audiencePathways[audienceKey] ?? [];
 const programs = await resolve(data.programs.programs);
 const caseStudies = await resolve(data.caseStudies.caseStudies);
 const testimonial = await getPublishableTestimonial(data.testimonial.testimonial);
@@ -41,6 +45,7 @@ const faqs = (await resolve(data.faq.faqs)).map((f) => ({
     intro={data.caseStudies.intro}
     caseStudies={caseStudies}
   />
+  <RelatedPartnerships heading="Explore programs and examples" items={related} />
   {testimonial && <Testimonial {...testimonial} />}
   <FaqAccordion heading={data.faq.heading} items={faqs} />
   <ContextualCta {...data.cta} />

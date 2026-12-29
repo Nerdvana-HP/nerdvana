@@ -1,4 +1,6 @@
 ---
+import RelatedPartnerships from '../../components/RelatedPartnerships.astro';
+import { audiencePathways } from '../../lib/partnership-navigation';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Section from '../../components/Section.astro';
@@ -140,6 +142,7 @@ const skills = [
         <p class="related-links">Explore specialized planning for <a href="/solutions/ace-expanded-learning/">ACE &amp; Expanded Learning</a> and <a href="/solutions/cte-stem-innovation/">CTE &amp; STEM Innovation</a>.</p>
       </Section>
     </div>
+    <RelatedPartnerships heading="Explore more of our work" items={audiencePathways["district-partnerships"]} />
     <ProofStrip {...data.proof} />
     <FaqAccordion heading={data.faq.heading} items={faqs} />
     <ContextualCta {...data.cta} />

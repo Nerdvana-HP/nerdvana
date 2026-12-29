@@ -8,6 +8,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BlockRenderer from '../components/BlockRenderer.astro';
 import FeaturedCaseStudy from '../components/FeaturedCaseStudy.astro';
 import SummerStudentExperiences from '../components/SummerStudentExperiences.astro';
+import RelatedPartnerships from '../components/RelatedPartnerships.astro';
+import { pathways } from '../lib/partnership-navigation';
 import { RESERVED_PAGE_SLUGS } from '../lib/content-options';
 
 export async function getStaticPaths() {
@@ -46,6 +48,7 @@ const heroFirst = data.blocks[0]?.discriminant === 'hero';
           image="/images/case-studies/donna-summer/mission-coding.webp"
         />
       )}
+      {pathways[id] && <RelatedPartnerships items={pathways[id]} />}
       {id === 'summer-stem' && <SummerStudentExperiences />}
       {id === 'pre-ets-workforce-programs' && (
         <section class="pre-ets-partner" aria-labelledby="pre-ets-partner-heading">

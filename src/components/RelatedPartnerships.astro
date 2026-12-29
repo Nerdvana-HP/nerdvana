@@ -1,0 +1,32 @@
+---
+import type { Pathway } from '../lib/partnership-navigation';
+
+interface Props {
+  heading?: string;
+  items: Pathway[];
+}
+const { heading = 'Explore related partnerships', items } = Astro.props;
+---
+{items.length > 0 && (
+  <section class="related container-page py-xl" aria-label={heading}>
+    <h2>{heading}</h2>
+    <ul role="list">
+      {items.map((item) => (
+        <li>
+          <a href={item.href}>
+            <strong>{item.label} <span aria-hidden="true">→</span></strong>
+            <span>{item.description}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .related { display: grid; gap: var(--nv-space-md); }
+  h2 { color: var(--nv-color-primary); }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: var(--nv-space-md); padding: 0; }
+  a { display: grid; align-content: start; gap: .4rem; height: 100%; padding: var(--nv-space-md); border: 1px solid var(--nv-color-border-subtle); border-left: 4px solid var(--nv-color-primary); border-radius: var(--nv-radius-sm); background: var(--nv-color-surface-muted); color: var(--nv-color-ink); text-decoration: none; }
+  strong { color: var(--nv-color-primary); }
+  a:hover strong, a:focus-visible strong { text-decoration: underline; }
+</style>

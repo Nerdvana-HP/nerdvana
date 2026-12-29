@@ -35,3 +35,28 @@ export const pathways: Record<string, Pathway[]> = {
     { label: 'Our Work', href: '/impact/', description: 'Browse documented Nerdvana partnerships.' },
   ],
 };
+
+export const audiencePathways: Record<string, Pathway[]> = {
+  'district-partnerships': [
+    { label: 'Our Work', href: '/impact/', description: 'Browse documented institutional partnerships and student experiences.' },
+    { label: 'Discovery Montessori', href: '/impact/discovery-montessori-stem/', description: 'Explore a long-term elementary STEM partnership.' },
+  ],
+  'ace-expanded-learning': [
+    { label: 'After-School STEM Partnerships', href: '/after-school-stem/', description: 'Explore recurring hands-on sessions for expanded learning.' },
+    { label: 'Summer STEM Partnerships', href: '/summer-stem/', description: 'Plan coordinated summer programming.' },
+    { label: 'Donna ISD Case Study', href: '/impact/donna-isd-summer-stem/', description: 'See the five-week Space Mission Engineering experience.' },
+  ],
+  'cte-stem-innovation': [
+    { label: 'Engineering Residencies', href: '/engineering-residencies/', description: 'Explore career-connected engineering challenges.' },
+    { label: 'Pre-ETS Workforce Programs', href: '/pre-ets-workforce-programs/', description: 'Explore workforce readiness programming.' },
+    { label: 'Donna ISD Case Study', href: '/impact/donna-isd-summer-stem/', description: 'See students apply engineering through a shared mission.' },
+  ],
+  'charter-networks': [
+    { label: 'After-School STEM Partnerships', href: '/after-school-stem/', description: 'Plan recurring STEM learning around campus schedules.' },
+    { label: 'Summer STEM Partnerships', href: '/summer-stem/', description: 'Explore coordinated summer delivery.' },
+  ],
+  'independent-schools': [
+    { label: 'Discovery Montessori Case Study', href: '/impact/discovery-montessori-stem/', description: 'See how elementary challenges evolved across a multi-year partnership.' },
+    { label: 'After-School STEM Partnerships', href: '/after-school-stem/', description: 'Explore recurring hands-on STEM sessions.' },
+  ],
+};

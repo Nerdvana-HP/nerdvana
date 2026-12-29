@@ -2,6 +2,7 @@
 /** Case study template. One page per entry in src/content/case-studies/. */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedPartnerships from '../../components/RelatedPartnerships.astro';
 import Section from '../../components/Section.astro';
 import Paragraphs from '../../components/Paragraphs.astro';
 import RichText from '../../components/RichText.astro';
@@ -283,6 +284,17 @@ const closing = [
         </a>
       </div>
     </section>
+  )}
+  {(isDonna || isDiscovery) && (
+    <RelatedPartnerships heading="Explore related partnerships" items={isDonna ? [
+      { label: 'Summer STEM Partnerships', href: '/summer-stem/', description: 'Explore the summer delivery model.' },
+      { label: 'District Partnerships', href: '/solutions/district-partnerships/', description: 'See what Nerdvana handles for district partners.' },
+      { label: 'Our Work', href: '/impact/', description: 'Browse more institutional examples.' },
+    ] : [
+      { label: 'After-School STEM Partnerships', href: '/after-school-stem/', description: 'Explore recurring STEM delivery options.' },
+      { label: 'Independent Schools', href: '/solutions/independent-schools/', description: 'Explore partnership planning for independent schools.' },
+      { label: 'Our Work', href: '/impact/', description: 'Browse more institutional examples.' },
+    ]} />
   )}
   {isDiscovery && (
     <ContextualCta
