@@ -1,16 +1,16 @@
 seo:
   title: District Partnerships | Nerdvana
-  description: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies, and workforce-readiness experiences for students.
+  description: Nerdvana designs and delivers customized, turnkey K–12 STEM programs around district goals, with curriculum, staffing, equipment, and instruction.
 hero:
-  eyebrow: District Partnerships
-  heading: Build a district STEM partnership around your priorities.
-  lede: Nerdvana helps districts plan hands-on STEM enrichment, summer learning, engineering residencies, and workforce-readiness experiences for students.
+  eyebrow: K–12 STEM Programming
+  heading: Bring Your District’s STEM Vision to Life
+  lede: Nerdvana designs and delivers customized, turnkey STEM learning experiences for school districts. From curriculum development and staffing to equipment and instruction, we handle the entire program so your district can focus on its students. Whether you need a five-week summer program, recurring after-school enrichment, or a specialized engineering residency, we build the experience around your district’s goals.
   primaryAction:
-    label: Explore a District Partnership
+    label: Plan a Partnership
     href: /contact/
   secondaryAction:
-    label: Explore STEM Offerings
-    href: /#carousel-106
+    label: Explore Our Programs
+    href: '#program-options'
   image: {}
 challenge:
   heading: Coordinate across campuses
@@ -59,8 +59,8 @@ faq:
   - program-format
   - equipment-and-staffing
 cta:
-  heading: Explore a District Partnership
-  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
+  heading: Plan Your District Partnership
+  expectation: What change would you like to see in your students? Tell us about your district’s goals, participating campuses, grade levels, and schedule. Nerdvana will work with your team to design a customized learning experience around those priorities.
   action:
     label: Plan a Partnership
     href: /contact/
