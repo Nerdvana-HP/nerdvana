@@ -8,6 +8,16 @@ const indexablePaths = new Set([
   '/summer-stem/',
   '/engineering-residencies/',
   '/pre-ets-workforce-programs/',
+  '/programs/',
+  '/solutions/',
+  '/solutions/district-partnerships/',
+  '/solutions/ace-expanded-learning/',
+  '/solutions/cte-stem-innovation/',
+  '/solutions/charter-networks/',
+  '/solutions/independent-schools/',
+  '/impact/',
+  '/impact/donna-isd-summer-stem/',
+  '/impact/discovery-montessori-stem/',
 ]);
 
 /** @param {string} pathname */
