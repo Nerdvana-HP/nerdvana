@@ -1,0 +1,64 @@
+---
+const stages = [
+  { title: 'Learn', description: 'Explore new concepts and discover how science, technology, and engineering shape the world.' },
+  { title: 'Play', description: 'Experiment freely, ask questions, and discover possibilities through hands-on exploration.' },
+  { title: 'Work', description: 'Collaborate, build, test, and solve meaningful challenges with others.' },
+  { title: 'Innovate', description: 'Refine ideas, improve designs, and create original solutions to real-world problems.' },
+];
+---
+
+<section class="learning-framework" aria-labelledby="learning-framework-heading">
+  <div class="container-page">
+    <p class="eyebrow">Our approach to hands-on STEM learning</p>
+    <h2 id="learning-framework-heading">Learn. Play. Work. Innovate.</h2>
+    <p class="learning-framework__intro">
+      At Nerdvana, we create meaningful learning experiences that give students the freedom to explore, the opportunity to build, and the confidence to solve problems. Our approach connects curiosity with purposeful challenges, helping students develop skills they can carry into the classroom, the workplace, and the future.
+    </p>
+    <ol class="learning-framework__grid">
+      {stages.map((stage, index) => (
+        <li class="learning-framework__card">
+          <span class="learning-framework__number" aria-hidden="true">0{index + 1}</span>
+          <h3>{stage.title}</h3>
+          <p>{stage.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .learning-framework {
+    padding-block: var(--nv-space-2xl);
+    background: var(--nv-color-surface);
+  }
+  .learning-framework h2 { margin-top: var(--nv-space-xs); }
+  .learning-framework__intro {
+    max-width: 75ch;
+    margin-top: var(--nv-space-md);
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-lg);
+  }
+  .learning-framework__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--nv-space-md);
+    margin-top: var(--nv-space-lg);
+  }
+  .learning-framework__card {
+    padding: var(--nv-space-lg);
+    border: 1px solid var(--nv-color-border-subtle);
+    border-top: 4px solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface-muted);
+  }
+  .learning-framework__number {
+    color: var(--nv-color-primary);
+    font-size: var(--nv-font-size-sm);
+    font-weight: 700;
+  }
+  .learning-framework__card h3 { margin-top: var(--nv-space-xs); }
+  .learning-framework__card p {
+    margin-top: var(--nv-space-sm);
+    color: var(--nv-color-ink-muted);
+  }
+</style>

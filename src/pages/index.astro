@@ -6,6 +6,7 @@ import TextSection from '../components/TextSection.astro';
 import Carousel from '../components/Carousel.astro';
 import ProofStrip from '../components/ProofStrip.astro';
 import PartnerLogoBar from '../components/PartnerLogoBar.astro';
+import LearningFramework from '../components/LearningFramework.astro';
 import FundingAlignment from '../components/FundingAlignment.astro';
 import ProgramsInAction from '../components/ProgramsInAction.astro';
 import ImplementationSteps from '../components/ImplementationSteps.astro';
@@ -25,6 +26,7 @@ const { labels } = await getSingleton('siteSettings');
   {data.partners.logos.some((logo) => logo.image.src) && (
     <PartnerLogoBar {...data.partners} logos={data.partners.logos.filter((logo) => logo.image.src)} />
   )}
+  <LearningFramework />
   <Carousel
     {...data.spotlight}
     labels={{
