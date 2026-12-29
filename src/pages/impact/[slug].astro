@@ -41,15 +41,15 @@ const reach = [
 ].filter((x): x is { value: string; label: string } => Boolean(x));
 
 const narrative = [
-  { heading: l.challenge, text: data.challenge },
-  { heading: l.objectives, text: data.objectives },
-  { heading: l.deliveryModel, text: data.deliveryModel },
-  { heading: l.timeline, text: data.timeline },
+  { heading: isDiscovery ? 'The Challenge' : l.challenge, text: data.challenge },
+  { heading: isDiscovery ? 'Learning at Every Level' : l.objectives, text: data.objectives },
+  { heading: isDiscovery ? 'Engineering Challenges in Action' : l.deliveryModel, text: data.deliveryModel },
+  { heading: isDiscovery ? 'Learn. Play. Work. Innovate.' : l.timeline, text: data.timeline },
 ].filter((s) => s.text);
 
 const closing = [
-  { heading: l.lessons, text: data.lessons },
-  { heading: l.nextPhase, text: data.nextPhase },
+  { heading: isDiscovery ? 'A Partnership That Evolved' : l.lessons, text: data.lessons },
+  { heading: l.nextPhase, text: isDiscovery ? '' : data.nextPhase },
 ].filter((s) => s.text);
 ---
 
@@ -97,18 +97,6 @@ const closing = [
 
   {isDonna && (
     <PartnershipLogos partnerName="Donna ISD" partnerLogo="/images/partners/donna-isd.webp" />
-  )}
-
-  {isDiscovery && (
-    <section class="container-page pb-xl" aria-labelledby="discovery-video-heading">
-      <div class="discovery-video">
-        <h2 id="discovery-video-heading">See the program in action</h2>
-        <p>Watch the 2022 Discovery School STEM program video, featuring classroom activities and interviews.</p>
-        <a class="btn btn-primary" href="https://vimeo.com/762947783/e82846668a" target="_blank" rel="noopener noreferrer">
-          Watch the Discovery video <span class="sr-only">(opens in a new tab)</span>
-        </a>
-      </div>
-    </section>
   )}
 
   {reach.length > 0 && <ProofStrip heading={l.reach} items={reach} />}
@@ -261,9 +249,20 @@ const closing = [
     </div>
   )}
   {isDiscovery && (
+    <section class="container-page pb-xl" aria-labelledby="discovery-video-heading">
+      <div class="discovery-video">
+        <h2 id="discovery-video-heading">See the Program in Action</h2>
+        <p>Watch the original Discovery School STEM program video to see students exploring technology and hear perspectives from the school community.</p>
+        <a class="btn btn-primary" href="https://vimeo.com/762947783/e82846668a" target="_blank" rel="noopener noreferrer">
+          Watch the Discovery STEM Video <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </section>
+  )}
+  {isDiscovery && (
     <ContextualCta
-      heading="Plan a school STEM partnership"
-      expectation="Discuss a recurring STEM experience shaped around your learners and school calendar."
+      heading="Bring STEM to Your School"
+      expectation={data.nextPhase}
       action={{ label: 'Plan a Partnership', href: '/contact/' }}
       sourceTag="discovery-case-study"
       secondaryAction={{ label: 'Explore Independent Schools', href: '/solutions/independent-schools/' }}
