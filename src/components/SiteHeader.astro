@@ -1,10 +1,6 @@
 ---
-/**
- * One shared primary-navigation list for desktop and mobile.
- * On narrow screens the button toggles the list; without JavaScript the
- * complete navigation remains available as a visible list.
- */
 import type { SiteSettings } from '../lib/types';
+import { audiences, programs } from '../lib/partnership-navigation';
 
 interface Props {
   settings: SiteSettings;
@@ -13,9 +9,12 @@ interface Props {
 const { settings } = Astro.props;
 const { logo, headerAction, labels } = settings;
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => href === path;
-const inSection = (href: string) => href !== '/' && path.startsWith(href);
-const showAction = Boolean(headerAction.label && headerAction.href);
+const groups: Record<string, { label: string; href: string }[]> = {
+  '/solutions/': [{ label: 'All partnerships', href: '/solutions/' }, ...audiences],
+  '/programs/': [{ label: 'All programs', href: '/programs/' }, ...programs],
+};
+const active = (href: string) => href === path || (href !== '/' && path.startsWith(href));
+const groupActive = (href: string) => active(href) || Boolean(groups[href]?.some((item) => active(item.href)));
 ---
 
 <header class="site-header">
@@ -23,48 +22,35 @@ const showAction = Boolean(headerAction.label && headerAction.href);
     <a href="/" class="site-header__brand" aria-current={path === '/' ? 'page' : undefined}>
       <img src={logo.src} alt={logo.alt} width="423" height="107" class="site-header__logo" />
     </a>
-
     <nav aria-label={labels.primaryNavLabel} class="site-header__nav">
-      <button
-        id="site-menu-toggle"
-        class="site-header__toggle btn btn-secondary"
-        type="button"
-        aria-controls="site-primary-links"
-        aria-expanded="false"
-      >
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-        >
+      <button id="site-menu-toggle" class="site-header__toggle btn btn-secondary" type="button"
+        aria-controls="site-primary-links" aria-expanded="false" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
         </svg>
         {labels.menuButton}
       </button>
-
       <ul id="site-primary-links" class="site-header__links" role="list">
         {settings.primaryNav.map((item) => (
           <li>
-            <a
-              href={item.href}
-              aria-current={isCurrent(item.href) ? 'page' : undefined}
-              class:list={[(isCurrent(item.href) || inSection(item.href)) && 'is-current']}
-            >
-              {item.label}
-            </a>
+            {groups[item.href] ? (
+              <details class="site-header__group">
+                <summary class:list={[groupActive(item.href) && 'is-current']}>{item.label}</summary>
+                <ul class="site-header__dropdown" role="list">
+                  {groups[item.href].map((link) => (
+                    <li><a href={link.href} aria-current={path === link.href ? 'page' : undefined}>{link.label}</a></li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              <a href={item.href} aria-current={path === item.href ? 'page' : undefined}
+                class:list={[active(item.href) && 'is-current']}>{item.label}</a>
+            )}
           </li>
         ))}
-        {showAction && (
-          <li>
-            <a class="btn btn-primary" href={headerAction.href}>
-              {headerAction.label}
-            </a>
-          </li>
+        {headerAction.label && headerAction.href && (
+          <li><a class="btn btn-primary" href={headerAction.href}>{headerAction.label}</a></li>
         )}
       </ul>
     </nav>
@@ -77,131 +63,89 @@ const showAction = Boolean(headerAction.label && headerAction.href);
     var links = document.getElementById('site-primary-links');
     if (!button || !links) return;
     var mobile = window.matchMedia('(max-width: 63.999rem)');
-
-    var sync = function () {
+    var groups = Array.from(links.querySelectorAll('details'));
+    function closeGroups(except) {
+      groups.forEach(function (group) { if (group !== except) group.open = false; });
+    }
+    function sync() {
       button.hidden = !mobile.matches;
       links.hidden = mobile.matches;
       button.setAttribute('aria-expanded', 'false');
-    };
-
+      closeGroups();
+    }
     button.addEventListener('click', function () {
       var expanded = button.getAttribute('aria-expanded') === 'true';
       button.setAttribute('aria-expanded', String(!expanded));
       links.hidden = expanded;
+      if (expanded) closeGroups();
     });
-
-    links.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && mobile.matches && !links.hidden) {
+    groups.forEach(function (group) {
+      group.addEventListener('toggle', function () { if (group.open) closeGroups(group); });
+    });
+    document.addEventListener('click', function (event) {
+      if (!links.contains(event.target)) closeGroups();
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      var open = groups.find(function (group) { return group.open; });
+      if (open) {
+        open.open = false;
+        open.querySelector('summary').focus();
+      } else if (mobile.matches && !links.hidden) {
         links.hidden = true;
         button.setAttribute('aria-expanded', 'false');
         button.focus();
       }
     });
-
+    document.querySelector('.site-header__nav').addEventListener('focusout', function () {
+      setTimeout(function () {
+        if (!links.contains(document.activeElement)) closeGroups();
+      }, 0);
+    });
     sync();
     mobile.addEventListener('change', sync);
   })();
 </script>
 
 <style>
-  .site-header {
-    position: relative;
-    z-index: 20;
-    background: var(--nv-color-surface);
-    box-shadow: var(--nv-shadow-header);
-  }
-  .site-header__bar {
-    display: flex;
-    align-items: stretch;
-    min-height: 4.5rem;
-    padding-right: clamp(var(--nv-space-md), 3vw, var(--nv-space-2xl));
-  }
-  @media (min-width: 64rem) {
-    .site-header__bar {
-      min-height: 5.25rem;
-    }
-  }
-
+  .site-header { position: relative; z-index: 20; background: var(--nv-color-surface); box-shadow: var(--nv-shadow-header); }
+  .site-header__bar { display: flex; align-items: stretch; min-height: 4.5rem; padding-right: clamp(1rem, 3vw, 2rem); }
   .site-header__brand {
-    position: relative;
-    display: flex;
-    align-items: center;
-    padding-inline: clamp(var(--nv-space-md), 3vw, var(--nv-space-2xl))
-      clamp(var(--nv-space-xl), 5vw, 5rem);
-    background: var(--nv-color-surface);
-    border-bottom-right-radius: 4rem;
-    box-shadow: 8px 2px 10px -6px rgb(0 0 0 / 0.35);
+    display: flex; align-items: center; padding-inline: clamp(1rem, 3vw, 2rem) clamp(1.5rem, 4vw, 4rem);
+    background: var(--nv-color-surface); border-bottom-right-radius: 4rem; box-shadow: 8px 2px 10px -6px rgb(0 0 0 / .35);
   }
-  .site-header__logo {
-    width: clamp(9rem, 14vw, 13.5rem);
-    height: auto;
-  }
-
-  .site-header__nav {
-    position: relative;
-    display: flex;
-    flex: 1;
-    align-items: center;
-    justify-content: flex-end;
-    padding-left: var(--nv-space-md);
-  }
-  .site-header__toggle {
-    gap: var(--nv-space-xs);
-    white-space: nowrap;
-  }
+  .site-header__logo { width: clamp(9rem, 14vw, 13.5rem); height: auto; }
+  .site-header__nav { position: relative; display: flex; flex: 1; align-items: center; justify-content: flex-end; padding-left: 1rem; }
+  .site-header__toggle { gap: .5rem; }
+  .site-header__toggle[hidden], .site-header__links[hidden] { display: none; }
   .site-header__links {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    left: 0;
-    z-index: 1;
-    display: grid;
-    gap: var(--nv-space-xs);
-    padding: var(--nv-space-md) clamp(var(--nv-space-md), 5vw, var(--nv-space-2xl))
-      var(--nv-space-lg);
-    background: var(--nv-color-surface);
-    box-shadow: var(--nv-shadow-header);
+    position: absolute; top: 100%; right: -1rem; left: -10rem; display: grid; gap: .25rem;
+    padding: 1rem; background: var(--nv-color-surface); box-shadow: var(--nv-shadow-header);
+    max-height: 75vh; overflow-y: auto;
   }
-  .site-header__links[hidden] {
-    display: none;
+  .site-header__links a:not(.btn), .site-header__group summary {
+    display: flex; align-items: center; min-height: 2.75rem; padding: .4rem .65rem;
+    color: var(--nv-color-ink-muted); font-weight: 600; text-decoration: none; cursor: pointer;
   }
-  .site-header__links a:not(.btn) {
-    display: flex;
-    min-height: 2.75rem;
-    align-items: center;
-    padding-block: var(--nv-space-xs);
-    font-size: var(--nv-font-size-base);
-    font-weight: 500;
-    color: var(--nv-color-ink-muted);
-    text-decoration: none;
+  .site-header__group summary { gap: .45rem; list-style: none; }
+  .site-header__group summary::-webkit-details-marker { display: none; }
+  .site-header__group summary::after { content: ''; width: .45rem; height: .45rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-top: -.2rem; }
+  .site-header__group[open] summary::after { transform: rotate(225deg); margin-top: .2rem; }
+  .site-header__dropdown { padding: .35rem; background: var(--nv-color-surface-muted); border-radius: .5rem; }
+  .site-header a:not(.btn):hover, .site-header summary:hover, .site-header .is-current, .site-header a[aria-current="page"] {
+    color: var(--nv-color-primary); text-decoration: underline; text-underline-offset: .3em;
   }
-  .site-header a:not(.btn):hover,
-  .site-header .is-current {
-    color: var(--nv-color-ink);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.4em;
-  }
-
   @media (min-width: 64rem) {
-    .site-header__toggle {
-      display: none;
+    .site-header__bar { min-height: 5.25rem; }
+    .site-header__links, .site-header__links[hidden] {
+      position: static; display: flex; align-items: center; justify-content: flex-end; gap: clamp(.4rem, 1.4vw, 1.5rem);
+      padding: 0; background: transparent; box-shadow: none; overflow: visible; max-height: none;
     }
-    .site-header__links,
-    .site-header__links[hidden] {
-      position: static;
-      display: flex;
-      flex: 1;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--nv-space-md);
-      padding: 0 0 0 var(--nv-space-xl);
-      background: transparent;
-      box-shadow: none;
+    .site-header__group { position: relative; }
+    .site-header__dropdown {
+      position: absolute; top: 100%; left: 0; min-width: 16rem; padding: .5rem;
+      background: var(--nv-color-surface); border: 1px solid var(--nv-color-border-subtle); box-shadow: var(--nv-shadow-header);
     }
-    .site-header__links a:not(.btn) {
-      min-height: 0;
-      font-size: var(--nv-font-size-sm);
-    }
+    .site-header__toggle { display: none; }
   }
 </style>
