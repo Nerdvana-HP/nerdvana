@@ -77,10 +77,15 @@ const closing = [
         )}
       </div>
       {isDiscovery && (
-        <div class="discovery-banner">
-          <p>Independent school partnership</p>
-          <strong>Discovery Montessori</strong>
-          <span>Multi-year STEM programming · Edinburg, Texas</span>
+        <div class="discovery-video">
+          <h2>See the Program in Action</h2>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/X7ovDikweCQ"
+            title="Discovery Montessori STEM partnership video"
+            loading="eager"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
         </div>
       )}
       {data.heroImage.src && (
@@ -274,17 +279,6 @@ const closing = [
       </a>
     </div>
   )}
-  {isDiscovery && (
-    <section class="container-page pb-xl" aria-labelledby="discovery-video-heading">
-      <div class="discovery-video">
-        <h2 id="discovery-video-heading">See the Program in Action</h2>
-        <p>Watch the original Discovery School STEM program video to see students exploring technology and hear perspectives from the school community.</p>
-        <a class="btn btn-primary" href="https://youtu.be/X7ovDikweCQ?feature=shared" target="_blank" rel="noopener noreferrer">
-          Watch the Discovery STEM Video <span class="sr-only">(opens in a new tab)</span>
-        </a>
-      </div>
-    </section>
-  )}
   {(isDonna || isDiscovery) && (
     <RelatedPartnerships heading="Explore related partnerships" items={isDonna ? [
       { label: 'Summer STEM Partnerships', href: '/summer-stem/', description: 'Explore the summer delivery model.' },
@@ -374,25 +368,21 @@ const closing = [
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
   }
-  .discovery-banner, .discovery-video {
-    border-radius: var(--nv-radius-md);
-    padding: var(--nv-space-lg);
-  }
-  .discovery-banner {
-    display: grid;
-    align-content: center;
-    gap: var(--nv-space-sm);
-    min-height: 13rem;
-    background: linear-gradient(120deg, #4a155c, #763487);
-    color: white;
-  }
-  .discovery-banner strong { font-size: clamp(1.75rem, 3vw, 2.5rem); }
   .discovery-video {
     display: grid;
-    justify-items: start;
     gap: var(--nv-space-sm);
-    background: #f8eff9;
-    border-left: 4px solid var(--nv-color-primary);
+    min-width: 0;
+  }
+  .discovery-video h2 {
+    font-size: var(--nv-font-size-lg);
+  }
+  .discovery-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--nv-radius-md);
+    background: black;
   }
   .partnership-brief {
     display: grid;
