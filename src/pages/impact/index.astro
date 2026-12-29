@@ -3,25 +3,57 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import ProofStrip from '../../components/ProofStrip.astro';
-import CaseStudyGrid from '../../components/CaseStudyGrid.astro';
 import Testimonial from '../../components/Testimonial.astro';
 import ContextualCta from '../../components/ContextualCta.astro';
+import RelatedPartnerships from '../../components/RelatedPartnerships.astro';
 import { byTitle, getPublishableTestimonial, getSingleton, isTemplateEntry } from '../../lib/content';
 
 const data = await getSingleton('impactHub');
 const caseStudies = (await getCollection('caseStudies')).filter((entry) => !isTemplateEntry(entry)).sort(byTitle);
 const testimonial = await getPublishableTestimonial(data.testimonial.testimonial);
 ---
-
-<BaseLayout title={data.seo.title} description={data.seo.description}>
+<BaseLayout title="Our Work | Nerdvana" description="Explore documented Nerdvana partnerships, student experiences, and program resources.">
   <Hero {...data.hero} />
+  <section class="container-page portfolio py-2xl" aria-labelledby="portfolio-heading">
+    <h2 id="portfolio-heading">Institutional case studies</h2>
+    <p class="portfolio-intro">Explore how Nerdvana partners with schools to design and deliver hands-on learning experiences.</p>
+    <ul class="portfolio-grid" role="list">
+      {caseStudies.map(({ id, data: study }) => (
+        <li>
+          <article class="portfolio-card">
+            {study.heroImage.src ? (
+              <img src={study.heroImage.src} alt="" width="1600" height="900" loading="lazy" decoding="async" />
+            ) : (
+              <div class="portfolio-mark" aria-hidden="true">{study.partnerName}</div>
+            )}
+            <div class="portfolio-content">
+              <p class="partner-name">{study.partnerName}</p>
+              <h3><a href={`/impact/${id}/`}>{study.title}</a></h3>
+              <p>{study.partnerContext}</p>
+              <a class="link-arrow" href={`/impact/${id}/`}>Read the case study <span class="sr-only">for {study.partnerName}</span> <span aria-hidden="true">→</span></a>
+              {study.reportFile && <a href={study.reportFile} download>Download the impact report <span class="sr-only">for {study.partnerName}</span></a>}
+            </div>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </section>
   <ProofStrip {...data.proof} />
-  <CaseStudyGrid
-    heading={data.list.heading}
-    intro={data.list.intro}
-    caseStudies={caseStudies}
-    emptyMessage={data.list.emptyMessage}
-  />
   {testimonial && <Testimonial {...testimonial} />}
+  <RelatedPartnerships heading="Explore partnership options" items={[
+    { label: 'District Partnerships', href: '/solutions/district-partnerships/', description: 'See how Nerdvana coordinates programs with districts.' },
+    { label: 'Programs', href: '/programs/', description: 'Explore the four ways to partner with Nerdvana.' },
+  ]} />
   <ContextualCta {...data.cta} />
 </BaseLayout>
+<style>
+  .portfolio { display: grid; gap: var(--nv-space-md); }
+  .portfolio h2, .portfolio h3 { color: var(--nv-color-primary); }
+  .portfolio-intro { font-size: var(--nv-font-size-lg); max-width: 65ch; }
+  .portfolio-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--nv-space-lg); padding: 0; }
+  .portfolio-card { height: 100%; overflow: hidden; border: 1px solid var(--nv-color-border-subtle); border-radius: var(--nv-radius-md); background: var(--nv-color-surface-muted); }
+  .portfolio-card img, .portfolio-mark { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .portfolio-mark { display: grid; place-items: center; padding: var(--nv-space-lg); background: #64246f; color: white; font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 700; text-align: center; }
+  .portfolio-content { display: grid; align-content: start; gap: var(--nv-space-sm); padding: var(--nv-space-lg); }
+  .partner-name { color: var(--nv-color-ink-muted); font-weight: 600; }
+</style>

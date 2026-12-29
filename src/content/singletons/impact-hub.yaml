@@ -1,9 +1,9 @@
 seo:
-  title: Nerdvana Impact
+  title: Our Work | Nerdvana
   description: Learn about Nerdvana’s STEM partnership reach and explore how programs are planned and
     delivered.
 hero:
-  eyebrow: Nerdvana impact
+  eyebrow: Our Work
   heading: Hands-on learning through partnership.
   lede: Nerdvana works with education and workforce partners to bring structured STEM experiences to students.
   primaryAction:
@@ -22,7 +22,7 @@ proof:
     label: Districts, universities, and governmental partners
 list:
   heading: Partnership case studies
-  intro: Approved case studies can be shared here as they become available.
+  intro: Explore documented institutional partnerships.
   emptyMessage: No case studies are currently published.
 testimonial: {}
 cta:
