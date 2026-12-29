@@ -54,6 +54,7 @@ const closing = [
 ---
 
 <BaseLayout title={data.title} description={`${data.partnerName}: ${data.title}`}>
+  <div class:list={[isDiscovery && 'discovery-case']}>
   <section aria-labelledby="case-title" class="py-2xl">
     <div
       class:list={[
@@ -134,6 +135,14 @@ const closing = [
 
   {narrative.map((s, index) => (
     <>
+      {isDiscovery && index === 3 ? (
+        <section class="container-page discovery-framework-section" aria-labelledby="discovery-framework-heading">
+          <div class="discovery-framework">
+            <h2 id="discovery-framework-heading">{s.heading}</h2>
+            <RichText content={s.text} />
+          </div>
+        </section>
+      ) : (
       <Section heading={s.heading}>
         <div class:list={[isDonna && 'case-study-body']}>
           {isDonna || isDiscovery ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
@@ -149,6 +158,7 @@ const closing = [
           </div>
         )}
       </Section>
+      )}
       {isDonna && index === 0 && (
         <CaseStudyFigure
           src="/images/case-studies/donna-summer/navigation-activity.webp"
@@ -277,9 +287,51 @@ const closing = [
       secondaryAction={{ label: 'Explore Summer STEM', href: '/summer-stem/' }}
     />
   )}
+  </div>
 </BaseLayout>
 
 <style>
+  .discovery-case :global(h2),
+  .discovery-case :global(h3) {
+    color: var(--nv-color-primary);
+  }
+  .discovery-case :global(.on-brand h2) {
+    color: var(--nv-color-on-primary);
+  }
+  .discovery-framework-section {
+    padding-block: var(--nv-space-xl);
+  }
+  .discovery-framework {
+    padding: clamp(var(--nv-space-lg), 4vw, var(--nv-space-2xl));
+    border-radius: var(--nv-radius-md);
+    background: #64246f;
+    color: white;
+  }
+  .discovery-case .discovery-framework :global(h2),
+  .discovery-case .discovery-framework :global(strong),
+  .discovery-framework :global(.prose-basic) {
+    color: white;
+  }
+  .discovery-framework :global(.prose-basic) {
+    max-width: none;
+    margin-top: var(--nv-space-md);
+  }
+  .discovery-framework :global(ul) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--nv-space-sm);
+    padding: 0;
+    list-style: none;
+  }
+  .discovery-framework :global(li) {
+    padding: var(--nv-space-md);
+    border: 1px solid #ffffff55;
+    border-radius: var(--nv-radius-sm);
+    background: #ffffff12;
+  }
+  .discovery-framework :global(li strong) {
+    font-size: var(--nv-font-size-lg);
+  }
   :global(.case-study-body .prose-basic) {
     font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
     line-height: 1.75;
