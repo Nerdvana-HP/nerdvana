@@ -25,6 +25,7 @@ interface Props {
 
 const { id, data } = Astro.props.caseStudy;
 const isDonna = id === 'donna-isd-summer-stem';
+const isDiscovery = id === 'discovery-montessori-stem';
 const { detailLabels: l } = await getSingleton('impactHub');
 const number = new Intl.NumberFormat('en-US');
 
@@ -57,7 +58,7 @@ const closing = [
     <div
       class:list={[
         'container-page grid items-center gap-xl',
-        data.heroImage.src && 'md:grid-cols-2',
+        (data.heroImage.src || isDiscovery) && 'md:grid-cols-2',
       ]}
     >
       <div>
@@ -73,6 +74,13 @@ const closing = [
           </div>
         )}
       </div>
+      {isDiscovery && (
+        <div class="discovery-banner">
+          <p>Independent school partnership</p>
+          <strong>Discovery Montessori</strong>
+          <span>Multi-year STEM programming · Edinburg, Texas</span>
+        </div>
+      )}
       {data.heroImage.src && (
         <img
           src={data.heroImage.src}
@@ -89,6 +97,18 @@ const closing = [
 
   {isDonna && (
     <PartnershipLogos partnerName="Donna ISD" partnerLogo="/images/partners/donna-isd.webp" />
+  )}
+
+  {isDiscovery && (
+    <section class="container-page pb-xl" aria-labelledby="discovery-video-heading">
+      <div class="discovery-video">
+        <h2 id="discovery-video-heading">See the program in action</h2>
+        <p>Watch the 2022 Discovery School STEM program video, featuring classroom activities and interviews.</p>
+        <a class="btn btn-primary" href="https://vimeo.com/762947783/e82846668a" target="_blank" rel="noopener noreferrer">
+          Watch the Discovery video <span class="sr-only">(opens in a new tab)</span>
+        </a>
+      </div>
+    </section>
   )}
 
   {reach.length > 0 && <ProofStrip heading={l.reach} items={reach} />}
@@ -128,7 +148,7 @@ const closing = [
     <>
       <Section heading={s.heading}>
         <div class:list={[isDonna && 'case-study-body']}>
-          {isDonna ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
+          {isDonna || isDiscovery ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
         </div>
         {isDonna && index === 0 && (
           <div class="case-study-downloads">
@@ -226,7 +246,7 @@ const closing = [
   {closing.map((s) => (
     <Section heading={s.heading}>
       <div class:list={[isDonna && 'case-study-body']}>
-        {isDonna ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
+        {isDonna || isDiscovery ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
       </div>
     </Section>
   ))}
@@ -239,6 +259,15 @@ const closing = [
         {data.reportFile.split('.').pop()?.toUpperCase()})
       </a>
     </div>
+  )}
+  {isDiscovery && (
+    <ContextualCta
+      heading="Plan a school STEM partnership"
+      expectation="Discuss a recurring STEM experience shaped around your learners and school calendar."
+      action={{ label: 'Plan a Partnership', href: '/contact/' }}
+      sourceTag="discovery-case-study"
+      secondaryAction={{ label: 'Explore Independent Schools', href: '/solutions/independent-schools/' }}
+    />
   )}
   {isDonna && (
     <ContextualCta
@@ -263,6 +292,26 @@ const closing = [
     border-radius: 0.15em;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;
+  }
+  .discovery-banner, .discovery-video {
+    border-radius: var(--nv-radius-md);
+    padding: var(--nv-space-lg);
+  }
+  .discovery-banner {
+    display: grid;
+    align-content: center;
+    gap: var(--nv-space-sm);
+    min-height: 13rem;
+    background: linear-gradient(120deg, #4a155c, #763487);
+    color: white;
+  }
+  .discovery-banner strong { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+  .discovery-video {
+    display: grid;
+    justify-items: start;
+    gap: var(--nv-space-sm);
+    background: #f8eff9;
+    border-left: 4px solid var(--nv-color-primary);
   }
   .partnership-brief {
     display: grid;
