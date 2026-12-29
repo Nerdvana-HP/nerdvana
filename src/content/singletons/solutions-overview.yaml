@@ -10,7 +10,7 @@ hero:
     href: /contact/
   secondaryAction:
     label: Explore Our Offerings
-    href: /#carousel-106
+    href: /programs/
   image: {}
 audienceRouter:
   heading: Who we work with

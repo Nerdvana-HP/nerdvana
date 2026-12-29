@@ -30,7 +30,7 @@ intro:
     href: /contact/
   secondaryAction:
     label: Explore Our Partnerships
-    href: /#carousel-106
+    href: /solutions/
 spotlight:
   heading: Four ways to partner with Nerdvana
   cards:
@@ -174,5 +174,5 @@ cta:
     href: /contact/
   secondaryAction:
     label: Explore Our Partnerships
-    href: /#carousel-106
+    href: /solutions/
   sourceTag: home-cta
