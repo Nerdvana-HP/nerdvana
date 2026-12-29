@@ -78,7 +78,12 @@ const closing = [
       </div>
       {isDiscovery && (
         <div class="discovery-video">
-          <h2>See the Program in Action</h2>
+          <div class="discovery-banner">
+            <p>Independent school partnership</p>
+            <h2>Discovery Montessori</h2>
+            <p>Multi-year STEM programming · Edinburg, Texas</p>
+          </div>
+          <p class="video-label">See the Program in Action</p>
           <iframe
             src="https://www.youtube-nocookie.com/embed/X7ovDikweCQ"
             title="Discovery Montessori STEM partnership video"
@@ -373,8 +378,23 @@ const closing = [
     gap: var(--nv-space-sm);
     min-width: 0;
   }
-  .discovery-video h2 {
+  .discovery-banner {
+    display: grid;
+    gap: var(--nv-space-sm);
+    padding: clamp(var(--nv-space-lg), 4vw, var(--nv-space-2xl));
+    border-radius: var(--nv-radius-md);
+    background: linear-gradient(120deg, #4a155c, #763487);
+    color: white;
     font-size: var(--nv-font-size-lg);
+  }
+  .styled-case .discovery-banner h2 {
+    color: white;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .discovery-video .video-label {
+    color: var(--nv-color-primary);
+    font-weight: 700;
+    margin-top: var(--nv-space-sm);
   }
   .discovery-video iframe {
     display: block;
