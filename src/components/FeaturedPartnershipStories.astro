@@ -1,0 +1,78 @@
+---
+import { getEntry } from 'astro:content';
+
+const discovery = await getEntry('caseStudies', 'discovery-montessori-stem');
+const donna = await getEntry('caseStudies', 'donna-isd-summer-stem');
+if (!discovery || !donna) throw new Error('Featured partnership case study missing');
+---
+
+<section class="partnership-stories" aria-labelledby="partnership-stories-heading">
+  <div class="container-page">
+    <h2 id="partnership-stories-heading">Featured partnerships</h2>
+    <p class="partnership-stories__intro">See how STEM learning takes shape in different school settings.</p>
+    <div class="partnership-stories__grid">
+      <article class="story-card">
+        <div class="story-card__banner">
+          <span>Independent school partnership</span>
+          <strong>Discovery Montessori</strong>
+          <small>Multi-year STEM programming</small>
+        </div>
+        <div class="story-card__body">
+          <h3>{discovery.data.title}</h3>
+          <p>Explore a recurring STEM partnership and hear perspectives from the school’s video.</p>
+          <div class="story-card__actions">
+            <a class="btn btn-primary" href={`/impact/${discovery.id}/`}>Read the Discovery story</a>
+            <a class="btn btn-secondary" href="https://vimeo.com/762947783/e82846668a" target="_blank" rel="noopener noreferrer">Watch the Discovery video <span class="sr-only">(opens in a new tab)</span></a>
+          </div>
+        </div>
+      </article>
+      <article class="story-card">
+        {donna.data.heroImage.src && <img class="story-card__image" src={donna.data.heroImage.src} alt="" loading="lazy" decoding="async" />}
+        <div class="story-card__body">
+          <p class="story-card__label">District partnership</p>
+          <h3>{donna.data.title}</h3>
+          <p>See how a five-week summer engineering mission brought hands-on challenges to Donna ISD students.</p>
+          <div class="story-card__actions">
+            <a class="btn btn-primary" href={`/impact/${donna.id}/`}>Read the Donna case study</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .partnership-stories { padding-block: var(--nv-space-2xl); }
+  .partnership-stories__intro { margin-top: var(--nv-space-sm); color: var(--nv-color-ink-muted); }
+  .partnership-stories__grid {
+    display: grid;
+    gap: var(--nv-space-lg);
+    margin-top: var(--nv-space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+  .story-card {
+    overflow: hidden;
+    border: 1px solid var(--nv-color-border-subtle);
+    border-left: 4px solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface);
+    display: flex;
+    flex-direction: column;
+  }
+  .story-card__banner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--nv-space-xs);
+    min-height: 12rem;
+    padding: var(--nv-space-lg);
+    background: linear-gradient(120deg, #4a155c, #763487);
+    color: white;
+  }
+  .story-card__banner span, .story-card__banner small { font-size: var(--nv-font-size-sm); }
+  .story-card__banner strong { font-size: clamp(1.5rem, 3vw, 2.25rem); line-height: 1.2; }
+  .story-card__image { width: 100%; height: 12rem; object-fit: cover; }
+  .story-card__body { padding: var(--nv-space-lg); display: grid; gap: var(--nv-space-sm); }
+  .story-card__label { color: var(--nv-color-primary); font-weight: 700; font-size: var(--nv-font-size-sm); }
+  .story-card__actions { display: flex; flex-wrap: wrap; gap: var(--nv-space-sm); margin-top: var(--nv-space-sm); }
+</style>

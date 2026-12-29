@@ -10,7 +10,7 @@ import FundingAlignment from '../components/FundingAlignment.astro';
 import ProgramsInAction from '../components/ProgramsInAction.astro';
 import ImplementationSteps from '../components/ImplementationSteps.astro';
 import HomepageTestimonials from '../components/HomepageTestimonials.astro';
-import FeaturedPartnership from '../components/FeaturedPartnership.astro';
+import FeaturedPartnershipStories from '../components/FeaturedPartnershipStories.astro';
 import AudienceRouter from '../components/AudienceRouter.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import { getSingleton } from '../lib/content';
@@ -33,13 +33,13 @@ const { labels } = await getSingleton('siteSettings');
       show: labels.carouselShow,
     }}
   />
+  <FeaturedPartnershipStories />
   <TextSection {...data.story} />
   <ImplementationSteps {...data.implementation} />
   <ProofStrip {...data.proof} />
   <FundingAlignment {...data.funding} />
   <ProgramsInAction {...data.programsInAction} />
   <AudienceRouter {...data.audienceRouter} />
-  {[data.featuredPartnership.challenge, data.featuredPartnership.delivered, data.featuredPartnership.result].every((text) => text && !text.startsWith('Add ')) && <FeaturedPartnership {...data.featuredPartnership} />}
   {data.testimonials.testimonials.some((item) => item.quote && item.name && item.title && item.organization) && (
     <HomepageTestimonials heading={data.testimonials.heading} testimonials={data.testimonials.testimonials.filter((item) => item.quote && item.name && item.title && item.organization)} />
   )}
