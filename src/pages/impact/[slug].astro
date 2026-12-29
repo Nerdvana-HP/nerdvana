@@ -54,7 +54,7 @@ const closing = [
 ---
 
 <BaseLayout title={data.title} description={`${data.partnerName}: ${data.title}`}>
-  <div class:list={[isDiscovery && 'discovery-case']}>
+  <div class:list={[(isDiscovery || isDonna) && 'styled-case']}>
   <section aria-labelledby="case-title" class="py-2xl">
     <div
       class:list={[
@@ -136,8 +136,8 @@ const closing = [
   {narrative.map((s, index) => (
     <>
       {isDiscovery && index === 3 ? (
-        <section class="container-page discovery-framework-section" aria-labelledby="discovery-framework-heading">
-          <div class="discovery-framework">
+        <section class="container-page case-framework-section" aria-labelledby="discovery-framework-heading">
+          <div class="case-framework">
             <h2 id="discovery-framework-heading">{s.heading}</h2>
             <RichText content={s.text} />
           </div>
@@ -188,6 +188,21 @@ const closing = [
       )}
     </>
   ))}
+
+  {isDonna && (
+    <section class="container-page case-framework-section" aria-labelledby="donna-framework-heading">
+      <div class="case-framework">
+        <h2 id="donna-framework-heading">Learn. Play. Work. Innovate.</h2>
+        <p>The Space Mission Engineering sequence brought the Nerdvana approach to life.</p>
+        <ul role="list">
+          <li><strong>Learn</strong> — Explore planetary science, launch systems, and mission operations.</li>
+          <li><strong>Play</strong> — Experiment with flight, navigation, and design through hands-on challenges.</li>
+          <li><strong>Work</strong> — Collaborate on engineering tasks, build prototypes, and prepare presentations.</li>
+          <li><strong>Innovate</strong> — Test and refine designs, then communicate solutions at the final showcase.</li>
+        </ul>
+      </div>
+    </section>
+  )}
 
   {isDonna && (
     <MediaGallery heading="Summer STEM in action" images={[
@@ -291,46 +306,49 @@ const closing = [
 </BaseLayout>
 
 <style>
-  .discovery-case :global(h2),
-  .discovery-case :global(h3) {
+  .styled-case :global(h2),
+  .styled-case :global(h3) {
     color: var(--nv-color-primary);
   }
-  .discovery-case :global(.on-brand h2) {
+  .styled-case :global(.on-brand h2) {
     color: var(--nv-color-on-primary);
   }
-  .discovery-framework-section {
+  .case-framework-section {
     padding-block: var(--nv-space-xl);
   }
-  .discovery-framework {
+  .case-framework {
     padding: clamp(var(--nv-space-lg), 4vw, var(--nv-space-2xl));
     border-radius: var(--nv-radius-md);
     background: #64246f;
     color: white;
   }
-  .discovery-case .discovery-framework :global(h2),
-  .discovery-case .discovery-framework :global(strong),
-  .discovery-framework :global(.prose-basic) {
+  .styled-case .case-framework :global(h2),
+  .styled-case .case-framework :global(strong),
+  .case-framework :global(.prose-basic) {
     color: white;
   }
-  .discovery-framework :global(.prose-basic) {
+  .case-framework :global(.prose-basic) {
     max-width: none;
     margin-top: var(--nv-space-md);
   }
-  .discovery-framework :global(ul) {
+  .case-framework :global(ul) {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
     gap: var(--nv-space-sm);
     padding: 0;
     list-style: none;
   }
-  .discovery-framework :global(li) {
+  .case-framework :global(li) {
     padding: var(--nv-space-md);
     border: 1px solid #ffffff55;
     border-radius: var(--nv-radius-sm);
     background: #ffffff12;
   }
-  .discovery-framework :global(li strong) {
+  .case-framework :global(li strong) {
     font-size: var(--nv-font-size-lg);
+  }
+  .case-framework > p, .case-framework > ul {
+    margin-top: var(--nv-space-md);
   }
   :global(.case-study-body .prose-basic) {
     font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
