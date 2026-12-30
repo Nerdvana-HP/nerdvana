@@ -1,7 +1,7 @@
 ---
 /**
  * Homepage hero: darkened, tinted background photo with the white logo as the
- * page's <h1> and a row of tagline words. Single static composition.
+ * page's <h1>, a rotating student message, and the tagline.
  */
 interface Props {
   heading: string;
@@ -11,6 +11,12 @@ interface Props {
 }
 
 const { heading, logo, taglineWords, background } = Astro.props;
+const studentMessages = [
+  'explore through hands-on challenges.',
+  'design, build, and test ideas.',
+  'solve problems together.',
+  'discover pathways to future careers.',
+];
 ---
 
 <section class="brand-hero on-dark" aria-labelledby="brand-hero-heading">
@@ -30,7 +36,20 @@ const { heading, logo, taglineWords, background } = Astro.props;
   <div class="brand-hero__content container-page">
     <h1 id="brand-hero-heading">
       <img src={logo} alt={heading} width="1979" height="499" class="brand-hero__logo" />
+      <span class="brand-hero__colon" aria-hidden="true">:</span>
     </h1>
+    <div class="brand-hero__message" data-student-messages>
+      <p aria-hidden="true">
+        Where students <span data-student-phrase>{studentMessages[0]}</span>
+      </p>
+      <div class="sr-only">
+        {studentMessages.map((message) => <p>Where students {message}</p>)}
+      </div>
+      <script type="application/json" data-student-phrases set:html={JSON.stringify(studentMessages)} />
+      <button type="button" class="brand-hero__pause" data-student-pause hidden>
+        Pause rotation
+      </button>
+    </div>
     <p class="brand-hero__tagline">
       {taglineWords.map((word, i) => (
         <>
@@ -45,6 +64,44 @@ const { heading, logo, taglineWords, background } = Astro.props;
     </p>
   </div>
 </section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-student-messages]').forEach((root) => {
+    const phrase = root.querySelector<HTMLElement>('[data-student-phrase]');
+    const button = root.querySelector<HTMLButtonElement>('[data-student-pause]');
+    const data = root.querySelector('[data-student-phrases]');
+    if (!phrase || !button || !data?.textContent) return;
+    const messages: string[] = JSON.parse(data.textContent);
+    if (messages.length < 2) return;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let paused = false;
+    let timer: number | undefined;
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (paused || motion.matches || document.hidden) return;
+      timer = window.setInterval(() => {
+        index = (index + 1) % messages.length;
+        phrase.textContent = messages[index];
+        phrase.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
+      }, 5000);
+    };
+    const sync = () => {
+      button.hidden = motion.matches;
+      button.textContent = paused ? 'Resume rotation' : 'Pause rotation';
+      start();
+    };
+    button.addEventListener('click', () => {
+      paused = !paused;
+      sync();
+    });
+    motion.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', start);
+    sync();
+  });
+</script>
 
 <style>
   .brand-hero {
@@ -87,6 +144,9 @@ const { heading, logo, taglineWords, background } = Astro.props;
   .brand-hero h1 {
     display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 0.1em;
+    font-size: clamp(2rem, 7vw, 6rem);
     width: 100%;
     margin: 0;
   }
@@ -94,6 +154,40 @@ const { heading, logo, taglineWords, background } = Astro.props;
     display: block; /* no inline line-height gap under the image */
     width: min(100%, 63rem);
     height: auto;
+    min-width: 0;
+  }
+  .brand-hero__colon {
+    line-height: 1;
+    font-weight: 800;
+  }
+  .brand-hero__message {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    width: 100%;
+  }
+  .brand-hero__message p {
+    font-size: clamp(1.15rem, 2.7vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.3;
+    min-height: 2.6em;
+    align-content: center;
+  }
+  .brand-hero__message [data-student-phrase] {
+    color: #f3baf7;
+    display: inline-block;
+  }
+  .brand-hero__pause {
+    color: #fff;
+    font-size: 0.8rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    min-height: 2rem;
+    padding-inline: 0.5rem;
+  }
+  .brand-hero__pause[hidden] {
+    display: none;
   }
   .brand-hero__tagline {
     display: flex;
