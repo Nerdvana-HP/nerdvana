@@ -59,7 +59,8 @@ const closing = [
   <section aria-labelledby="case-title" class="py-2xl">
     <div
       class:list={[
-        'container-page grid items-center gap-xl',
+        'container-page grid gap-xl',
+        isDiscovery ? 'items-start' : 'items-center',
         (data.heroImage.src || isDiscovery) && 'md:grid-cols-2',
       ]}
     >
@@ -71,18 +72,20 @@ const closing = [
           {data.title}
         </h1>
         {data.partnerContext && (
-          <div class:list={['mt-md', isDonna && 'case-study-body']}>
+          <div class:list={['mt-md', (isDonna || isDiscovery) && 'case-study-body']}>
             <Paragraphs text={data.partnerContext} />
+          </div>
+        )}
+        {isDiscovery && (
+          <div class="discovery-banner">
+            <p>Independent school partnership</p>
+            <h2>Five years of STEM learning</h2>
+            <p>Discovery Montessori · Edinburg, Texas</p>
           </div>
         )}
       </div>
       {isDiscovery && (
         <div class="discovery-video">
-          <div class="discovery-banner">
-            <p>Independent school partnership</p>
-            <h2>Discovery Montessori</h2>
-            <p>Multi-year STEM programming · Edinburg, Texas</p>
-          </div>
           <p class="video-label">See the Program in Action</p>
           <iframe
             src="https://www.youtube-nocookie.com/embed/X7ovDikweCQ"
@@ -156,14 +159,21 @@ const closing = [
       ) : (
       <Section heading={s.heading}>
         <div class:list={[isDonna && 'case-study-body']}>
-          {isDonna || isDiscovery ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
+          {isDonna && index === 3 ? (
+            <ol class="mission-timeline">
+              {s.text.split('\n').filter((line) => line.trim()).map((line) => {
+                const match = line.match(/^-\s+\*\*(Week \d+)\*\*\s*—\s*(.+)$/);
+                return <li><strong>{match?.[1] ?? 'Mission phase'}</strong><span>{match?.[2] ?? line}</span></li>;
+              })}
+            </ol>
+          ) : isDonna || isDiscovery ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
         </div>
         {isDonna && index === 0 && (
           <div class="case-study-downloads">
-            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/space-mission-engineering-outline.pdf" download>
+            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/space-mission-engineering-outline.pdf" download="Nerdvana - Donna ISD Summer 2026 Space Mission Engineering Outline.pdf">
               Download the summer STEM outline (PDF)
             </a>
-            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/summer-program-impact-report.pdf" download>
+            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/summer-program-impact-report.pdf" download="Nerdvana - Donna ISD Summer 2026 Space Mission Engineering Impact Report.pdf">
               Download the impact report (PDF)
             </a>
           </div>
@@ -216,7 +226,7 @@ const closing = [
   )}
 
   {isDonna && (
-    <MediaGallery heading="Summer STEM in action" images={[
+    <MediaGallery heading="Summer STEM in action" naturalFraming images={[
       { src: '/images/case-studies/donna-summer/showcase-group.webp', alt: 'Students gathered in front of a silver mission display', caption: 'Students celebrate the summer STEM showcase.' },
       { src: '/images/case-studies/donna-summer/team-challenge.webp', alt: 'Students gathered around a sand tray with an orange ball and visible impressions', caption: 'Students gather around a sand tray to explore how an impact creates craters during a planetary science activity.' },
       { src: '/images/case-studies/donna-summer/design-workshop.webp', alt: 'Students pointing to and examining impressions in a sand tray', caption: 'Students examine and discuss the patterns left in a sand tray as they investigate simulated impact craters together.' },
@@ -381,7 +391,8 @@ const closing = [
   .discovery-banner {
     display: grid;
     gap: var(--nv-space-sm);
-    padding: clamp(var(--nv-space-lg), 4vw, var(--nv-space-2xl));
+    margin-top: var(--nv-space-lg);
+    padding: clamp(var(--nv-space-lg), 3vw, var(--nv-space-xl));
     border-radius: var(--nv-radius-md);
     background: linear-gradient(120deg, #4a155c, #763487);
     color: white;
@@ -404,6 +415,10 @@ const closing = [
     border-radius: var(--nv-radius-md);
     background: black;
   }
+  .mission-timeline { display: grid; gap: var(--nv-space-sm); list-style: none; padding: 0; max-width: 54rem; }
+  .mission-timeline li { display: grid; grid-template-columns: minmax(6rem, 8rem) 1fr; align-items: center; gap: var(--nv-space-md); border: 1px solid var(--nv-color-border-subtle); border-left: 4px solid var(--nv-color-primary); border-radius: var(--nv-radius-sm); padding: var(--nv-space-md); background: var(--nv-color-surface-muted); }
+  .mission-timeline li strong { background: var(--nv-color-primary); color: white; padding: .5rem; border-radius: var(--nv-radius-sm); text-align: center; }
+  @media (max-width: 36rem) { .mission-timeline li { grid-template-columns: 1fr; } .mission-timeline li strong { justify-self: start; } }
   .partnership-brief {
     display: grid;
     gap: var(--nv-space-md);

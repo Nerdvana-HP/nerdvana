@@ -34,17 +34,26 @@ const faqs = (await resolve(data.faq.faqs)).map((f) => ({
 
 <BaseLayout title={data.seo.title} description={data.seo.description}>
   <Hero {...data.hero} />
+  {audienceKey === 'independent-schools' && (
+    <CaseStudyGrid
+      heading={data.caseStudies.heading}
+      intro={data.caseStudies.intro}
+      caseStudies={caseStudies}
+    />
+  )}
   <Section heading={data.challenge.heading}>
     <RichText content={data.challenge.body} />
   </Section>
   <ProofStrip {...data.proof} />
   <ImplementationSteps {...data.approach} />
   <ProgramGrid heading={data.programs.heading} intro={data.programs.intro} programs={programs} />
-  <CaseStudyGrid
-    heading={data.caseStudies.heading}
-    intro={data.caseStudies.intro}
-    caseStudies={caseStudies}
-  />
+  {audienceKey !== 'independent-schools' && (
+    <CaseStudyGrid
+      heading={data.caseStudies.heading}
+      intro={data.caseStudies.intro}
+      caseStudies={caseStudies}
+    />
+  )}
   <RelatedPartnerships heading="Explore programs and examples" items={related} />
   {testimonial && <Testimonial {...testimonial} />}
   <FaqAccordion heading={data.faq.heading} items={faqs} />

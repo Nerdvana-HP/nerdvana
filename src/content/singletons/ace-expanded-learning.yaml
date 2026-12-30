@@ -4,7 +4,7 @@ seo:
 hero:
   eyebrow: ACE & Expanded Learning
   heading: Make after-school time a place to build and explore.
-  lede: Plan recurring hands-on STEM experiences for after-school and expanded learning settings, with activities shaped around your students and schedule.
+  lede: Bring turnkey, hands-on STEM enrichment to ACE and out-of-school-time programs. Nerdvana designs and delivers experiences shaped around your students, campus schedules, and program goals.
   primaryAction:
     label: Discuss an After-School Partnership
     href: /contact/
@@ -14,7 +14,7 @@ hero:
   image: {}
 challenge:
   heading: Fit STEM into the after-school day
-  body: 'ACE and expanded learning teams can use recurring STEM sessions to give students time to build, test, and improve ideas after the school day. Planning can account for attendance patterns, transportation windows, campus rotations, and the time available between dismissal and pickup.
+  body: 'ACE and out-of-school-time leaders need engaging programming that fits the realities of campus operations. Nerdvana handles curriculum development, instruction, staffing, equipment and materials, while your team identifies the students, sites, schedules and learning priorities. Recurring STEM challenges give students opportunities to build, test, collaborate and improve ideas.
 
 
     Bring your proposed campuses, grade levels, session length, and priority skills. We can discuss how projects and materials could fit your schedule and what site support would be needed.
@@ -49,7 +49,8 @@ programs:
 caseStudies:
   heading: Partnership case studies
   intro: ''
-  caseStudies: []
+  caseStudies:
+  - donna-isd-summer-stem
 testimonial: {}
 faq:
   heading: Planning questions
