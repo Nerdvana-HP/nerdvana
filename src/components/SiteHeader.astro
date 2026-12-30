@@ -62,14 +62,14 @@ const groupActive = (href: string) => active(href) || Boolean(groups[href]?.some
     var button = document.getElementById('site-menu-toggle');
     var links = document.getElementById('site-primary-links');
     if (!button || !links) return;
-    var mobile = window.matchMedia('(max-width: 63.999rem)');
+    var desktop = window.matchMedia('(min-width: 54rem)');
     var groups = Array.from(links.querySelectorAll('details'));
     function closeGroups(except) {
       groups.forEach(function (group) { if (group !== except) group.open = false; });
     }
     function sync() {
-      button.hidden = !mobile.matches;
-      links.hidden = mobile.matches;
+      button.hidden = desktop.matches;
+      links.hidden = !desktop.matches;
       button.setAttribute('aria-expanded', 'false');
       closeGroups();
     }
@@ -91,7 +91,7 @@ const groupActive = (href: string) => active(href) || Boolean(groups[href]?.some
       if (open) {
         open.open = false;
         open.querySelector('summary').focus();
-      } else if (mobile.matches && !links.hidden) {
+      } else if (!desktop.matches && !links.hidden) {
         links.hidden = true;
         button.setAttribute('aria-expanded', 'false');
         button.focus();
@@ -103,7 +103,7 @@ const groupActive = (href: string) => active(href) || Boolean(groups[href]?.some
       }, 0);
     });
     sync();
-    mobile.addEventListener('change', sync);
+    desktop.addEventListener('change', sync);
   })();
 </script>
 
@@ -135,12 +135,15 @@ const groupActive = (href: string) => active(href) || Boolean(groups[href]?.some
   .site-header a:not(.btn):hover, .site-header summary:hover, .site-header .is-current, .site-header a[aria-current="page"] {
     color: var(--nv-color-primary); text-decoration: underline; text-underline-offset: .3em;
   }
-  @media (min-width: 64rem) {
+  @media (min-width: 54rem) {
     .site-header__bar { min-height: 5.25rem; }
+    .site-header__brand { padding-inline: clamp(1rem, 2vw, 2rem) clamp(1.5rem, 3vw, 3rem); }
     .site-header__links, .site-header__links[hidden] {
-      position: static; display: flex; align-items: center; justify-content: flex-end; gap: clamp(.4rem, 1.4vw, 1.5rem);
+      position: static; display: flex; align-items: center; justify-content: flex-end; gap: clamp(.25rem, 1vw, 1.5rem);
       padding: 0; background: transparent; box-shadow: none; overflow: visible; max-height: none;
     }
+    .site-header__links > li { flex: 0 0 auto; white-space: nowrap; }
+    .site-header__dropdown li { white-space: normal; }
     .site-header__group { position: relative; }
     .site-header__dropdown {
       position: absolute; top: 100%; left: 0; min-width: 16rem; padding: .5rem;
