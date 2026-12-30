@@ -36,7 +36,6 @@ const studentMessages = [
   <div class="brand-hero__content container-page">
     <h1 id="brand-hero-heading">
       <img src={logo} alt={heading} width="1979" height="499" class="brand-hero__logo" />
-      <span class="brand-hero__colon" aria-hidden="true">:</span>
     </h1>
     <div class="brand-hero__message" data-student-messages>
       <p aria-hidden="true">
@@ -78,15 +77,35 @@ const studentMessages = [
     let index = 0;
     let paused = false;
     let timer: number | undefined;
-    const stop = () => window.clearInterval(timer);
+    const stop = () => window.clearTimeout(timer);
+    const showComplete = () => {
+      phrase.textContent = messages[index];
+      phrase.removeAttribute('data-typing');
+    };
+    const typeNext = () => {
+      if (paused || motion.matches || document.hidden) return;
+      index = (index + 1) % messages.length;
+      const message = messages[index];
+      let length = 0;
+      phrase.textContent = '';
+      phrase.setAttribute('data-typing', '');
+      const typeCharacter = () => {
+        length += 1;
+        phrase.textContent = message.slice(0, length);
+        if (length === message.length) phrase.removeAttribute('data-typing');
+        timer = window.setTimeout(
+          length < message.length ? typeCharacter : typeNext,
+          length < message.length ? 35 : 1600,
+        );
+      };
+      typeCharacter();
+    };
     const start = () => {
       stop();
-      if (paused || motion.matches || document.hidden) return;
-      timer = window.setInterval(() => {
-        index = (index + 1) % messages.length;
-        phrase.textContent = messages[index];
-        phrase.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 350 });
-      }, 5000);
+      showComplete();
+      if (!paused && !motion.matches && !document.hidden) {
+        timer = window.setTimeout(typeNext, 1600);
+      }
     };
     const sync = () => {
       button.hidden = motion.matches;
@@ -145,8 +164,6 @@ const studentMessages = [
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 0.1em;
-    font-size: clamp(2rem, 7vw, 6rem);
     width: 100%;
     margin: 0;
   }
@@ -155,10 +172,6 @@ const studentMessages = [
     width: min(100%, 63rem);
     height: auto;
     min-width: 0;
-  }
-  .brand-hero__colon {
-    line-height: 1;
-    font-weight: 800;
   }
   .brand-hero__message {
     display: grid;
@@ -176,6 +189,15 @@ const studentMessages = [
   .brand-hero__message [data-student-phrase] {
     color: #f3baf7;
     display: inline-block;
+    position: relative;
+  }
+  .brand-hero__message [data-typing]::after {
+    content: '';
+    position: absolute;
+    inset-inline-start: 100%;
+    bottom: 0.15em;
+    height: 0.9em;
+    border-inline-start: 2px solid currentColor;
   }
   .brand-hero__pause {
     color: #fff;
