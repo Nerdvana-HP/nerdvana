@@ -17,6 +17,7 @@ const indexablePaths = new Set([
   '/impact/',
   '/impact/donna-isd-summer-stem/',
   '/impact/discovery-montessori-stem/',
+  '/impact/idea-san-juan-tsi/',
 ]);
 
 /** @param {string} pathname */

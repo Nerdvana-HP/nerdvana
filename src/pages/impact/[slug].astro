@@ -27,6 +27,7 @@ interface Props {
 const { id, data } = Astro.props.caseStudy;
 const isDonna = id === 'donna-isd-summer-stem';
 const isDiscovery = id === 'discovery-montessori-stem';
+const isTsi = id === 'idea-san-juan-tsi';
 const { detailLabels: l } = await getSingleton('impactHub');
 const number = new Intl.NumberFormat('en-US');
 
@@ -55,7 +56,7 @@ const closing = [
 ---
 
 <BaseLayout title={data.title} description={`${data.partnerName}: ${data.title}`}>
-  <div class:list={[(isDiscovery || isDonna) && 'styled-case']}>
+  <div class:list={[(isDiscovery || isDonna || isTsi) && 'styled-case']}>
   <section aria-labelledby="case-title" class="py-2xl">
     <div
       class:list={[
@@ -246,7 +247,7 @@ const closing = [
   )}
 
   {data.outcomes.length > 0 && (
-    <Section heading={l.outcomes}>
+    <Section heading={isTsi ? "Partner feedback and demonstrated capabilities" : l.outcomes}>
       <ul class:list={['grid max-w-measure list-disc gap-2xs pl-lg', isDonna && 'case-study-outcomes']}>
         {data.outcomes.map((o) => (
           <li>{o}</li>
@@ -304,6 +305,20 @@ const closing = [
       { label: 'Independent Schools', href: '/solutions/independent-schools/', description: 'Explore partnership planning for independent schools.' },
       { label: 'Our Work', href: '/impact/', description: 'Browse more institutional examples.' },
     ]} />
+  )}
+  {isTsi && (
+    <>
+      <RelatedPartnerships heading="Explore related partnerships" items={[
+        { label: 'District & Charter Partnerships', href: '/solutions/district-partnerships/', description: 'See how Nerdvana develops customized instructional programs.' },
+        { label: 'Our Work', href: '/impact/', description: 'Browse more institutional examples.' },
+      ]} />
+      <ContextualCta
+        heading="Plan a customized learning experience"
+        expectation="Share your students’ learning goals, schedule, and instructional needs."
+        action={{ label: 'Plan a Partnership', href: '/contact/' }}
+        sourceTag="idea-san-juan-tsi"
+      />
+    </>
   )}
   {isDiscovery && (
     <ContextualCta

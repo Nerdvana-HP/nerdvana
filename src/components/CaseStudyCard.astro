@@ -8,7 +8,8 @@ interface Props {
 const { id, data } = Astro.props.caseStudy;
 const discovery = id === 'discovery-montessori-stem';
 const donna = id === 'donna-isd-summer-stem';
-const label = discovery ? 'Independent school partnership' : donna ? 'District partnership' : data.partnerName;
+const tsi = id === 'idea-san-juan-tsi';
+const label = discovery ? 'Independent school partnership' : donna ? 'District partnership' : tsi ? 'College readiness · Charter partnership' : data.partnerName;
 const summary = discovery
   ? 'Explore five years of hands-on STEM programming and semester-long engineering challenges.'
   : donna
@@ -23,6 +24,7 @@ const summary = discovery
     <div class="story-card__banner">
       <strong>{data.partnerName}</strong>
       {discovery && <small>Five-year STEM partnership</small>}
+      {tsi && <small>10-week TSI preparation · Mathematics and English</small>}
     </div>
   )}
   <div class="story-card__body">
