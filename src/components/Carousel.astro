@@ -78,7 +78,10 @@ const arrow = (dir: 'left' | 'right') =>
               alt={card.image.alt}
               width="700"
               height="800"
-              class="carousel__img"
+              class:list={[
+                'carousel__img',
+                card.image.src === '/images/singletons/home/spotlight/cards/3/image/src.jpg' && 'carousel__img--top',
+              ]}
               loading="lazy"
               decoding="async"
             />
@@ -262,6 +265,11 @@ const arrow = (dir: 'left' | 'right') =>
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Keep the student's face and project visible in the portrait source. */
+  .carousel__img--top {
+    object-position: center top;
   }
 
   .carousel__btn {
