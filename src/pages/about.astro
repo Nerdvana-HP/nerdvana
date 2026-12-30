@@ -19,6 +19,7 @@ const data = await getSingleton('about');
   <ProofStrip {...data.proof} />
   <MediaGallery
     heading={data.gallery.heading}
+    naturalFraming
     images={data.gallery.images.map((i) => ({ src: i.image, alt: i.alt, caption: i.caption }))}
   />
   <ContextualCta {...data.cta} />
