@@ -39,7 +39,7 @@ const studentMessages = [
     </h1>
     <div class="brand-hero__message" data-student-messages>
       <p aria-hidden="true">
-        Where students <span data-student-phrase>{studentMessages[0]}</span>
+        <span data-student-prefix>Where students </span><span data-student-phrase>{studentMessages[0]}</span>
       </p>
       <div class="sr-only">
         {studentMessages.map((message) => <p>Where students {message}</p>)}
@@ -67,9 +67,10 @@ const studentMessages = [
 <script>
   document.querySelectorAll<HTMLElement>('[data-student-messages]').forEach((root) => {
     const phrase = root.querySelector<HTMLElement>('[data-student-phrase]');
+    const prefix = root.querySelector<HTMLElement>('[data-student-prefix]');
     const button = root.querySelector<HTMLButtonElement>('[data-student-pause]');
     const data = root.querySelector('[data-student-phrases]');
-    if (!phrase || !button || !data?.textContent) return;
+    if (!phrase || !prefix || !button || !data?.textContent) return;
     const messages: string[] = JSON.parse(data.textContent);
     if (messages.length < 2) return;
 
@@ -77,34 +78,51 @@ const studentMessages = [
     let index = 0;
     let paused = false;
     let timer: number | undefined;
+    const lead = 'Where students ';
+    const render = (length: number) => {
+      const visible = (lead + messages[index]).slice(0, length);
+      prefix.textContent = visible.slice(0, lead.length);
+      phrase.textContent = visible.slice(lead.length);
+    };
     const stop = () => window.clearTimeout(timer);
     const showComplete = () => {
-      phrase.textContent = messages[index];
+      render(lead.length + messages[index].length);
       phrase.removeAttribute('data-typing');
     };
     const typeNext = () => {
       if (paused || motion.matches || document.hidden) return;
       index = (index + 1) % messages.length;
-      const message = messages[index];
+      const total = lead.length + messages[index].length;
       let length = 0;
-      phrase.textContent = '';
+      render(0);
       phrase.setAttribute('data-typing', '');
       const typeCharacter = () => {
         length += 1;
-        phrase.textContent = message.slice(0, length);
-        if (length === message.length) phrase.removeAttribute('data-typing');
+        render(length);
+        if (length === total) phrase.removeAttribute('data-typing');
         timer = window.setTimeout(
-          length < message.length ? typeCharacter : typeNext,
-          length < message.length ? 35 : 1600,
+          length < total ? typeCharacter : deleteCurrent,
+          length < total ? 35 : 1600,
         );
       };
       typeCharacter();
+    };
+    const deleteCurrent = () => {
+      if (paused || motion.matches || document.hidden) return;
+      let length = lead.length + messages[index].length;
+      phrase.setAttribute('data-typing', '');
+      const deleteCharacter = () => {
+        length -= 1;
+        render(length);
+        timer = window.setTimeout(length > 0 ? deleteCharacter : typeNext, 20);
+      };
+      deleteCharacter();
     };
     const start = () => {
       stop();
       showComplete();
       if (!paused && !motion.matches && !document.hidden) {
-        timer = window.setTimeout(typeNext, 1600);
+        timer = window.setTimeout(deleteCurrent, 1600);
       }
     };
     const sync = () => {
@@ -188,7 +206,6 @@ const studentMessages = [
   }
   .brand-hero__message [data-student-phrase] {
     color: #f3baf7;
-    display: inline-block;
     position: relative;
   }
   .brand-hero__message [data-typing]::after {
