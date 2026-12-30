@@ -60,3 +60,12 @@ export const formatDate = (date: Date) =>
   });
 
 export const isExternal = (href: string) => /^https?:\/\//.test(href);
+
+/** Template entries stay available to editors without appearing in public listings. */
+export function isTemplateEntry(entry: { id: string; data: { title: string } }) {
+  return (
+    ['example-isd-summer-program', 'drone-flight-autonomy', 'example-summer-camp',
+      'example-implementation-guide'].includes(entry.id) ||
+    entry.data.title.includes('[PLACEHOLDER]')
+  );
+}

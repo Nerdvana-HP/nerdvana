@@ -1,0 +1,54 @@
+---
+interface TestimonialPlaceholder {
+  quote: string;
+  name: string;
+  title: string;
+  organization: string;
+}
+interface Props {
+  heading: string;
+  testimonials: TestimonialPlaceholder[];
+}
+const { heading, testimonials } = Astro.props;
+---
+
+<section class="container-page py-2xl" aria-labelledby="homepage-testimonials-heading">
+  <h2 id="homepage-testimonials-heading" class="mb-lg text-center">{heading}</h2>
+  <div class="grid-cards">
+    {testimonials.map((testimonial, index) => (
+      <figure class="card testimonial-card">
+        <blockquote class="testimonial-card__quote">
+          {testimonial.quote || 'Add approved testimonial quote here.'}
+        </blockquote>
+        <figcaption class="testimonial-card__attribution">
+          <span class="font-semibold">{testimonial.name || 'Full name placeholder'}</span>
+          <span>{testimonial.title || 'Title placeholder'}</span>
+          <span>{testimonial.organization || 'Organization placeholder'}</span>
+        </figcaption>
+        <span class="testimonial-card__status">Placeholder {index + 1} — replace with an approved quote</span>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<style>
+  .testimonial-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--nv-space-md);
+  }
+  .testimonial-card__quote {
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-base);
+    font-style: italic;
+  }
+  .testimonial-card__attribution {
+    display: grid;
+    gap: var(--nv-space-2xs);
+  }
+  .testimonial-card__status {
+    margin-top: auto;
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-xs);
+  }
+</style>

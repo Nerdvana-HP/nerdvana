@@ -1,8 +1,228 @@
 ---
-import SolutionPage from '../../layouts/SolutionPage.astro';
-import { getSingleton } from '../../lib/content';
+import RelatedPartnerships from '../../components/RelatedPartnerships.astro';
+import { audiencePathways } from '../../lib/partnership-navigation';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import ProofStrip from '../../components/ProofStrip.astro';
+import ImplementationSteps from '../../components/ImplementationSteps.astro';
+import FaqAccordion from '../../components/FaqAccordion.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
+import { getSingleton, resolve } from '../../lib/content';
 
 const data = await getSingleton('districtPartnerships');
+const faqs = (await resolve(data.faq.faqs)).map((f) => ({
+  question: f.data.question,
+  answer: f.data.answer,
+}));
+const services = [
+  { title: 'After-School STEM Partnerships', href: '/after-school-stem/' },
+  { title: 'Summer STEM Partnerships', href: '/summer-stem/' },
+  { title: 'Engineering Residencies', href: '/engineering-residencies/' },
+  { title: 'Pre-ETS Workforce Programs', href: '/pre-ets-workforce-programs/' },
+];
+const responsibilities = [
+  { title: 'Program planning', text: 'Define learning objectives and develop the scope and sequence.' },
+  { title: 'Curriculum development', text: 'Create lesson plans, worksheets, presentations, and hands-on challenges.' },
+  { title: 'Staffing', text: 'Provide instructors equipped to deliver the program.' },
+  { title: 'Equipment and materials', text: 'Bring the technology and supplies needed for each experience.' },
+  { title: 'Instruction', text: 'Facilitate sessions and adapt activities to the students participating.' },
+  { title: 'Documentation', text: 'Capture student work, feedback, and program results.' },
+];
+const framework = [
+  { title: 'Learn', text: 'Explore new concepts and discover their relevance to real careers.' },
+  { title: 'Play', text: 'Experiment freely with materials, tools, and ideas.' },
+  { title: 'Work', text: 'Collaborate, communicate, build, and solve challenges together.' },
+  { title: 'Innovate', text: 'Test assumptions, refine designs, and develop original solutions.' },
+];
+const skills = [
+  { title: 'Communication', text: 'Explain ideas and present their thinking.' },
+  { title: 'Collaboration', text: 'Work with others toward a shared goal.' },
+  { title: 'Problem-solving', text: 'Break complex challenges into manageable steps.' },
+  { title: 'Adaptability', text: 'Respond to unexpected results and improve an approach.' },
+  { title: 'Creative thinking', text: 'Explore possibilities and develop original solutions.' },
+];
 ---
 
-<SolutionPage data={data} />
+<BaseLayout title={data.seo.title} description={data.seo.description}>
+  <div class="district-page">
+    <Hero {...data.hero} />
+
+    <Section heading="Why Districts and Charter Networks Partner with Nerdvana">
+      <div class="district-prose">
+        <h3>STEM Expertise Across Disciplines</h3>
+        <p>Our team brings expertise across forensic science, cosmetic engineering, artificial intelligence, web development, programming, mobile applications, robotics, and 3D printing.</p>
+        <p>That range allows us to develop experiences around your district or charter network’s priorities, connect students with emerging career fields, and adapt content for learners from kindergarten through 12th grade.</p>
+      </div>
+      <div class="turnkey">
+        <h3>A Completely Turnkey Experience</h3>
+        <p>Your team identifies the campuses, student groups, and schedule. Nerdvana takes responsibility for the rest.</p>
+        <ul class="responsibilities" role="list">
+          {responsibilities.map((item) => (
+            <li><strong>{item.title}</strong><span>{item.text}</span></li>
+          ))}
+        </ul>
+        <p>Your team receives a complete STEM learning experience with a dedicated partner responsible for its delivery.</p>
+      </div>
+      <div class="district-prose">
+        <h3>Built Around Your Students</h3>
+        <p>Every partnership begins with a conversation about the change you want to see in your students.</p>
+        <p>We use that goal to shape the content, level of challenge, learning activities, and expected outcomes. Your team can bring us a theme, a set of activities, or a broader educational priority. We develop a complete learning experience around it.</p>
+      </div>
+    </Section>
+
+    <Section heading="Custom Programming in Action" intro="Every school community has different priorities. These partnerships demonstrate how Nerdvana adapts its expertise to meet those priorities." wide>
+      <div class="examples">
+        <article class="example">
+          <p class="eyebrow">District partnership</p>
+          <h3>Donna ISD Summer 2026 Space Mission Engineering</h3>
+          <p>Donna ISD’s 21st Century Program came to Nerdvana with a space theme and activities it wanted students to experience.</p>
+          <p>We created a custom five-week Space Mission Engineering program, including the full scope and sequence, student worksheets, presentations, hands-on challenges, and a culminating showcase.</p>
+          <p>Students explored launch systems, planetary science, mission operations, and space habitat design while working together to solve engineering problems.</p>
+          <p class="example-facts">100+ students · 5 weeks · 8 challenges · 96 instructional hours</p>
+          <a class="btn btn-secondary" href="/impact/donna-isd-summer-stem/">Explore the Donna ISD Case Study</a>
+        </article>
+        <article class="example">
+          <p class="eyebrow">College readiness</p>
+          <h3>IDEA San Juan — College Readiness Through TSI Preparation</h3>
+          <p>Nerdvana partnered with IDEA San Juan to develop a customized 10-week TSI preparation program supporting students in mathematics and English.</p>
+          <p>Our team created targeted practice tests, customized questions, and instructional activities designed to strengthen students’ problem-solving skills and confidence in approaching the assessment.</p>
+          <p>Students practiced breaking down complex questions, reasoning through possible answers, and applying effective test-taking strategies.</p>
+          <p>The campus assistant principal shared positive feedback about the additional support Nerdvana provided to students.</p>
+          <p class="example-facts">10 weeks · Mathematics and English · College readiness</p>
+          <p>This partnership demonstrates how Nerdvana’s curriculum development and instructional expertise can support academic preparation alongside hands-on STEM learning.</p>
+          <a class="btn btn-secondary" href="/impact/idea-san-juan-tsi/">Explore the IDEA San Juan Case Study</a>
+        </article>
+      </div>
+    </Section>
+
+    <section class="container-page framework-section" aria-labelledby="district-framework-heading">
+      <div class="framework">
+        <p>Our learning approach</p>
+        <h2 id="district-framework-heading">Learn. Play. Work. Innovate.</h2>
+        <p>Our programming gives students opportunities to understand concepts, experiment with ideas, collaborate on challenges, and improve their solutions.</p>
+        <ul class="framework-grid" role="list">
+          {framework.map((item) => <li><strong>{item.title}</strong><span>{item.text}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <Section heading="Skills That Extend Beyond STEM">
+      <div class="district-prose">
+        <p>A student may finish a robotics challenge and decide to pursue a completely different career. The skills developed along the way still matter.</p>
+        <p>Nerdvana designs experiences that help students practice these skills.</p>
+        <ul class="skills-list" role="list">
+          {skills.map((item) => <li><strong>{item.title}</strong> — {item.text}</li>)}
+        </ul>
+        <p>Our goal is for students to understand how what they learn today can help them wherever they choose to go next.</p>
+      </div>
+    </Section>
+
+    <Section heading="Evidence of the Experience" muted>
+      <div class="district-prose">
+        <p>District and charter network leaders and teachers should have a clear picture of what students experienced and how the program delivered against its objectives.</p>
+        <p>Depending on the partnership, we can document that through</p>
+        <ul class="skills-list">
+          <li>Student surveys and feedback</li>
+          <li>Instructor observations</li>
+          <li>Photographs and video of student work</li>
+          <li>Project demonstrations and presentations</li>
+          <li>Program summaries and impact reports</li>
+        </ul>
+        <p>Together, we establish what success looks like before the program begins and agree on how to document it.</p>
+      </div>
+    </Section>
+
+    <ImplementationSteps {...data.approach} />
+
+    <div id="program-options">
+      <Section heading="Explore Our Programs">
+        <ul class="program-links" role="list">
+          {services.map((item) => <li><a href={item.href}>{item.title} <span aria-hidden="true">→</span></a></li>)}
+        </ul>
+        <p class="related-links">Explore specialized planning for <a href="/solutions/ace-expanded-learning/">ACE &amp; Expanded Learning</a> and <a href="/solutions/cte-stem-innovation/">CTE &amp; STEM Innovation</a>.</p>
+      </Section>
+    </div>
+    <RelatedPartnerships heading="Explore more of our work" items={audiencePathways["district-partnerships"]} />
+    <ProofStrip {...data.proof} />
+    <FaqAccordion heading={data.faq.heading} items={faqs} />
+    <ContextualCta {...data.cta} />
+  </div>
+</BaseLayout>
+
+<style>
+  .district-page :global(h2), .district-page :global(h3) { color: var(--nv-color-primary); }
+  .district-page :global(.on-brand h2), .district-page :global(.on-brand h3) { color: white; }
+  .district-prose { max-width: 75ch; display: grid; gap: var(--nv-space-md); }
+  .district-prose p, .turnkey p, .example p:not(.eyebrow), .skills-list {
+    font-size: var(--nv-font-size-lg);
+    line-height: 1.65;
+  }
+  .turnkey, .district-prose + .district-prose, .turnkey + .district-prose {
+    margin-top: var(--nv-space-xl);
+  }
+  .turnkey {
+    padding: clamp(var(--nv-space-lg), 4vw, var(--nv-space-2xl));
+    border-left: 4px solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-md);
+    background: #f8eff9;
+    display: grid;
+    gap: var(--nv-space-md);
+  }
+  .responsibilities, .framework-grid, .program-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: var(--nv-space-md);
+  }
+  .responsibilities li, .framework-grid li {
+    display: grid;
+    align-content: start;
+    gap: var(--nv-space-xs);
+    padding: var(--nv-space-md);
+    border-radius: var(--nv-radius-sm);
+    border: 1px solid var(--nv-color-border-subtle);
+    background: white;
+  }
+  .responsibilities strong { color: var(--nv-color-primary); }
+  .examples { display: grid; gap: var(--nv-space-lg); grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+  .example {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: var(--nv-space-md);
+    padding: var(--nv-space-lg);
+    border: 1px solid var(--nv-color-border-subtle);
+    border-top: 4px solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-md);
+    background: var(--nv-color-surface-muted);
+  }
+  .example .example-facts {
+    color: #662370;
+    font-weight: 700;
+    font-size: var(--nv-font-size-base);
+  }
+  .framework-section { padding-block: var(--nv-space-xl); }
+  .framework {
+    display: grid;
+    gap: var(--nv-space-md);
+    padding: clamp(var(--nv-space-lg), 4vw, var(--nv-space-2xl));
+    border-radius: var(--nv-radius-md);
+    background: #64246f;
+    color: white;
+  }
+  .framework h2 { color: white; }
+  .framework-grid li { border-color: #ffffff55; background: #ffffff12; }
+  .framework-grid strong { font-size: var(--nv-font-size-lg); }
+  .skills-list { display: grid; gap: var(--nv-space-xs); padding-left: var(--nv-space-lg); list-style: disc; }
+  .skills-list strong { color: #662370; }
+  .program-links a {
+    display: block;
+    height: 100%;
+    padding: var(--nv-space-md);
+    border: 1px solid var(--nv-color-border-subtle);
+    border-radius: var(--nv-radius-sm);
+    color: var(--nv-color-primary);
+    font-weight: 700;
+  }
+  .related-links { margin-top: var(--nv-space-lg); }
+</style>

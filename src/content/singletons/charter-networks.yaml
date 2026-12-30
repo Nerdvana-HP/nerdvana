@@ -1,71 +1,66 @@
 seo:
-  title: '[PLACEHOLDER] Charter networks'
-  description: '[PLACEHOLDER] Search result description for the charter networks page.'
+  title: Charter Networks | Nerdvana
+  description: Work with Nerdvana to shape recurring or seasonal hands-on STEM programming around the needs of your campuses.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Charter networks heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: Charter Networks
+  heading: Plan STEM experiences across your charter network.
+  lede: Work with Nerdvana to shape recurring or seasonal hands-on STEM programming around the needs of your campuses.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Discuss a Network Partnership
     href: /contact/
   secondaryAction:
-    label: '[PLACEHOLDER] See programs'
+    label: Explore STEM Offerings
     href: /programs/
-  image:
-    src: /images/singletons/charter-networks/hero.svg
-    alt: '[PLACEHOLDER] Description of the charter networks hero image'
+  image: {}
 challenge:
-  heading: '[PLACEHOLDER] Challenge heading'
-  body: |
-    [PLACEHOLDER] Challenge paragraph with **bold text** and a [placeholder link](/about/).
+  heading: Balance consistency and campus needs
+  body: 'Charter network teams can plan a shared STEM experience across campuses while adapting delivery to local calendars and grade bands. A common project scope can help network leaders coordinate materials and expectations across sites.
 
-    ### [PLACEHOLDER] Subheading
 
-    - [PLACEHOLDER] List item one
-    - [PLACEHOLDER] List item two
-    - [PLACEHOLDER] List item three
+    Share the campuses, student groups, and available teaching windows. We can discuss recurring after-school sessions or a summer program, along with space, equipment, and campus responsibilities.
+
+
+    Explore [After-School STEM](/after-school-stem/) and [Summer STEM](/summer-stem/) to compare formats.'
 proof:
-  heading: '[PLACEHOLDER] By the numbers'
+  heading: Nerdvana at a glance
   items:
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] First metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Second metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Third metric'
+  - value: 10 years
+    label: Delivering STEM programming
+  - value: 50,000+
+    label: K–12 students reached across Texas and India
+  - value: 25+
+    label: Districts, universities, and governmental partners
 approach:
-  heading: '[PLACEHOLDER] How implementation works'
-  intro: '[PLACEHOLDER] Short intro to the implementation steps.'
+  heading: How we plan and deliver
+  intro: We shape the scope with your team before sessions begin.
   steps:
-    - title: '[PLACEHOLDER] Step 1 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 1.'
-    - title: '[PLACEHOLDER] Step 2 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 2.'
-    - title: '[PLACEHOLDER] Step 3 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 3.'
-    - title: '[PLACEHOLDER] Step 4 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 4.'
+  - title: Define the network scope
+    description: Identify participating campuses and shared learning priorities.
+  - title: Adapt by campus
+    description: Discuss grade bands, project themes, and local scheduling needs.
+  - title: Coordinate delivery
+    description: Confirm site contacts, equipment logistics, and session calendars.
+  - title: Compare feedback
+    description: Review participation and campus feedback with the network team.
 programs:
-  heading: '[PLACEHOLDER] Programs'
-  intro: '[PLACEHOLDER] Intro to the featured programs.'
-  programs:
-    - drone-flight-autonomy
+  heading: Explore partnership options
+  intro: Discuss the right format for your learners.
+  programs: []
 caseStudies:
-  heading: '[PLACEHOLDER] Case studies'
-  intro: '[PLACEHOLDER] Intro to the case studies.'
-  caseStudies:
-    - example-isd-summer-program
-testimonial:
-  testimonial: jordan-example
+  heading: Partnership case studies
+  intro: ''
+  caseStudies: []
+testimonial: {}
 faq:
-  heading: '[PLACEHOLDER] Frequently asked questions'
+  heading: Planning questions
   faqs:
-    - example-question-one
-    - example-question-two
+  - charter-networks-planning
+  - program-format
+  - equipment-and-staffing
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Discuss a Network Partnership
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: charter-networks-cta

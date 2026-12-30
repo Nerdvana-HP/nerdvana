@@ -30,7 +30,7 @@ intro:
     href: /contact/
   secondaryAction:
     label: Explore Our Partnerships
-    href: /#carousel-106
+    href: /solutions/
 spotlight:
   heading: Four ways to partner with Nerdvana
   cards:
@@ -63,6 +63,38 @@ story:
     challenges by **designing, building, testing, and improving solutions**.
     Technology isn’t the goal; it’s a tool for solving real engineering
     problems.
+partners:
+  label: Education and workforce partners
+  logos:
+  - label: Texas Workforce Solutions Vocational Rehabilitation Services
+    image:
+      src: /images/partners/twc-vr.webp
+      alt: Texas Workforce Solutions Vocational Rehabilitation Services
+  - label: IDEA Public Schools
+    image:
+      src: /images/partners/idea-public-schools.webp
+      alt: IDEA Public Schools
+  - label: Monte Alto ISD
+    image:
+      src: /images/partners/monte-alto-isd.webp
+      alt: Monte Alto ISD
+  - label: Donna ISD
+    image:
+      src: /images/partners/donna-isd.webp
+      alt: Donna ISD
+  - label: South Texas ISD
+    image:
+      src: /images/partners/south-texas-isd.webp
+      alt: South Texas ISD
+  - label: Edcouch-Elsa ISD
+    image:
+      src: /images/partners/edcouch-elsa-isd.webp
+      alt: Edcouch-Elsa ISD
+  - label: Harlingen CISD
+    image:
+      src: /images/partners/harlingen-cisd.webp
+      alt: Harlingen CISD
+
 proof:
   items:
     - value: 10 years
@@ -71,28 +103,69 @@ proof:
       label: K–12 students reached across Texas and India
     - value: 25+
       label: Districts, Universities, and Governmental partners
+funding:
+  heading: Funding pathways to explore
+  intro: Program scope and invoicing can be aligned with the funding available to your school or organization.
+  options:
+    - Grant alignment
+    - Pre-ETS and workforce funding
+    - After-school funds
+    - Flexible district invoicing
+programsInAction:
+  heading: Programs in Action
+  images:
+    - image:
+        src: /images/singletons/about/gallery/images/0/image.jpg
+        alt: Students building a Space Rover
+    - image:
+        src: /images/singletons/about/gallery/images/1/image.jpg
+        alt: Pre-ETS students exploring 3D pen printing
+    - image:
+        src: /images/singletons/about/gallery/images/2/image.jpg
+        alt: Students exploring hands-on 3D printing tools
+    - image:
+        src: /images/singletons/about/gallery/images/3/image.jpg
+        alt: Students analyzing a forensic blood-spatter activity
+implementation:
+  heading: How It Works
+  intro: A straightforward path from the first conversation to measurable student outcomes.
+  steps:
+    - title: Discovery Call
+      description: Align on grade levels, goals, timeline, and funding.
+    - title: Custom Program Plan
+      description: We match instructors, curriculum, and equipment to your campus.
+    - title: Launch & Impact Reporting
+      description: We run the sessions and deliver outcome data for leadership.
 audienceRouter:
   eyebrow: Partnerships for institutional needs
   heading: Built to work with your students and setting
-  intro: >-
-    Nerdvana works with schools, districts, and workforce organizations to bring
-    structured STEM and workforce-readiness programming into practice.
+  intro: Nerdvana works with schools, districts, and workforce organizations to bring structured STEM and workforce-readiness programming into practice.
   cards:
-    - label: Schools & Districts
-      description: >-
-        Build recurring or seasonal STEM programming around your students and
-        school priorities.
-      href: /contact/
-    - label: Workforce & Pre-ETS Partners
-      description: >-
-        Explore workforce-readiness programming for eligible students with
-        disabilities.
-      href: /contact/
-    - label: Education Partners
-      description: >-
-        Talk with Nerdvana about bringing hands-on STEM and engineering
-        experiences into your learning setting.
-      href: /contact/
+  - label: Schools & Districts
+    description: Explore recurring, seasonal, and career-connected STEM partnerships for your institution.
+    href: /solutions/
+  - label: Workforce & Pre-ETS Partners
+    description: Explore workforce-readiness programming for eligible students with disabilities.
+    href: /workforce/pre-ets/
+  - label: Families & Homeschool Groups
+    description: Discuss hands-on STEM experiences for students and learning groups.
+    href: /families/parents/
+featuredPartnership:
+  heading: Featured Partnership
+  challenge: Add a concise, approved summary of the partner challenge.
+  delivered: Add a concise summary of the program, instruction, and equipment delivered.
+  result: Add a verified measurable result when approved for publication.
+testimonials:
+  heading: What Partners Say
+  testimonials:
+    - quote: ''
+      name: ''
+      title: ''
+      organization: ''
+    - quote: ''
+      name: ''
+      title: ''
+      organization: ''
 cta:
   heading: Let’s plan a STEM partnership for your students.
   expectation: Start a conversation about your goals, students, and setting.
@@ -101,5 +174,5 @@ cta:
     href: /contact/
   secondaryAction:
     label: Explore Our Partnerships
-    href: /#carousel-106
+    href: /solutions/
   sourceTag: home-cta

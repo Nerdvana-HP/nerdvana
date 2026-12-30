@@ -1,0 +1,57 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  href: string;
+  image: string;
+}
+
+const { title, description, href, image } = Astro.props;
+---
+
+<aside class="featured-case" aria-labelledby="featured-case-heading">
+  <img src={image} alt="" width="1200" height="900" decoding="async" />
+  <div>
+    <p class="featured-case__eyebrow">Featured case study</p>
+    <h2 id="featured-case-heading">{title}</h2>
+    <p class="featured-case__description">{description}</p>
+    <a class="btn btn-primary" href={href}>Read the Donna ISD case study</a>
+  </div>
+</aside>
+
+<style>
+  .featured-case {
+    width: min(calc(100% - 2rem), var(--nv-container));
+    margin: 0 auto var(--nv-space-xl);
+    padding: var(--nv-space-lg);
+    display: grid;
+    align-items: center;
+    gap: var(--nv-space-lg);
+    border: 1px solid #e5cde9;
+    border-left: 0.4rem solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-md);
+    background: #f8eff9;
+  }
+  .featured-case img {
+    width: 100%;
+    height: 100%;
+    max-height: 15rem;
+    object-fit: cover;
+    border-radius: var(--nv-radius-sm);
+  }
+  .featured-case__eyebrow {
+    color: var(--nv-color-primary);
+    font-weight: 700;
+    font-size: var(--nv-font-size-sm);
+    margin-bottom: var(--nv-space-xs);
+  }
+  .featured-case__description {
+    margin-block: var(--nv-space-sm) var(--nv-space-md);
+    max-width: var(--nv-measure);
+  }
+  @media (min-width: 48rem) {
+    .featured-case {
+      grid-template-columns: minmax(12rem, 1fr) 2fr;
+    }
+  }
+</style>

@@ -214,6 +214,18 @@ const audienceRouterSection = () =>
     { label: 'Audience router' },
   );
 
+const programQuickSpecsSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      gradeLevels: text('Grade levels', { required: true }),
+      formatSchedule: text('Format / schedule', { required: true }),
+      staffingMaterials: text('Staffing & materials', { required: true, multiline: true }),
+      location: text('Location', { required: true }),
+    },
+    { label: 'Program quick specs' },
+  );
+
 const implementationStepsSection = () =>
   fields.object(
     {
@@ -252,6 +264,85 @@ const caseStudiesSection = (label = 'Featured case studies') =>
       caseStudies: fields.multiRelationship({ label: 'Case studies', collection: 'caseStudies' }),
     },
     { label },
+  );
+
+const partnerLogoBarSection = () =>
+  fields.object(
+    {
+      label: text('Label above logos', { required: true }),
+      logos: fields.array(
+        fields.object({
+          label: text('Placeholder label', { required: true }),
+          image: imageWithAlt('Partner logo', 'singletons/home/partners'),
+        }),
+        {
+          label: 'Partner logos',
+          itemLabel: (p) => p.fields.label.value || 'Partner logo slot',
+          validation: { length: { min: 1 } },
+        },
+      ),
+    },
+    { label: 'Partner logo bar' },
+  );
+
+const programsInActionSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      images: fields.array(
+        fields.object({
+          image: imageWithAlt('Workshop photo', 'singletons/home/programs-in-action'),
+        }),
+        {
+          label: 'Workshop photos (3 to 6)',
+          itemLabel: (p) => p.fields.image.fields.alt.value || 'Workshop photo placeholder',
+          validation: { length: { min: 3, max: 6 } },
+        },
+      ),
+    },
+    { label: 'Programs in action photo strip' },
+  );
+
+const fundingAlignmentSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      intro: text('Intro', { multiline: true }),
+      options: stringList('Funding pathways', 'Pathway', 2),
+    },
+    { label: 'Funding alignment callout' },
+  );
+
+const featuredPartnershipSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      challenge: text('Challenge', { multiline: true }),
+      delivered: text('What we delivered', { multiline: true }),
+      result: text('Measurable result', { multiline: true }),
+    },
+    { label: 'Featured partnership case study' },
+  );
+
+const homepageTestimonialsSection = () =>
+  fields.object(
+    {
+      heading: text('Heading', { required: true }),
+      testimonials: fields.array(
+        fields.object({
+          quote: text('Quote', { multiline: true }),
+          name: text('Full name'),
+          title: text('Title'),
+          organization: text('Organization'),
+        }),
+        {
+          label: 'Testimonial placeholders (exactly 2)',
+          itemLabel: (p) => p.fields.name.value || 'Testimonial placeholder',
+          validation: { length: { min: 2, max: 2 } },
+        },
+      ),
+    },
+    { label: 'Homepage testimonials' },
   );
 
 const testimonialSection = () =>
@@ -661,6 +752,10 @@ export default config({
               label: 'Implementation steps',
               schema: implementationStepsSection(),
             },
+            programQuickSpecs: {
+              label: 'Program quick specs',
+              schema: programQuickSpecsSection(),
+            },
             programGrid: {
               label: 'Program grid (empty selection shows all)',
               schema: programsSection('Program grid'),
@@ -789,7 +884,13 @@ export default config({
         spotlight: carouselSection('singletons/home'),
         story: textSection('Text section'),
         proof: proofStripSection(),
+        partners: partnerLogoBarSection(),
+        funding: fundingAlignmentSection(),
+        programsInAction: programsInActionSection(),
+        implementation: implementationStepsSection(),
         audienceRouter: audienceRouterSection(),
+        featuredPartnership: featuredPartnershipSection(),
+        testimonials: homepageTestimonialsSection(),
         cta: ctaSection('Call to action', { secondary: true }),
       },
     }),
@@ -930,6 +1031,7 @@ export default config({
             consentLabel: text('Consent checkbox label', { required: true, multiline: true }),
             selectPrompt: text('Empty dropdown prompt', { required: true }),
             submitLabel: text('Submit button', { required: true }),
+            responseExpectation: text('Response expectation', { required: true }),
           },
           { label: 'Planning form' },
         ),

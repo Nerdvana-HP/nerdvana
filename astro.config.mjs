@@ -5,6 +5,7 @@ import sitemap from '@astrojs/sitemap';
 import react from '@astrojs/react';
 import netlify from '@astrojs/netlify';
 import keystatic from '@keystatic/astro';
+import { isIndexablePath } from './src/lib/seo-policy.mjs';
 
 /**
  * Keystatic GitHub mode: browser editor uses GitHub authentication.
@@ -12,9 +13,8 @@ import keystatic from '@keystatic/astro';
  * Do not expose a local-mode editor publicly.
  */
 export default defineConfig({
-  // TODO: replace with the real production origin before launch.
   // Required by @astrojs/sitemap and for absolute canonical URLs.
-  site: 'https://example.com',
+  site: 'https://nerdvana.io',
   output: 'static',
   // URLs are trailing-slash (build.format 'directory'; Netlify redirects /x to /x/).
   // Not 'always': Keystatic's admin calls its API without trailing slashes.
@@ -29,7 +29,7 @@ export default defineConfig({
     // Never add a `client:*` directive to a public page or component.
     react(),
     keystatic(),
-    sitemap({ filter: (page) => !page.includes('/contact/thanks/') }),
+    sitemap({ filter: (page) => isIndexablePath(new URL(page).pathname) }),
   ],
   vite: {
     plugins: [tailwindcss()],

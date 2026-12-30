@@ -1,52 +1,48 @@
 seo:
-  title: '[PLACEHOLDER] Impact'
-  description: '[PLACEHOLDER] Search result description for the impact page.'
+  title: Our Work | Nerdvana
+  description: Learn about Nerdvana’s STEM partnership reach and explore how programs are planned and
+    delivered.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Impact hub heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: Our Work
+  heading: Hands-on learning through partnership.
+  lede: Nerdvana works with education and workforce partners to bring structured STEM experiences to students.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Plan a Partnership
     href: /contact/
-  secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
-  image:
-    src: /images/singletons/impact-hub/hero.svg
-    alt: '[PLACEHOLDER] Description of the impact hub hero image'
+  secondaryAction: {}
+  image: {}
 proof:
-  heading: '[PLACEHOLDER] By the numbers'
+  heading: Nerdvana at a glance
   items:
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] First metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Second metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Third metric'
+  - value: 10 years
+    label: Delivering STEM programming
+  - value: 50,000+
+    label: K–12 students reached across Texas and India
+  - value: 25+
+    label: Districts, universities, and governmental partners
 list:
-  heading: '[PLACEHOLDER] All case studies'
-  intro: '[PLACEHOLDER] Intro to the case studies list.'
-  emptyMessage: '[PLACEHOLDER] No case studies yet.'
-testimonial:
-  testimonial: jordan-example
+  heading: Partnership case studies
+  intro: Explore documented institutional partnerships.
+  emptyMessage: No case studies are currently published.
+testimonial: {}
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Plan a partnership with Nerdvana
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: impact-cta
 detailLabels:
-  partner: '[PLACEHOLDER] Partner'
-  reach: '[PLACEHOLDER] Reach'
-  reachStudents: '[PLACEHOLDER] Students reached'
-  reachCampuses: '[PLACEHOLDER] Campuses reached'
-  challenge: '[PLACEHOLDER] The challenge'
-  objectives: '[PLACEHOLDER] Objectives'
-  deliveryModel: '[PLACEHOLDER] Delivery model'
-  timeline: '[PLACEHOLDER] Timeline'
-  outcomes: '[PLACEHOLDER] Outcomes'
-  studentQuoteAttribution: '[PLACEHOLDER] Student'
-  lessons: '[PLACEHOLDER] Lessons learned'
-  nextPhase: '[PLACEHOLDER] Next phase'
-  report: '[PLACEHOLDER] Download the full report'
+  partner: Partner
+  reach: Reach
+  reachStudents: Students reached
+  reachCampuses: Campuses reached
+  challenge: The challenge
+  objectives: Objectives
+  deliveryModel: Delivery model
+  timeline: Timeline
+  outcomes: Outcomes
+  studentQuoteAttribution: Student
+  lessons: Lessons learned
+  nextPhase: Next phase
+  report: Download the full report

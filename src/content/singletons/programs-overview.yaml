@@ -1,48 +1,40 @@
 seo:
-  title: '[PLACEHOLDER] Programs'
-  description: '[PLACEHOLDER] Search result description for the programs page.'
+  title: STEM Programs | Nerdvana
+  description: Explore after-school STEM, summer programs, engineering residencies, and Pre-ETS workforce
+    experiences.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Programs overview heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: Nerdvana programs
+  heading: Explore hands-on STEM experiences.
+  lede: Find a partnership format that fits your students, schedule, and goals.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Plan a Partnership
     href: /contact/
-  secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
-  image:
-    src: /images/singletons/programs-overview/hero.svg
-    alt: '[PLACEHOLDER] Description of the programs overview hero image'
+  secondaryAction: {}
+  image: {}
 intro:
-  heading: '[PLACEHOLDER] Programs intro heading'
-  body: |
-    [PLACEHOLDER] Programs intro paragraph with **bold text** and a [placeholder link](/about/).
-
-    ### [PLACEHOLDER] Subheading
-
-    - [PLACEHOLDER] List item one
-    - [PLACEHOLDER] List item two
-    - [PLACEHOLDER] List item three
+  heading: Four ways to partner
+  body: Explore [After-School STEM](/after-school-stem/), [Summer STEM](/summer-stem/), [Engineering Residencies](/engineering-residencies/),
+    and [Pre-ETS Workforce Programs](/pre-ets-workforce-programs/). Each format can be discussed around
+    your setting and learning goals.
 list:
-  heading: '[PLACEHOLDER] All programs'
-  intro: '[PLACEHOLDER] Intro to the programs list.'
-  emptyMessage: '[PLACEHOLDER] No programs yet.'
+  heading: Program details
+  intro: Individual program details can be added as they are ready.
+  emptyMessage: Use the partnership links above to explore current offerings.
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Plan a partnership with Nerdvana
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: programs-cta
 detailLabels:
-  audience: '[PLACEHOLDER] Audience'
-  gradeRange: '[PLACEHOLDER] Grades'
-  format: '[PLACEHOLDER] Format'
-  duration: '[PLACEHOLDER] Duration'
-  whatStudentsDo: '[PLACEHOLDER] What students do'
-  outcomes: '[PLACEHOLDER] Outcomes'
-  includes: '[PLACEHOLDER] What is included'
-  partnerRequirements: '[PLACEHOLDER] Partner requirements'
-  relatedCaseStudies: '[PLACEHOLDER] Related case studies'
-  relatedFaqs: '[PLACEHOLDER] Questions about this program'
+  audience: Audience
+  gradeRange: Grades
+  format: Format
+  duration: Duration
+  whatStudentsDo: What students do
+  outcomes: Outcomes
+  includes: What is included
+  partnerRequirements: Partner requirements
+  relatedCaseStudies: Related case studies
+  relatedFaqs: Questions about this program

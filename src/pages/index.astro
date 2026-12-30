@@ -5,6 +5,13 @@ import BrandHero from '../components/BrandHero.astro';
 import TextSection from '../components/TextSection.astro';
 import Carousel from '../components/Carousel.astro';
 import ProofStrip from '../components/ProofStrip.astro';
+import PartnerLogoBar from '../components/PartnerLogoBar.astro';
+import LearningFramework from '../components/LearningFramework.astro';
+import FundingAlignment from '../components/FundingAlignment.astro';
+import ProgramsInAction from '../components/ProgramsInAction.astro';
+import ImplementationSteps from '../components/ImplementationSteps.astro';
+import HomepageTestimonials from '../components/HomepageTestimonials.astro';
+import FeaturedPartnershipStories from '../components/FeaturedPartnershipStories.astro';
 import AudienceRouter from '../components/AudienceRouter.astro';
 import ContextualCta from '../components/ContextualCta.astro';
 import { getSingleton } from '../lib/content';
@@ -15,7 +22,12 @@ const { labels } = await getSingleton('siteSettings');
 
 <BaseLayout title={data.seo.title} description={data.seo.description}>
   <BrandHero {...data.hero} />
-  <TextSection {...data.intro} />
+  <TextSection {...data.intro} prominent />
+  {data.partners.logos.some((logo) => logo.image.src) && (
+    <PartnerLogoBar {...data.partners} logos={data.partners.logos.filter((logo) => logo.image.src)} />
+  )}
+  <ProofStrip {...data.proof} />
+  <LearningFramework />
   <Carousel
     {...data.spotlight}
     labels={{
@@ -25,7 +37,13 @@ const { labels } = await getSingleton('siteSettings');
     }}
   />
   <TextSection {...data.story} />
-  <ProofStrip {...data.proof} />
+  <FeaturedPartnershipStories />
+  <ImplementationSteps {...data.implementation} />
+  <FundingAlignment {...data.funding} />
+  <ProgramsInAction {...data.programsInAction} />
   <AudienceRouter {...data.audienceRouter} />
+  {data.testimonials.testimonials.some((item) => item.quote && item.name && item.title && item.organization) && (
+    <HomepageTestimonials heading={data.testimonials.heading} testimonials={data.testimonials.testimonials.filter((item) => item.quote && item.name && item.title && item.organization)} />
+  )}
   <ContextualCta {...data.cta} />
 </BaseLayout>

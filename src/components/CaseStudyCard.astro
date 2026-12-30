@@ -6,22 +6,46 @@ interface Props {
 }
 
 const { id, data } = Astro.props.caseStudy;
+const discovery = id === 'discovery-montessori-stem';
+const donna = id === 'donna-isd-summer-stem';
+const tsi = id === 'idea-san-juan-tsi';
+const label = discovery ? 'Independent school partnership' : donna ? 'District partnership' : tsi ? 'College readiness · Charter partnership' : data.partnerName;
+const summary = discovery
+  ? 'Explore five years of hands-on STEM programming and semester-long engineering challenges.'
+  : donna
+    ? 'See how a five-week summer engineering mission brought hands-on challenges to Donna ISD students.'
+    : data.partnerContext;
 ---
 
-<article class="card flex flex-col gap-sm">
-  {data.heroImage.src && (
-    <img
-      src={data.heroImage.src}
-      alt=""
-      width="1600"
-      height="900"
-      class="placeholder-media aspect-video rounded-sm"
-      loading="lazy"
-      decoding="async"
-    />
+<article class="story-card">
+  {data.heroImage.src ? (
+    <img class="story-card__image" src={data.heroImage.src} alt={data.heroImage.alt} width="1600" height="900" loading="lazy" decoding="async" />
+  ) : (
+    <div class="story-card__banner">
+      <strong>{data.partnerName}</strong>
+      {discovery && <small>Five-year STEM partnership</small>}
+      {tsi && <small>10-week TSI preparation · Mathematics and English</small>}
+    </div>
   )}
-  <h3>
-    <a href={`/impact/${id}/`}>{data.title}</a>
-  </h3>
-  <p class="text-sm font-semibold text-ink-muted">{data.partnerName}</p>
+  <div class="story-card__body">
+    <p class="story-card__label">{label}</p>
+    <h3>{data.title}</h3>
+    <p>{summary}</p>
+    <div class="story-card__actions">
+      <a class="btn btn-primary" href={`/impact/${id}/`}>Read the case study<span class="sr-only">: {data.title}</span></a>
+      {data.reportFile && <a class="btn btn-secondary" href={data.reportFile} download>Download the impact report<span class="sr-only">: {data.title}</span></a>}
+      {discovery && <a class="btn btn-secondary" href="https://youtu.be/X7ovDikweCQ?feature=shared" target="_blank" rel="noopener noreferrer">Watch the Discovery video<span class="sr-only"> (opens in a new tab)</span></a>}
+    </div>
+  </div>
 </article>
+
+<style>
+  .story-card { height: 100%; overflow: hidden; border: 1px solid var(--nv-color-border-subtle); border-left: 4px solid var(--nv-color-primary); border-radius: var(--nv-radius-md); background: var(--nv-color-surface); display: flex; flex-direction: column; }
+  .story-card__banner { display: flex; flex-direction: column; justify-content: center; gap: var(--nv-space-xs); height: 12rem; padding: var(--nv-space-lg); background: linear-gradient(120deg, #4a155c, #763487); color: white; }
+  .story-card__banner strong { font-size: clamp(1.5rem, 2.5vw, 2.25rem); line-height: 1.2; }
+  .story-card__banner small { font-size: var(--nv-font-size-sm); }
+  .story-card__image { width: 100%; height: 12rem; object-fit: cover; }
+  .story-card__body { padding: var(--nv-space-lg); display: flex; flex: 1; flex-direction: column; gap: var(--nv-space-sm); }
+  .story-card__label { color: var(--nv-color-primary); font-weight: 700; font-size: var(--nv-font-size-sm); }
+  .story-card__actions { display: flex; flex-wrap: wrap; gap: var(--nv-space-sm); margin-top: auto; padding-top: var(--nv-space-sm); }
+</style>

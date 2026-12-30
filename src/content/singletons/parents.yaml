@@ -1,44 +1,32 @@
 seo:
-  title: '[PLACEHOLDER] Parents'
-  description: '[PLACEHOLDER] Search result description for the parents page.'
+  title: STEM for Families | Nerdvana
+  description: Learn how families can connect with Nerdvana about STEM experiences and group opportunities.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Parents heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: STEM for Families
+  heading: Explore hands-on STEM learning for your student.
+  lede: Learn how families can connect with Nerdvana about STEM experiences and group opportunities.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Ask About STEM Sessions
     href: /contact/
-  secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
-  image:
-    src: /images/singletons/parents/hero.svg
-    alt: '[PLACEHOLDER] Description of the parents hero image'
+  secondaryAction: {}
+  image: {}
 intro:
-  heading: '[PLACEHOLDER] Parents intro heading'
-  body: |
-    [PLACEHOLDER] Parents intro paragraph with **bold text** and a [placeholder link](/about/).
-
-    ### [PLACEHOLDER] Subheading
-
-    - [PLACEHOLDER] List item one
-    - [PLACEHOLDER] List item two
-    - [PLACEHOLDER] List item three
+  heading: Start with your learners
+  body: If you are looking for a STEM experience for your child, share their age, interests, and the type of activity you have in mind. We can discuss whether a school or group session may be a suitable fit. For co-op planning, visit [Homeschool STEM](/families/homeschool/).
 offerings:
-  heading: '[PLACEHOLDER] All offerings'
-  intro: '[PLACEHOLDER] Intro to the offerings list.'
-  emptyMessage: '[PLACEHOLDER] No offerings yet.'
+  heading: Explore group options
+  intro: Availability depends on the schedule and group needs.
+  emptyMessage: Contact Nerdvana to discuss possible group sessions. Availability and format depend on the learners, location, and schedule.
 faq:
-  heading: '[PLACEHOLDER] Frequently asked questions'
+  heading: Planning questions
   faqs:
-    - example-question-one
-    - example-question-two
-testimonial:
-  testimonial: jordan-example
+  - family-groups
+  - planning-a-partnership
+testimonial: {}
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Discuss STEM options for your group
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: parents-cta

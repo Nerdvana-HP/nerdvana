@@ -6,6 +6,10 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlockRenderer from '../components/BlockRenderer.astro';
+import FeaturedCaseStudy from '../components/FeaturedCaseStudy.astro';
+import SummerStudentExperiences from '../components/SummerStudentExperiences.astro';
+import RelatedPartnerships from '../components/RelatedPartnerships.astro';
+import { pathways } from '../lib/partnership-navigation';
 import { RESERVED_PAGE_SLUGS } from '../lib/content-options';
 
 export async function getStaticPaths() {
@@ -36,7 +40,29 @@ const heroFirst = data.blocks[0]?.discriminant === 'hero';
   )}
   <BlockRenderer blocks={data.blocks}>
     <Fragment slot="after-hero">
+      {id === 'summer-stem' && (
+        <FeaturedCaseStudy
+          title="Donna ISD Summer 2026 Space Mission Engineering"
+          description="See how Nerdvana coordinated five weeks of hands-on engineering for students in grades 3–12."
+          href="/impact/donna-isd-summer-stem/"
+          image="/images/case-studies/donna-summer/mission-coding.webp"
+        />
+      )}
+      {pathways[id] && <RelatedPartnerships items={pathways[id]} />}
+      {id === 'summer-stem' && <SummerStudentExperiences />}
       {id === 'pre-ets-workforce-programs' && (
+        <section class="pre-ets-partner" aria-labelledby="pre-ets-partner-heading">
+          <div class="container-page">
+            <h2 id="pre-ets-partner-heading">Proud to partner with</h2>
+            <img
+              src="/images/partners/twc-vr.webp"
+              alt="Texas Workforce Solutions Vocational Rehabilitation Services"
+              width="707"
+              height="181"
+              decoding="async"
+            />
+          </div>
+        </section>
         <div class="container-page py-xl">
           <iframe
             class="mx-auto block aspect-video w-full max-w-4xl rounded-xl bg-black"
@@ -51,3 +77,25 @@ const heroFirst = data.blocks[0]?.discriminant === 'hero';
     </Fragment>
   </BlockRenderer>
 </BaseLayout>
+
+<style>
+  .pre-ets-partner {
+    padding-block: var(--nv-space-xl);
+    background: var(--nv-color-surface-muted);
+    text-align: center;
+  }
+
+  .pre-ets-partner h2 {
+    margin: 0 0 var(--nv-space-md);
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-sm);
+    font-weight: 600;
+  }
+
+  .pre-ets-partner img {
+    display: block;
+    width: min(100%, 30rem);
+    height: auto;
+    margin-inline: auto;
+  }
+</style>

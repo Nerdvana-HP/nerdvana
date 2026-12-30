@@ -12,18 +12,19 @@ interface Props {
   eyebrow?: string;
   heading: string;
   body: string;
+  prominent?: boolean;
   primaryAction?: Action;
   secondaryAction?: Action;
 }
 
-const { eyebrow, heading, body, primaryAction, secondaryAction } = Astro.props;
+const { eyebrow, heading, body, primaryAction, secondaryAction, prominent = false } = Astro.props;
 const actions = [primaryAction, secondaryAction].filter((a): a is Required<Action> =>
   Boolean(a?.label && a.href),
 );
 ---
 
 <Section eyebrow={eyebrow} heading={heading}>
-  <RichText content={body} wide />
+  <div class:list={[prominent && "prominent-copy"]}><RichText content={body} wide /></div>
   {actions.length > 0 && (
     <div class="mt-xl flex flex-wrap justify-center gap-md">
       {actions.map((a) => (
@@ -34,3 +35,7 @@ const actions = [primaryAction, secondaryAction].filter((a): a is Required<Actio
     </div>
   )}
 </Section>
+
+<style>
+  .prominent-copy :global(.prose-basic) { font-size: clamp(1.125rem, 1rem + .5vw, 1.375rem); line-height: 1.7; }
+</style>

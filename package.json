@@ -10,7 +10,8 @@
     "build": "astro build",
     "astro": "astro",
     "check": "astro check",
-    "format": "prettier --write \"**/*.{astro,ts,tsx,js,mjs,json,css,md}\""
+    "format": "prettier --write \"**/*.{astro,ts,tsx,js,mjs,json,css,md}\"",
+    "postbuild": "node scripts/preview-headers.mjs"
   },
   "dependencies": {
     "@astrojs/netlify": "^8.2.9",

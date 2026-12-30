@@ -1,0 +1,78 @@
+---
+interface Props {
+  label: string;
+  logos: { label: string; image: { src?: string; alt: string } }[];
+}
+
+const { label, logos } = Astro.props;
+---
+
+<section class="partner-logos" aria-label={label}>
+  <div class="container-page">
+    <h2 class="partner-logos__label">{label}</h2>
+    <ul class="partner-logos__list" role="list">
+      {logos.map((logo) => (
+        <li class="partner-logos__item">
+          {logo.image.src ? (
+            <img src={logo.image.src} alt={logo.image.alt || logo.label} loading="lazy" decoding="async" />
+          ) : (
+            <span class="partner-logos__placeholder">{logo.label}</span>
+          )}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .partner-logos {
+    padding-block: var(--nv-space-xl);
+    background: var(--nv-color-surface-muted);
+  }
+  .partner-logos__label {
+    margin: 0 auto var(--nv-space-lg);
+    max-width: 60ch;
+    text-align: center;
+    color: var(--nv-color-ink-muted);
+    font-size: var(--nv-font-size-sm);
+    font-weight: 600;
+  }
+  .partner-logos__list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--nv-space-md);
+  }
+  .partner-logos__item {
+    display: grid;
+    flex: 0 0 calc((100% - var(--nv-space-md)) / 2);
+    min-width: 0;
+    min-height: 7rem;
+    place-items: center;
+    padding: var(--nv-space-xs);
+    border: 1px solid var(--nv-color-border);
+    border-radius: var(--nv-radius-sm);
+    background: #fff;
+  }
+  .partner-logos__item img {
+    width: 100%;
+    height: 5.5rem;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  .partner-logos__placeholder {
+    color: var(--nv-color-ink-muted);
+    text-align: center;
+    font-size: var(--nv-font-size-xs);
+  }
+  @media (min-width: 40rem) {
+    .partner-logos__item {
+      flex-basis: calc((100% - 2 * var(--nv-space-md)) / 3);
+    }
+  }
+  @media (min-width: 64rem) {
+    .partner-logos__item {
+      flex-basis: calc((100% - 3 * var(--nv-space-md)) / 4);
+    }
+  }
+</style>

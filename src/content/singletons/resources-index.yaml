@@ -1,25 +1,24 @@
 seo:
-  title: '[PLACEHOLDER] Resources'
-  description: '[PLACEHOLDER] Search result description for the resources page.'
+  title: STEM Partnership Resources | Nerdvana
+  description: Explore planning resources for schools and organizations considering hands-on STEM partnerships.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Resources heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: Resources
+  heading: Plan your STEM partnership.
+  lede: Start with the student groups, goals, schedule, and site needs for your program. Nerdvana can
+    discuss these details with your team.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Plan a Partnership
     href: /contact/
-  secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
+  secondaryAction: {}
   image: {}
 list:
-  heading: '[PLACEHOLDER] All resources'
-  intro: '[PLACEHOLDER] Intro to the resources list.'
-  emptyMessage: '[PLACEHOLDER] No resources yet.'
+  heading: Resource library
+  intro: Published planning materials will appear here.
+  emptyMessage: No downloadable resources are currently published.
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Plan a partnership with Nerdvana
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: resources-cta

@@ -1,6 +1,6 @@
 title: Engineering Residencies
-seoTitle: Engineering Residencies | Nerdvana
-seoDescription: Give students time to define an engineering challenge, build a prototype, test ideas, and improve a solution with Nerdvana.
+seoTitle: Engineering Residencies | Edinburg, McAllen & RGV | Nerdvana
+seoDescription: Explore custom engineering residencies for schools in Edinburg, McAllen, and the Rio Grande Valley, with delivery options across Texas.
 blocks:
   - discriminant: hero
     value:
@@ -16,6 +16,13 @@ blocks:
       image:
         src: /images/singletons/home/spotlight/cards/2/image/src.jpg
         alt: Students working together on an engineering and aviation experience
+  - discriminant: programQuickSpecs
+    value:
+      heading: Program Quick Specs
+      gradeLevels: Confirm grade levels with your team.
+      formatSchedule: Custom engineering residency schedule
+      staffingMaterials: Instructors, curriculum, and equipment provided by Nerdvana
+      location: On-site in the RGV, across Texas, or custom
   - discriminant: richText
     value:
       heading: From concept to prototype

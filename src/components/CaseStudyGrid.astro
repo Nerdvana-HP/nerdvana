@@ -16,7 +16,7 @@ const { heading, intro, caseStudies, emptyMessage } = Astro.props;
 {(caseStudies.length > 0 || emptyMessage) && (
   <Section heading={heading} intro={intro}>
     {caseStudies.length > 0 ? (
-      <ul class="grid-cards" role="list">
+      <ul class="case-study-grid" role="list">
         {caseStudies.map((caseStudy) => (
           <li>
             <CaseStudyCard caseStudy={caseStudy} />
@@ -28,3 +28,8 @@ const { heading, intro, caseStudies, emptyMessage } = Astro.props;
     )}
   </Section>
 )}
+
+<style>
+  .case-study-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--nv-space-lg); }
+  .case-study-grid > li:only-child { max-width: 36rem; }
+</style>

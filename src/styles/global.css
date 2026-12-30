@@ -62,6 +62,7 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
+  html { scroll-padding-top: 6rem; }
   body {
     min-width: 0;
     overflow-wrap: anywhere;
@@ -138,6 +139,7 @@
     color: var(--nv-color-primary);
   }
 
+  .site-reading-copy { font-size: 1.125rem; }
   /* Rich text and body copy from the CMS */
   .prose-basic {
     max-width: var(--nv-measure);

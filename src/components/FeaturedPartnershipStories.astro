@@ -1,0 +1,30 @@
+---
+import { getEntry } from 'astro:content';
+import CaseStudyCard from './CaseStudyCard.astro';
+
+const discovery = await getEntry('caseStudies', 'discovery-montessori-stem');
+const donna = await getEntry('caseStudies', 'donna-isd-summer-stem');
+if (!discovery || !donna) throw new Error('Featured partnership case study missing');
+---
+
+<section class="partnership-stories" aria-labelledby="partnership-stories-heading">
+  <div class="container-page">
+    <h2 id="partnership-stories-heading">Featured partnerships</h2>
+    <p class="partnership-stories__intro">See how STEM learning takes shape in different school settings.</p>
+    <div class="partnership-stories__grid">
+      <CaseStudyCard caseStudy={discovery} />
+      <CaseStudyCard caseStudy={donna} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .partnership-stories { padding-block: var(--nv-space-2xl); }
+  .partnership-stories__intro { margin-top: var(--nv-space-sm); color: var(--nv-color-ink-muted); }
+  .partnership-stories__grid {
+    display: grid;
+    gap: var(--nv-space-lg);
+    margin-top: var(--nv-space-lg);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+</style>

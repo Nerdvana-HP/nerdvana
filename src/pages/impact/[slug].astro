@@ -2,10 +2,17 @@
 /** Case study template. One page per entry in src/content/case-studies/. */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import RelatedPartnerships from '../../components/RelatedPartnerships.astro';
 import Section from '../../components/Section.astro';
 import Paragraphs from '../../components/Paragraphs.astro';
+import RichText from '../../components/RichText.astro';
 import ProofStrip from '../../components/ProofStrip.astro';
 import Testimonial from '../../components/Testimonial.astro';
+import PartnershipLogos from '../../components/PartnershipLogos.astro';
+import MediaGallery from '../../components/MediaGallery.astro';
+import CaseStudyCallouts from '../../components/CaseStudyCallouts.astro';
+import CaseStudyFigure from '../../components/CaseStudyFigure.astro';
+import ContextualCta from '../../components/ContextualCta.astro';
 import { getSingleton } from '../../lib/content';
 
 export async function getStaticPaths() {
@@ -17,7 +24,10 @@ interface Props {
   caseStudy: CollectionEntry<'caseStudies'>;
 }
 
-const { data } = Astro.props.caseStudy;
+const { id, data } = Astro.props.caseStudy;
+const isDonna = id === 'donna-isd-summer-stem';
+const isDiscovery = id === 'discovery-montessori-stem';
+const isTsi = id === 'idea-san-juan-tsi';
 const { detailLabels: l } = await getSingleton('impactHub');
 const number = new Intl.NumberFormat('en-US');
 
@@ -33,24 +43,26 @@ const reach = [
 ].filter((x): x is { value: string; label: string } => Boolean(x));
 
 const narrative = [
-  { heading: l.challenge, text: data.challenge },
-  { heading: l.objectives, text: data.objectives },
-  { heading: l.deliveryModel, text: data.deliveryModel },
-  { heading: l.timeline, text: data.timeline },
+  { heading: isDiscovery ? 'The Challenge' : l.challenge, text: data.challenge },
+  { heading: isDiscovery ? 'Learning at Every Level' : l.objectives, text: data.objectives },
+  { heading: isDiscovery ? 'Engineering Challenges in Action' : l.deliveryModel, text: data.deliveryModel },
+  { heading: isDiscovery ? 'Learn. Play. Work. Innovate.' : l.timeline, text: data.timeline },
 ].filter((s) => s.text);
 
 const closing = [
-  { heading: l.lessons, text: data.lessons },
-  { heading: l.nextPhase, text: data.nextPhase },
+  { heading: isDiscovery ? 'A Partnership That Evolved' : l.lessons, text: data.lessons },
+  { heading: l.nextPhase, text: isDiscovery ? '' : data.nextPhase },
 ].filter((s) => s.text);
 ---
 
 <BaseLayout title={data.title} description={`${data.partnerName}: ${data.title}`}>
+  <div class:list={[(isDiscovery || isDonna || isTsi) && 'styled-case']}>
   <section aria-labelledby="case-title" class="py-2xl">
     <div
       class:list={[
-        'container-page grid items-center gap-xl',
-        data.heroImage.src && 'md:grid-cols-2',
+        'container-page grid gap-xl',
+        isDiscovery ? 'items-start' : 'items-center',
+        (data.heroImage.src || isDiscovery) && 'md:grid-cols-2',
       ]}
     >
       <div>
@@ -61,11 +73,30 @@ const closing = [
           {data.title}
         </h1>
         {data.partnerContext && (
-          <div class="mt-md">
+          <div class:list={['mt-md', (isDonna || isDiscovery) && 'case-study-body']}>
             <Paragraphs text={data.partnerContext} />
           </div>
         )}
+        {isDiscovery && (
+          <div class="discovery-banner">
+            <p>Independent school partnership</p>
+            <h2>Five years of STEM learning</h2>
+            <p>Discovery Montessori · Edinburg, Texas</p>
+          </div>
+        )}
       </div>
+      {isDiscovery && (
+        <div class="discovery-video">
+          <p class="video-label">See the Program in Action</p>
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/X7ovDikweCQ"
+            title="Discovery Montessori STEM partnership video"
+            loading="eager"
+            allow="encrypted-media; picture-in-picture; fullscreen"
+            allowfullscreen
+          ></iframe>
+        </div>
+      )}
       {data.heroImage.src && (
         <img
           src={data.heroImage.src}
@@ -80,17 +111,144 @@ const closing = [
     </div>
   </section>
 
+  {isDonna && (
+    <PartnershipLogos partnerName="Donna ISD" partnerLogo="/images/partners/donna-isd.webp" />
+  )}
+
   {reach.length > 0 && <ProofStrip heading={l.reach} items={reach} />}
 
-  {narrative.map((s) => (
-    <Section heading={s.heading}>
-      <Paragraphs text={s.text} />
+  {isDonna && (
+    <Section heading="The partnership in brief">
+      <dl class="partnership-brief">
+        <div>
+          <dt>Donna’s need</dt>
+          <dd>A coordinated summer experience for elementary and secondary students.</dd>
+        </div>
+        <div>
+          <dt>Nerdvana’s delivery</dt>
+          <dd>A five-week Space Mission Engineering sequence with eight hands-on challenges.</dd>
+        </div>
+        <div>
+          <dt>Student experience</dt>
+          <dd>Students tested ideas, built prototypes, and presented their work in a final showcase.</dd>
+        </div>
+      </dl>
     </Section>
+  )}
+
+  {isDonna && (
+    <CaseStudyCallouts
+      heading="Program at a glance"
+      items={[
+        { value: '100+', label: 'Students participated' },
+        { value: '96', label: 'Instructional hours' },
+        { value: '5', label: 'Weeks of programming' },
+        { value: '8', label: 'Engineering challenges' },
+      ]}
+    />
+  )}
+
+  {narrative.map((s, index) => (
+    <>
+      {isDiscovery && index === 3 ? (
+        <section class="container-page case-framework-section" aria-labelledby="discovery-framework-heading">
+          <div class="case-framework">
+            <h2 id="discovery-framework-heading">{s.heading}</h2>
+            <RichText content={s.text} />
+          </div>
+        </section>
+      ) : (
+      <Section heading={s.heading}>
+        <div class:list={[isDonna && 'case-study-body']}>
+          {isDonna && index === 3 ? (
+            <ol class="mission-timeline">
+              {s.text.split('\n').filter((line) => line.trim()).map((line) => {
+                const match = line.match(/^-\s+\*\*(Week \d+)\*\*\s*—\s*(.+)$/);
+                return <li><strong>{match?.[1] ?? 'Mission phase'}</strong><span>{match?.[2] ?? line}</span></li>;
+              })}
+            </ol>
+          ) : isDonna || isDiscovery ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
+        </div>
+        {isDonna && index === 0 && (
+          <div class="case-study-downloads">
+            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/space-mission-engineering-outline.pdf" download="Nerdvana - Donna ISD Summer 2026 Space Mission Engineering Outline.pdf">
+              Download the summer STEM outline (PDF)
+            </a>
+            <a class="btn btn-secondary" href="/files/case-studies/donna-summer/summer-program-impact-report.pdf" download="Nerdvana - Donna ISD Summer 2026 Space Mission Engineering Impact Report.pdf">
+              Download the impact report (PDF)
+            </a>
+          </div>
+        )}
+      </Section>
+      )}
+      {isDonna && index === 0 && (
+        <CaseStudyFigure
+          src="/images/case-studies/donna-summer/navigation-activity.webp"
+          alt="Students collaborating on a hands-on classroom activity"
+          caption="Students work through a hands-on mission activity."
+          width={675}
+          height={900}
+        />
+      )}
+      {isDonna && index === 2 && (
+        <CaseStudyFigure
+          src="/images/case-studies/donna-summer/student-design.webp"
+          alt="Students using computers and materials during a design activity"
+          caption="Students use technical tools as part of their engineering work."
+          width={768}
+          height={432}
+        />
+      )}
+      {isDonna && index === 3 && (
+        <CaseStudyFigure
+          src="/images/case-studies/donna-summer/engineering-showcase.webp"
+          alt="Student engineering models and materials arranged for a showcase"
+          caption="Engineering projects on display during the summer showcase."
+          width={1200}
+          height={900}
+        />
+      )}
+    </>
   ))}
 
+  {isDonna && (
+    <section class="container-page case-framework-section" aria-labelledby="donna-framework-heading">
+      <div class="case-framework">
+        <h2 id="donna-framework-heading">Learn. Play. Work. Innovate.</h2>
+        <p>The Space Mission Engineering sequence brought the Nerdvana approach to life.</p>
+        <ul role="list">
+          <li><strong>Learn</strong> — Explore planetary science, launch systems, and mission operations.</li>
+          <li><strong>Play</strong> — Experiment with flight, navigation, and design through hands-on challenges.</li>
+          <li><strong>Work</strong> — Collaborate on engineering tasks, build prototypes, and prepare presentations.</li>
+          <li><strong>Innovate</strong> — Test and refine designs, then communicate solutions at the final showcase.</li>
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {isDonna && (
+    <MediaGallery heading="Summer STEM in action" naturalFraming images={[
+      { src: '/images/case-studies/donna-summer/showcase-group.webp', alt: 'Students gathered in front of a silver mission display', caption: 'Students celebrate the summer STEM showcase.' },
+      { src: '/images/case-studies/donna-summer/team-challenge.webp', alt: 'Students gathered around a sand tray with an orange ball and visible impressions', caption: 'Students gather around a sand tray to explore how an impact creates craters during a planetary science activity.' },
+      { src: '/images/case-studies/donna-summer/design-workshop.webp', alt: 'Students pointing to and examining impressions in a sand tray', caption: 'Students examine and discuss the patterns left in a sand tray as they investigate simulated impact craters together.' },
+    ]} />
+  )}
+
+  {isDonna && (
+    <CaseStudyCallouts
+      heading="Student survey highlights"
+      items={[
+        { value: '61', label: 'Survey responses across the program' },
+        { value: '98%', label: 'Elementary respondents reported increased confidence' },
+        { value: '100%', label: 'Secondary respondents reported increased confidence' },
+      ]}
+      note="Results are self-reported. The impact report lists 61 responses overall and does not specify the number of respondents in each grade group."
+    />
+  )}
+
   {data.outcomes.length > 0 && (
-    <Section heading={l.outcomes}>
-      <ul class="grid max-w-measure list-disc gap-2xs pl-lg">
+    <Section heading={isTsi ? "Partner feedback and demonstrated capabilities" : l.outcomes}>
+      <ul class:list={['grid max-w-measure list-disc gap-2xs pl-lg', isDonna && 'case-study-outcomes']}>
         {data.outcomes.map((o) => (
           <li>{o}</li>
         ))}
@@ -122,7 +280,9 @@ const closing = [
 
   {closing.map((s) => (
     <Section heading={s.heading}>
-      <Paragraphs text={s.text} />
+      <div class:list={[isDonna && 'case-study-body']}>
+        {isDonna || isDiscovery ? <RichText content={s.text} /> : <Paragraphs text={s.text} />}
+      </div>
     </Section>
   ))}
 
@@ -135,4 +295,166 @@ const closing = [
       </a>
     </div>
   )}
+  {(isDonna || isDiscovery) && (
+    <RelatedPartnerships heading="Explore related partnerships" items={isDonna ? [
+      { label: 'Summer STEM Partnerships', href: '/summer-stem/', description: 'Explore the summer delivery model.' },
+      { label: 'District Partnerships', href: '/solutions/district-partnerships/', description: 'See what Nerdvana handles for district partners.' },
+      { label: 'Our Work', href: '/impact/', description: 'Browse more institutional examples.' },
+    ] : [
+      { label: 'After-School STEM Partnerships', href: '/after-school-stem/', description: 'Explore recurring STEM delivery options.' },
+      { label: 'Independent Schools', href: '/solutions/independent-schools/', description: 'Explore partnership planning for independent schools.' },
+      { label: 'Our Work', href: '/impact/', description: 'Browse more institutional examples.' },
+    ]} />
+  )}
+  {isTsi && (
+    <>
+      <RelatedPartnerships heading="Explore related partnerships" items={[
+        { label: 'District & Charter Partnerships', href: '/solutions/district-partnerships/', description: 'See how Nerdvana develops customized instructional programs.' },
+        { label: 'Our Work', href: '/impact/', description: 'Browse more institutional examples.' },
+      ]} />
+      <ContextualCta
+        heading="Plan a customized learning experience"
+        expectation="Share your students’ learning goals, schedule, and instructional needs."
+        action={{ label: 'Plan a Partnership', href: '/contact/' }}
+        sourceTag="idea-san-juan-tsi"
+      />
+    </>
+  )}
+  {isDiscovery && (
+    <ContextualCta
+      heading="Bring STEM to Your School"
+      expectation={data.nextPhase}
+      action={{ label: 'Plan a Partnership', href: '/contact/' }}
+      sourceTag="discovery-case-study"
+      secondaryAction={{ label: 'Explore Independent Schools', href: '/solutions/independent-schools/' }}
+    />
+  )}
+  {isDonna && (
+    <ContextualCta
+      heading="Plan a summer STEM partnership"
+      expectation="Discuss a coordinated, hands-on STEM program for your students and summer calendar."
+      action={{ label: 'Plan a Summer STEM Partnership', href: '/contact/?program=summer-stem-partnerships' }}
+      sourceTag="donna-summer-case-study"
+      secondaryAction={{ label: 'Explore Summer STEM', href: '/summer-stem/' }}
+    />
+  )}
+  </div>
 </BaseLayout>
+
+<style>
+  .styled-case :global(h2),
+  .styled-case :global(h3) {
+    color: var(--nv-color-primary);
+  }
+  .styled-case :global(.on-brand h2) {
+    color: var(--nv-color-on-primary);
+  }
+  .case-framework-section {
+    padding-block: var(--nv-space-xl);
+  }
+  .case-framework {
+    padding: clamp(var(--nv-space-lg), 4vw, var(--nv-space-2xl));
+    border-radius: var(--nv-radius-md);
+    background: #64246f;
+    color: white;
+  }
+  .styled-case .case-framework :global(h2),
+  .styled-case .case-framework :global(strong),
+  .case-framework :global(.prose-basic) {
+    color: white;
+  }
+  .case-framework :global(.prose-basic) {
+    max-width: none;
+    margin-top: var(--nv-space-md);
+  }
+  .case-framework :global(ul) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: var(--nv-space-sm);
+    padding: 0;
+    list-style: none;
+  }
+  .case-framework :global(li) {
+    padding: var(--nv-space-md);
+    border: 1px solid #ffffff55;
+    border-radius: var(--nv-radius-sm);
+    background: #ffffff12;
+  }
+  .case-framework :global(li strong) {
+    font-size: var(--nv-font-size-lg);
+  }
+  .case-framework > p, .case-framework > ul {
+    margin-top: var(--nv-space-md);
+  }
+  :global(.case-study-body .prose-basic) {
+    font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
+    line-height: 1.75;
+  }
+  :global(.case-study-body strong) {
+    color: #662370;
+    background: #f5e6f7;
+    padding-inline: 0.15em;
+    border-radius: 0.15em;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+  .discovery-video {
+    display: grid;
+    gap: var(--nv-space-sm);
+    min-width: 0;
+  }
+  .discovery-banner {
+    display: grid;
+    gap: var(--nv-space-sm);
+    margin-top: var(--nv-space-lg);
+    padding: clamp(var(--nv-space-lg), 3vw, var(--nv-space-xl));
+    border-radius: var(--nv-radius-md);
+    background: linear-gradient(120deg, #4a155c, #763487);
+    color: white;
+    font-size: var(--nv-font-size-lg);
+  }
+  .styled-case .discovery-banner h2 {
+    color: white;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+  .discovery-video .video-label {
+    color: var(--nv-color-primary);
+    font-weight: 700;
+    margin-top: var(--nv-space-sm);
+  }
+  .discovery-video iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: var(--nv-radius-md);
+    background: black;
+  }
+  .mission-timeline { display: grid; gap: var(--nv-space-sm); list-style: none; padding: 0; max-width: 54rem; }
+  .mission-timeline li { display: grid; grid-template-columns: minmax(6rem, 8rem) 1fr; align-items: center; gap: var(--nv-space-md); border: 1px solid var(--nv-color-border-subtle); border-left: 4px solid var(--nv-color-primary); border-radius: var(--nv-radius-sm); padding: var(--nv-space-md); background: var(--nv-color-surface-muted); }
+  .mission-timeline li strong { background: var(--nv-color-primary); color: white; padding: .5rem; border-radius: var(--nv-radius-sm); text-align: center; }
+  @media (max-width: 36rem) { .mission-timeline li { grid-template-columns: 1fr; } .mission-timeline li strong { justify-self: start; } }
+  .partnership-brief {
+    display: grid;
+    gap: var(--nv-space-md);
+    max-width: var(--nv-measure);
+  }
+  .partnership-brief dt {
+    font-weight: 700;
+    color: var(--nv-color-primary);
+  }
+  .partnership-brief dd {
+    font-size: var(--nv-font-size-lg);
+    line-height: 1.6;
+  }
+  .case-study-downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--nv-space-sm);
+    margin-top: var(--nv-space-lg);
+  }
+  .case-study-outcomes {
+    font-size: clamp(1.125rem, 1.04rem + 0.35vw, 1.3rem);
+    line-height: 1.75;
+  }
+</style>

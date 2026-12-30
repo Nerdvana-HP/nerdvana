@@ -131,6 +131,44 @@ const caseStudiesSection = () =>
 
 const testimonialSection = () => obj({ testimonial: reference('testimonials').optional() });
 
+const programsInActionSection = () =>
+  obj({
+    heading: reqText(),
+    images: z.array(obj({ image: imageWithAlt() })).min(3).max(6),
+  });
+
+const fundingAlignmentSection = () =>
+  obj({
+    heading: reqText(),
+    intro: optText(),
+    options: z.array(reqText()).min(2).max(6),
+  });
+
+const featuredPartnershipSection = () =>
+  obj({
+    heading: reqText(),
+    challenge: optText(),
+    delivered: optText(),
+    result: optText(),
+  });
+
+const homepageTestimonialsSection = () =>
+  obj({
+    heading: reqText(),
+    testimonials: z.array(obj({
+      quote: optText(),
+      name: optText(),
+      title: optText(),
+      organization: optText(),
+    })).length(2),
+  });
+
+const partnerLogoBarSection = () =>
+  obj({
+    label: reqText(),
+    logos: z.array(obj({ label: reqText(), image: imageWithAlt() })).min(1),
+  });
+
 const faqSection = () => obj({ heading: reqText(), faqs: z.array(reference('faqs')).default([]) });
 
 /** `secondary: true` allows an optional second (outline) button — homepage only. */
@@ -330,6 +368,15 @@ const offerings = defineCollection({
 const block = <D extends string, S extends z.ZodType>(discriminant: D, value: S) =>
   obj({ discriminant: z.literal(discriminant), value });
 
+const programQuickSpecsSection = () =>
+  obj({
+    heading: reqText(),
+    gradeLevels: reqText(),
+    formatSchedule: reqText(),
+    staffingMaterials: reqText(),
+    location: reqText(),
+  });
+
 const pages = defineCollection({
   loader: yamlDir('pages'),
   schema: obj({
@@ -343,6 +390,7 @@ const pages = defineCollection({
           block('proofStrip', proofStripSection()),
           block('audienceRouter', audienceRouterSection()),
           block('implementationSteps', implementationStepsSection()),
+          block('programQuickSpecs', programQuickSpecsSection()),
           block('programGrid', programsSection()),
           block('caseStudyGrid', caseStudiesSection()),
           block('testimonial', testimonialSection()),
@@ -421,7 +469,13 @@ const home = singleton(
     spotlight: carouselSection(),
     story: textSection(),
     proof: proofStripSection(),
+    partners: partnerLogoBarSection(),
+    funding: fundingAlignmentSection(),
+    programsInAction: programsInActionSection(),
+    implementation: implementationStepsSection(),
     audienceRouter: audienceRouterSection(),
+    featuredPartnership: featuredPartnershipSection(),
+    testimonials: homepageTestimonialsSection(),
     cta: ctaSection({ secondary: true }),
   }),
 );
@@ -528,6 +582,7 @@ const contact = singleton(
       consentLabel: reqText(),
       selectPrompt: reqText(),
       submitLabel: reqText(),
+      responseExpectation: reqText(),
     }),
     direct: obj({ heading: reqText(), intro: optText() }),
     thanks: obj({

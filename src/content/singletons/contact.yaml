@@ -1,47 +1,45 @@
 seo:
   title: Plan a Partnership | Nerdvana
-  description: >-
-    Explore STEM and workforce partnerships with Nerdvana. Tell us your goals
-    and start a conversation about programs for your students.
+  description: Explore STEM and workforce partnerships with Nerdvana. Tell us your goals and start a conversation
+    about programs for your students.
 hero:
   eyebrow: Plan a partnership
   heading: Let’s explore what your students need.
-  lede: >-
-    Whether you’re exploring after-school or summer STEM, an engineering
-    residency, or a Pre-ETS workforce program, tell us what you have in mind.
-    We’ll follow up to learn more about your goals and discuss next steps.
+  lede: Whether you’re exploring after-school or summer STEM, an engineering residency, or a Pre-ETS workforce
+    program, tell us what you have in mind. We’ll follow up to learn more about your goals and discuss
+    next steps.
   primaryAction: {}
   secondaryAction: {}
   image: {}
 form:
   heading: Tell us about your goals
-  intro: >-
-    Choose the partnership options you’re exploring, then tell us a little about
-    your students or goals. If you’re not sure which option fits, select “I’m
-    not sure yet” and we’ll help you think it through.
+  intro: Choose the partnership options you’re exploring, then tell us a little about your students or
+    goals. If you’re not sure which option fits, select “I’m not sure yet” and we’ll help you think it
+    through.
   requiredNote: Fields marked (required) must be filled in.
   requiredMarker: (required)
   nameLabel: Name
   emailLabel: Work email
   organizationLabel: School, district, or organization
-  roleLabel: '[PLACEHOLDER] Role'
-  personaLabel: '[PLACEHOLDER] I am a…'
-  campusesLabel: '[PLACEHOLDER] Number of campuses'
-  timelineLabel: '[PLACEHOLDER] Timeline'
-  fundingLabel: '[PLACEHOLDER] Funding status'
+  roleLabel: Role
+  personaLabel: I am a…
+  campusesLabel: Number of campuses
+  timelineLabel: Timeline
+  fundingLabel: Funding status
   goalsLabel: What are you hoping to accomplish?
   consentLabel: I agree to be contacted about my request.
-  selectPrompt: '[PLACEHOLDER] Choose one'
+  selectPrompt: Choose one
   submitLabel: Send inquiry
+  responseExpectation: We typically reply within 1 business day.
 direct:
-  heading: ' '
+  heading: Direct contact
+  intro: Contact Nerdvana directly or send a planning inquiry using the form.
 thanks:
   seo:
     title: Inquiry Received | Nerdvana
     description: Your inquiry has been submitted.
   heading: Thanks for reaching out.
-  body: >-
-    Your inquiry has been submitted. We’ll review the details you shared and
-    follow up to learn more about your goals and discuss next steps.
+  body: Your inquiry has been submitted. We’ll review the details you shared and follow up to learn more
+    about your goals and discuss next steps.
   linkLabel: Back to the home page
   linkHref: /

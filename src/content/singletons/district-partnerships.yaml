@@ -1,71 +1,68 @@
 seo:
-  title: '[PLACEHOLDER] District partnerships'
-  description: '[PLACEHOLDER] Search result description for the district partnerships page.'
+  title: District & Charter Partnerships | Nerdvana
+  description: Turnkey K–12 STEM programming for districts and charter networks. Nerdvana provides customized curriculum, staffing, equipment, and instruction.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] District partnerships heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: K–12 STEM Programming
+  heading: Bring Your District’s STEM Vision to Life
+  lede: Nerdvana designs and delivers customized, turnkey STEM learning experiences for school districts and charter networks. From curriculum development and staffing to equipment and instruction, we handle the entire program so your team can focus on its students. Whether you need a five-week summer program, recurring after-school enrichment, or a specialized engineering residency, we build the experience around your goals.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Plan a Partnership
     href: /contact/
   secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
-  image:
-    src: /images/singletons/district-partnerships/hero.svg
-    alt: '[PLACEHOLDER] Description of the district partnerships hero image'
+    label: Explore Our Programs
+    href: '#program-options'
+  image: {}
 challenge:
-  heading: '[PLACEHOLDER] Challenge heading'
-  body: |
-    [PLACEHOLDER] Challenge paragraph with **bold text** and a [placeholder link](/about/).
+  heading: Coordinate across campuses
+  body: 'District teams can plan a common STEM experience across campuses while allowing for different bell schedules, grade bands, and site needs. Start by identifying participating campuses, student counts, and the goals each site wants to address.
 
-    ### [PLACEHOLDER] Subheading
 
-    - [PLACEHOLDER] List item one
-    - [PLACEHOLDER] List item two
-    - [PLACEHOLDER] List item three
+    Possible formats include recurring after-school sessions, a summer program, or a focused engineering residency. We can discuss instructor coverage, equipment movement, and a delivery calendar with your district team.
+
+
+    Explore [After-School STEM](/after-school-stem/), [Summer STEM](/summer-stem/), or [Engineering Residencies](/engineering-residencies/). For specialized planning, see [ACE & Expanded Learning](/solutions/ace-expanded-learning/), [CTE & STEM Innovation](/solutions/cte-stem-innovation/), and [Pre-ETS Workforce Programs](/pre-ets-workforce-programs/).'
 proof:
-  heading: '[PLACEHOLDER] By the numbers'
+  heading: Nerdvana at a glance
   items:
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] First metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Second metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Third metric'
+  - value: 10 years
+    label: Delivering STEM programming
+  - value: 50,000+
+    label: K–12 students reached across Texas and India
+  - value: 25+
+    label: Districts, universities, and governmental partners
 approach:
-  heading: '[PLACEHOLDER] How implementation works'
-  intro: '[PLACEHOLDER] Short intro to the implementation steps.'
+  heading: How we plan and deliver
+  intro: We shape the scope with your team before sessions begin.
   steps:
-    - title: '[PLACEHOLDER] Step 1 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 1.'
-    - title: '[PLACEHOLDER] Step 2 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 2.'
-    - title: '[PLACEHOLDER] Step 3 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 3.'
-    - title: '[PLACEHOLDER] Step 4 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 4.'
+  - title: Map campus needs
+    description: Identify campuses, grade bands, student counts, and organizational priorities.
+  - title: Select the format
+    description: Discuss recurring sessions, summer delivery, or a residency for each site.
+  - title: Confirm logistics
+    description: Coordinate calendars, space, staffing, equipment, and purchasing requirements.
+  - title: Review delivery
+    description: Discuss attendance, project work, and partner feedback as agreed in the scope.
 programs:
-  heading: '[PLACEHOLDER] Programs'
-  intro: '[PLACEHOLDER] Intro to the featured programs.'
-  programs:
-    - drone-flight-autonomy
+  heading: Explore partnership options
+  intro: Discuss the right format for your learners.
+  programs: []
 caseStudies:
-  heading: '[PLACEHOLDER] Case studies'
-  intro: '[PLACEHOLDER] Intro to the case studies.'
+  heading: Partnership case studies
+  intro: ''
   caseStudies:
-    - example-isd-summer-program
-testimonial:
-  testimonial: jordan-example
+  - donna-isd-summer-stem
+  - idea-san-juan-tsi
+testimonial: {}
 faq:
-  heading: '[PLACEHOLDER] Frequently asked questions'
+  heading: Planning questions
   faqs:
-    - example-question-one
-    - example-question-two
+  - district-partnerships-planning
+  - program-format
+  - equipment-and-staffing
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Plan Your District or Charter Partnership
+  expectation: What change would you like to see in your students? Tell us about your district or charter network’s goals, participating campuses, grade levels, and schedule. Nerdvana will work with your team to design a customized learning experience around those priorities.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: district-partnerships-cta

@@ -1,44 +1,32 @@
 seo:
-  title: '[PLACEHOLDER] Homeschool'
-  description: '[PLACEHOLDER] Search result description for the homeschool page.'
+  title: Homeschool STEM | Nerdvana
+  description: Explore tailored STEM sessions for homeschool co-ops and learning groups.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Homeschool heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: Homeschool STEM
+  heading: Hands-on STEM for homeschool groups.
+  lede: Explore tailored STEM sessions for homeschool co-ops and learning groups.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Ask About STEM Sessions
     href: /contact/
-  secondaryAction:
-    label: '[PLACEHOLDER] See programs'
-    href: /programs/
-  image:
-    src: /images/singletons/homeschool/hero.svg
-    alt: '[PLACEHOLDER] Description of the homeschool hero image'
+  secondaryAction: {}
+  image: {}
 intro:
-  heading: '[PLACEHOLDER] Homeschool intro heading'
-  body: |
-    [PLACEHOLDER] Homeschool intro paragraph with **bold text** and a [placeholder link](/about/).
-
-    ### [PLACEHOLDER] Subheading
-
-    - [PLACEHOLDER] List item one
-    - [PLACEHOLDER] List item two
-    - [PLACEHOLDER] List item three
+  heading: Start with your learners
+  body: Homeschool co-ops and learning groups can share student ages, group size, location, and available time. Activities may include robotics, coding, and design challenges. We can discuss how to group learners and select materials for the proposed session.
 offerings:
-  heading: '[PLACEHOLDER] All offerings'
-  intro: '[PLACEHOLDER] Intro to the offerings list.'
-  emptyMessage: '[PLACEHOLDER] No offerings yet.'
+  heading: Explore group options
+  intro: Availability depends on the schedule and group needs.
+  emptyMessage: Contact Nerdvana with your group size, age range, preferred dates, and location to discuss a tailored session.
 faq:
-  heading: '[PLACEHOLDER] Frequently asked questions'
+  heading: Planning questions
   faqs:
-    - example-question-one
-    - example-question-two
-testimonial:
-  testimonial: jordan-example
+  - family-groups
+  - planning-a-partnership
+testimonial: {}
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Discuss STEM options for your group
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: homeschool-cta

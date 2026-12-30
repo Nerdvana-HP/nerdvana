@@ -1,71 +1,67 @@
 seo:
-  title: '[PLACEHOLDER] Independent schools'
-  description: '[PLACEHOLDER] Search result description for the independent schools page.'
+  title: Independent Schools | Nerdvana
+  description: Explore customized STEM enrichment, summer programs, and engineering design experiences for independent school learners.
 hero:
-  eyebrow: '[PLACEHOLDER] Eyebrow'
-  heading: '[PLACEHOLDER] Independent schools heading'
-  lede: '[PLACEHOLDER] One or two sentences introducing this page. Long enough to show how an intro paragraph wraps across lines.'
+  eyebrow: Independent Schools
+  heading: Bring hands-on STEM to your school community.
+  lede: Explore customized STEM enrichment, summer programs, and engineering design experiences for independent school learners.
   primaryAction:
-    label: '[PLACEHOLDER] Plan a partnership'
+    label: Discuss a School Partnership
     href: /contact/
   secondaryAction:
-    label: '[PLACEHOLDER] See programs'
+    label: Explore STEM Offerings
     href: /programs/
-  image:
-    src: /images/singletons/independent-schools/hero.svg
-    alt: '[PLACEHOLDER] Description of the independent schools hero image'
+  image: {}
 challenge:
-  heading: '[PLACEHOLDER] Challenge heading'
-  body: |
-    [PLACEHOLDER] Challenge paragraph with **bold text** and a [placeholder link](/about/).
+  heading: Design around your school day
+  body: 'Independent schools can plan hands-on STEM enrichment around their own academic calendar and learning priorities. A recurring session can complement classroom topics, while a focused residency can give students time to work through a design challenge.
 
-    ### [PLACEHOLDER] Subheading
 
-    - [PLACEHOLDER] List item one
-    - [PLACEHOLDER] List item two
-    - [PLACEHOLDER] List item three
+    Share the age range, group size, available space, and preferred dates. We can discuss project themes, materials, instruction, and the responsibilities of your school team.
+
+
+    Explore [Summer STEM](/summer-stem/) and [Engineering Residencies](/engineering-residencies/) for examples of available formats.'
 proof:
-  heading: '[PLACEHOLDER] By the numbers'
+  heading: Nerdvana at a glance
   items:
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] First metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Second metric'
-    - value: '[PLACEHOLDER] 00'
-      label: '[PLACEHOLDER] Third metric'
+  - value: 10 years
+    label: Delivering STEM programming
+  - value: 50,000+
+    label: K–12 students reached across Texas and India
+  - value: 25+
+    label: Districts, universities, and governmental partners
 approach:
-  heading: '[PLACEHOLDER] How implementation works'
-  intro: '[PLACEHOLDER] Short intro to the implementation steps.'
+  heading: How we plan and deliver
+  intro: We shape the scope with your team before sessions begin.
   steps:
-    - title: '[PLACEHOLDER] Step 1 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 1.'
-    - title: '[PLACEHOLDER] Step 2 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 2.'
-    - title: '[PLACEHOLDER] Step 3 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 3.'
-    - title: '[PLACEHOLDER] Step 4 title'
-      description: '[PLACEHOLDER] One or two sentences describing step 4.'
+  - title: Share your priorities
+    description: Identify student ages, interests, and the learning goals you want to support.
+  - title: Choose a format
+    description: Discuss recurring enrichment, summer sessions, or a focused residency.
+  - title: Confirm the details
+    description: Agree on dates, space, group size, materials, and site support.
+  - title: Review the sessions
+    description: Discuss student projects and feedback with your school team.
 programs:
-  heading: '[PLACEHOLDER] Programs'
-  intro: '[PLACEHOLDER] Intro to the featured programs.'
-  programs:
-    - drone-flight-autonomy
+  heading: Explore partnership options
+  intro: Discuss the right format for your learners.
+  programs: []
 caseStudies:
-  heading: '[PLACEHOLDER] Case studies'
-  intro: '[PLACEHOLDER] Intro to the case studies.'
+  heading: Partnership case studies
+  intro: ''
   caseStudies:
-    - example-isd-summer-program
-testimonial:
-  testimonial: jordan-example
+  - discovery-montessori-stem
+testimonial: {}
 faq:
-  heading: '[PLACEHOLDER] Frequently asked questions'
+  heading: Planning questions
   faqs:
-    - example-question-one
-    - example-question-two
+  - independent-schools-planning
+  - program-format
+  - equipment-and-staffing
 cta:
-  heading: '[PLACEHOLDER] Call-to-action heading'
-  expectation: '[PLACEHOLDER] One line telling the visitor exactly what happens when they click.'
+  heading: Discuss a School Partnership
+  expectation: Share your learners, goals, and schedule so we can explore a program that fits your setting.
   action:
-    label: '[PLACEHOLDER] Start planning'
+    label: Plan a Partnership
     href: /contact/
   sourceTag: independent-schools-cta

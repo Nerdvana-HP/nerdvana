@@ -1,0 +1,67 @@
+---
+interface Props {
+  heading: string;
+  gradeLevels: string;
+  formatSchedule: string;
+  staffingMaterials: string;
+  location: string;
+}
+const { heading, gradeLevels, formatSchedule, staffingMaterials, location } = Astro.props;
+const specs = [
+  { label: 'Grade Levels', value: gradeLevels },
+  { label: 'Format / Schedule', value: formatSchedule },
+  { label: 'Staffing & Materials', value: staffingMaterials },
+  { label: 'Location', value: location },
+];
+---
+
+<aside class="program-quick-specs container-page" aria-labelledby="program-quick-specs-heading">
+  <div class="program-quick-specs__box">
+    <h2 id="program-quick-specs-heading">{heading}</h2>
+    <dl class="program-quick-specs__grid">
+      {specs.map((spec) => (
+        <div class="program-quick-specs__item">
+          <dt>{spec.label}</dt>
+          <dd>{spec.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</aside>
+
+<style>
+  .program-quick-specs {
+    padding-block: var(--nv-space-lg);
+  }
+  .program-quick-specs__box {
+    border: 1px solid var(--nv-color-border-subtle);
+    border-left: 4px solid var(--nv-color-primary);
+    border-radius: var(--nv-radius-md);
+    padding: var(--nv-space-lg);
+    background: var(--nv-color-surface-muted);
+  }
+  .program-quick-specs h2 {
+    margin-bottom: var(--nv-space-md);
+    font-size: var(--nv-font-size-xl);
+  }
+  .program-quick-specs__grid {
+    display: grid;
+    gap: var(--nv-space-md);
+  }
+  .program-quick-specs__item {
+    display: grid;
+    gap: var(--nv-space-2xs);
+  }
+  .program-quick-specs dt {
+    font-size: var(--nv-font-size-sm);
+    font-weight: 700;
+  }
+  .program-quick-specs dd {
+    color: var(--nv-color-ink-muted);
+  }
+  @media (min-width: 48rem) {
+    .program-quick-specs__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

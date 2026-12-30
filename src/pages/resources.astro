@@ -5,11 +5,11 @@ import Hero from '../components/Hero.astro';
 import Section from '../components/Section.astro';
 import ResourceCard from '../components/ResourceCard.astro';
 import ContextualCta from '../components/ContextualCta.astro';
-import { getSingleton } from '../lib/content';
+import { getSingleton, isTemplateEntry } from '../lib/content';
 
 const data = await getSingleton('resourcesIndex');
 const { labels } = await getSingleton('siteSettings');
-const resources = (await getCollection('resources')).sort(
+const resources = (await getCollection('resources')).filter((entry) => !isTemplateEntry(entry)).sort(
   (a, b) => b.data.lastUpdated.getTime() - a.data.lastUpdated.getTime(),
 );
 ---

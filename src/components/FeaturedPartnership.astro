@@ -1,0 +1,66 @@
+---
+interface Props {
+  heading: string;
+  challenge: string;
+  delivered: string;
+  result: string;
+}
+const { heading, challenge, delivered, result } = Astro.props;
+const items = [
+  { label: 'Challenge', text: challenge, placeholder: 'Add an approved challenge summary.' },
+  { label: 'What We Delivered', text: delivered, placeholder: 'Add a concise delivery summary.' },
+  { label: 'Measurable Result', text: result, placeholder: 'Add a verified result when available.' },
+];
+---
+
+<section class="featured-partnership">
+  <div class="container-page">
+    <h2 class="featured-partnership__heading">{heading}</h2>
+    <article class="featured-partnership__card">
+      {items.map((item, index) => (
+        <div class="featured-partnership__item">
+          <span class="featured-partnership__number" aria-hidden="true">0{index + 1}</span>
+          <h3>{item.label}</h3>
+          <p>{item.text || item.placeholder}</p>
+        </div>
+      ))}
+    </article>
+  </div>
+</section>
+
+<style>
+  .featured-partnership {
+    padding-block: var(--nv-space-xl);
+    background: var(--nv-color-surface-muted);
+  }
+  .featured-partnership__heading {
+    margin-bottom: var(--nv-space-lg);
+  }
+  .featured-partnership__card {
+    display: grid;
+    gap: var(--nv-space-lg);
+    border-radius: var(--nv-radius-md);
+    padding: var(--nv-space-lg);
+    background: var(--nv-color-surface);
+    box-shadow: var(--nv-shadow-card);
+  }
+  .featured-partnership__item {
+    display: grid;
+    align-content: start;
+    gap: var(--nv-space-xs);
+  }
+  .featured-partnership__number {
+    color: var(--nv-color-primary);
+    font-size: var(--nv-font-size-xs);
+    font-weight: 700;
+  }
+  .featured-partnership__item p {
+    color: var(--nv-color-ink-muted);
+  }
+  @media (min-width: 48rem) {
+    .featured-partnership__card {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding: var(--nv-space-xl);
+    }
+  }
+</style>

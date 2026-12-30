@@ -78,8 +78,11 @@ const arrow = (dir: 'left' | 'right') =>
               alt={card.image.alt}
               width="700"
               height="800"
-              class="carousel__img"
-              loading="lazy"
+              class:list={[
+                'carousel__img',
+                card.image.src === '/images/singletons/home/spotlight/cards/3/image/src.jpg' && 'carousel__img--top',
+              ]}
+              loading="eager"
               decoding="async"
             />
             <a class="carousel__btn" href={card.href}>
@@ -136,18 +139,41 @@ const arrow = (dir: 'left' | 'right') =>
     if (!track || !prev || !next || !dotsBox) continue;
     const slides = [...track.querySelectorAll<HTMLElement>('[data-slide]')];
     const dots = [...dotsBox.querySelectorAll<HTMLButtonElement>('[data-dot]')];
-    let active = -1;
+    if (slides.length < 2) continue;
+    let active = 0;
 
-    // Distance from a slide's center to the track's visible center (rects, not
-    // offsetLeft: offsets inside a centered scroll container are unreliable).
+    // The end copies allow a short scroll across the boundary. They are
+    // excluded from keyboard navigation and the accessibility tree.
+    const copy = (slide: HTMLElement) => {
+      const clone = slide.cloneNode(true) as HTMLElement;
+      clone.removeAttribute('data-slide');
+      clone.removeAttribute('aria-roledescription');
+      clone.removeAttribute('aria-label');
+      clone.setAttribute('aria-hidden', 'true');
+      clone.querySelectorAll<HTMLElement>('a, button, [tabindex]').forEach((el) => {
+        el.tabIndex = -1;
+      });
+      return clone;
+    };
+    // Include a full neighboring set on either side so the centered end
+    // copy always has the same visible neighbors as the original.
+    const count = slides.length;
+    const before = slides.map(copy);
+    const after = slides.map(copy);
+    track.prepend(...before);
+    track.append(...after);
+    const slots = [...before, ...slides, ...after];
+    const logicalIndex = (slot: number) => slot % count;
+    const realSlot = (index: number) => count + index;
+
     const offsetFromCenter = (slide: HTMLElement) => {
       const t = track.getBoundingClientRect();
       const r = slide.getBoundingClientRect();
       return r.left + r.width / 2 - (t.left + track.clientLeft + track.clientWidth / 2);
     };
 
-    const center = (index: number, smooth = true) => {
-      const slide = slides[index];
+    const centerSlot = (slot: number, smooth = true) => {
+      const slide = slots[slot];
       if (!slide) return;
       track.scrollTo({
         left: track.scrollLeft + offsetFromCenter(slide),
@@ -158,22 +184,45 @@ const arrow = (dir: 'left' | 'right') =>
     const update = () => {
       let best = 0;
       let bestDistance = Infinity;
-      slides.forEach((slide, i) => {
+      slots.forEach((slide, i) => {
         const distance = Math.abs(offsetFromCenter(slide));
         if (distance < bestDistance) {
           bestDistance = distance;
           best = i;
         }
       });
-      if (best === active) return;
-      active = best;
-      slides.forEach((slide, i) => slide.classList.toggle('is-active', i === best));
+      active = logicalIndex(best);
+      slots.forEach((slide, i) => slide.classList.toggle('is-active', i === best));
       dots.forEach((dot, i) =>
-        i === best ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'),
+        i === active ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current'),
       );
-      // aria-disabled (not disabled) keeps keyboard focus on the button at either end.
-      prev.setAttribute('aria-disabled', String(best === 0));
-      next.setAttribute('aria-disabled', String(best === slides.length - 1));
+      return best;
+    };
+
+    // Once a copy is centered, jump to the identical real card. The next
+    // gesture can then continue in either direction.
+    let settleTimer = 0;
+    const settle = () => {
+      window.clearTimeout(settleTimer);
+      const slot = update();
+      if (slot < count || slot >= count * 2) {
+        centerSlot(realSlot(logicalIndex(slot)), false);
+        update();
+      }
+    };
+    const navigate = (index: number, direction = 0) => {
+      const current = update();
+      if (direction !== 0) {
+        const target = current + direction;
+        if (target >= 0 && target < slots.length) centerSlot(target);
+        else centerSlot(realSlot(index));
+      } else {
+        const options = [index, realSlot(index), count * 2 + index];
+        const target = options.reduce((best, option) =>
+          Math.abs(option - current) < Math.abs(best - current) ? option : best,
+        );
+        centerSlot(target);
+      }
     };
 
     let frame = 0;
@@ -182,24 +231,26 @@ const arrow = (dir: 'left' | 'right') =>
       () => {
         cancelAnimationFrame(frame);
         frame = requestAnimationFrame(update);
+        window.clearTimeout(settleTimer);
+        settleTimer = window.setTimeout(settle, 90);
       },
       { passive: true },
     );
-    prev.addEventListener('click', () => active > 0 && center(active - 1));
-    next.addEventListener('click', () => active < slides.length - 1 && center(active + 1));
-    dots.forEach((dot, i) => dot.addEventListener('click', () => center(i)));
+    track.addEventListener('scrollend', settle);
+    prev.addEventListener('click', () => navigate((active + count - 1) % count, -1));
+    next.addEventListener('click', () => navigate((active + 1) % count, 1));
+    dots.forEach((dot, i) => dot.addEventListener('click', () => navigate(i)));
     track.addEventListener('focusin', (event) => {
       const i = slides.findIndex((slide) => slide.contains(event.target as Node));
-      if (i >= 0 && i !== active) center(i);
+      if (i >= 0 && i !== active) centerSlot(realSlot(i));
     });
-    window.addEventListener('resize', () => center(active, false));
+    window.addEventListener('resize', () => centerSlot(realSlot(active), false));
 
     root.classList.add('is-enhanced');
     prev.hidden = false;
     next.hidden = false;
     dotsBox.hidden = false;
-    // Open on the second card so cards show on both sides, as in the design.
-    center(Math.min(1, slides.length - 1), false);
+    centerSlot(realSlot(Math.min(1, count - 1)), false);
     update();
   }
 </script>
@@ -262,6 +313,11 @@ const arrow = (dir: 'left' | 'right') =>
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  /* Keep the student's face and project visible in the portrait source. */
+  .carousel__img--top {
+    object-position: center top;
   }
 
   .carousel__btn {

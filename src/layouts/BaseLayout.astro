@@ -48,12 +48,12 @@ const settings = await getSingleton('siteSettings');
   <body class="flex min-h-screen flex-col">
     <a
       href="#main"
-      class="sr-only-focusable btn btn-secondary absolute top-xs left-xs z-10 bg-surface"
+      class="sr-only-focusable btn btn-secondary fixed top-xs left-xs z-50 bg-surface"
     >
       {settings.labels.skipToContent}
     </a>
     <SiteHeader settings={settings} />
-    <main id="main" tabindex="-1" class="flex-1 focus:outline-none">
+    <main id="main" tabindex="-1" class:list={["flex-1 focus:outline-none", !Astro.url.pathname.startsWith("/contact") && "site-reading-copy"]}>
       <slot />
     </main>
     <SiteFooter settings={settings} />
