@@ -67,10 +67,9 @@ const studentMessages = [
 <script>
   document.querySelectorAll<HTMLElement>('[data-student-messages]').forEach((root) => {
     const phrase = root.querySelector<HTMLElement>('[data-student-phrase]');
-    const prefix = root.querySelector<HTMLElement>('[data-student-prefix]');
     const button = root.querySelector<HTMLButtonElement>('[data-student-pause]');
     const data = root.querySelector('[data-student-phrases]');
-    if (!phrase || !prefix || !button || !data?.textContent) return;
+    if (!phrase || !button || !data?.textContent) return;
     const messages: string[] = JSON.parse(data.textContent);
     if (messages.length < 2) return;
 
@@ -78,21 +77,18 @@ const studentMessages = [
     let index = 0;
     let paused = false;
     let timer: number | undefined;
-    const lead = 'Where students ';
     const render = (length: number) => {
-      const visible = (lead + messages[index]).slice(0, length);
-      prefix.textContent = visible.slice(0, lead.length);
-      phrase.textContent = visible.slice(lead.length);
+      phrase.textContent = messages[index].slice(0, length);
     };
     const stop = () => window.clearTimeout(timer);
     const showComplete = () => {
-      render(lead.length + messages[index].length);
+      render(messages[index].length);
       phrase.removeAttribute('data-typing');
     };
     const typeNext = () => {
       if (paused || motion.matches || document.hidden) return;
       index = (index + 1) % messages.length;
-      const total = lead.length + messages[index].length;
+      const total = messages[index].length;
       let length = 0;
       render(0);
       phrase.setAttribute('data-typing', '');
@@ -109,7 +105,7 @@ const studentMessages = [
     };
     const deleteCurrent = () => {
       if (paused || motion.matches || document.hidden) return;
-      let length = lead.length + messages[index].length;
+      let length = messages[index].length;
       phrase.setAttribute('data-typing', '');
       const deleteCharacter = () => {
         length -= 1;
