@@ -13,7 +13,6 @@ const indexablePaths = new Set([
   '/solutions/district-partnerships/',
   '/solutions/ace-expanded-learning/',
   '/solutions/cte-stem-innovation/',
-  '/solutions/charter-networks/',
   '/solutions/independent-schools/',
   '/impact/',
   '/impact/donna-isd-summer-stem/',

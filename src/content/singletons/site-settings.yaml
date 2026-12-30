@@ -26,16 +26,16 @@ footerColumns:
     href: /contact/
 - heading: Explore Partnerships
   links:
-  - label: District Partnerships
+  - label: District & Charter Partnerships
     href: /solutions/district-partnerships/
   - label: ACE & Expanded Learning
     href: /solutions/ace-expanded-learning/
   - label: CTE & STEM Innovation
     href: /solutions/cte-stem-innovation/
-  - label: Charter Networks
-    href: /solutions/charter-networks/
   - label: Independent Schools
     href: /solutions/independent-schools/
+  - label: Families & Homeschool
+    href: /families/parents/
 contact:
   email: ' '
   phone: ' '

@@ -1,6 +1,5 @@
 export const audiences = [
-  { label: 'District Partnerships', href: '/solutions/district-partnerships/' },
-  { label: 'Charter Networks', href: '/solutions/charter-networks/' },
+  { label: 'District & Charter Partnerships', href: '/solutions/district-partnerships/' },
   { label: 'Independent Schools', href: '/solutions/independent-schools/' },
   { label: 'ACE & Expanded Learning', href: '/solutions/ace-expanded-learning/' },
   { label: 'CTE & STEM Innovation', href: '/solutions/cte-stem-innovation/' },

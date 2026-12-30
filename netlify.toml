@@ -20,3 +20,16 @@
   from = "/preets/"
   to = "/pre-ets-workforce-programs/"
   status = 301
+
+# Charter and district partnerships now share one institutional landing page.
+[[redirects]]
+  from = "/solutions/charter-networks"
+  to = "/solutions/district-partnerships/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/solutions/charter-networks/"
+  to = "/solutions/district-partnerships/"
+  status = 301
+  force = true
